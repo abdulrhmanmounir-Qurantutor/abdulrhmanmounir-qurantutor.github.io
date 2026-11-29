@@ -2690,13 +2690,22 @@ function renderMonthCount(wk){
   const pre = mid.y + '-' + String(mid.mo).padStart(2,'0');
   const counts = new Map(), names = new Map(), dcount = new Map();
   st.wp.forEach(w=>(w.students||[]).forEach(s=>{ counts.set(s.id, 0); dcount.set(s.id, 0); names.set(s.id, s.name); }));
+  const matched = new Set();
   for(let o = weekOff-6; o <= weekOff+6; o++){
     const wl = weekLessons(o);
     wl.out.forEach(l=>{
       if(l.cancelled || !l.sid || String(l.date).slice(0,7) !== pre) return;
-      if(counts.has(l.sid)){ counts.set(l.sid, counts.get(l.sid) + 1); if(isDone(l)) dcount.set(l.sid, dcount.get(l.sid) + 1); }
+      if(counts.has(l.sid)){ counts.set(l.sid, counts.get(l.sid) + 1); }
+      if(isDone(l)) matched.add(l.sid + '|' + l.date);
     });
   }
+  /* every tick in this month counts as done, even on a day that is not on the timetable */
+  Array.from(new Set(st.done||[])).forEach(k=>{
+    const p = k.split('|'); const sid = p[0], date = p[1] || '';
+    if(!counts.has(sid) || date.slice(0,7) !== pre) return;
+    dcount.set(sid, dcount.get(sid) + 1);
+    if(!matched.has(k)) counts.set(sid, counts.get(sid) + 1);
+  });
   const rows = Array.from(counts.keys());
   el.innerHTML = `<div class="mcount">
     <div class="mc-h"><b>Lessons this month</b><span class="muted tiny">${esc((MONTHS[mid.mo-1]||'') + ' ' + mid.y)} · done / scheduled · cancelled lessons are not counted</span></div>
