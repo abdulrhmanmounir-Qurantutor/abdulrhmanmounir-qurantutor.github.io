@@ -66,7 +66,6 @@ body{
 .brand h1{margin:0;font-size:20px;font-weight:700;letter-spacing:0}
 .brand .sub{margin:0;font-size:12.5px;color:var(--muted)}
 .spacer{flex:1 1 auto}
-.clockbox{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 14px;box-shadow:var(--shadow-s)}
 .clocklabel{font-size:12px;color:var(--muted);line-height:1.2}
 .clockval{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1;letter-spacing:.5px}
 .bar{width:130px;height:7px;border-radius:99px;background:rgba(255,255,255,.13);overflow:hidden}
@@ -285,7 +284,6 @@ html,body{overflow-x:hidden}
   .topin{padding:10px 14px;gap:10px}
   .brand h1{font-size:17px}
   .brand .sub{display:none}
-  .clockbox{padding:6px 10px;gap:9px}
   .clockval{font-size:18px}
   .bar{width:70px}
   .topactions .ghost{padding:7px 10px;font-size:12.5px}
@@ -726,6 +724,60 @@ body{background:#ffffff !important}
 .fbsmall{font-size:12px!important;margin:14px 0 0!important}
 @media(max-width:560px){.syncbar{flex-wrap:wrap}.syncbar .spacer{display:none}}
 
+/* ---------- homework in plan ---------- */
+.hwplan{margin:16px 27px 0;padding-top:14px;border-top:1px solid var(--line)}
+.hwplan label{display:block;font-size:13px;font-weight:800;color:var(--ink);margin-bottom:7px}
+.hwplan label span{font-weight:500;color:var(--muted);font-size:12px;margin-left:8px}
+.hwplan textarea{width:100%;box-sizing:border-box;background:#1d1e22;color:#f1f1f4;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:11px 12px;font-family:inherit;font-size:14px;line-height:1.45;resize:vertical}
+/* ---------- month count under the schedule ---------- */
+.mcount{margin-top:14px;background:var(--paper);border-radius:14px;padding:14px 18px;color:var(--ink)}
+.mc-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin-bottom:10px}
+.mc-h b{font-family:Georgia,serif;font-size:17px}
+.mc-list{display:flex;flex-wrap:wrap;gap:8px}
+.mc-row{display:flex;align-items:center;gap:12px;background:#232429;border:1px solid var(--line);border-radius:10px;padding:7px 8px 7px 13px}
+.mc-n{font-size:13.5px;font-weight:700}
+.mc-b{min-width:34px;text-align:center;background:#1d1e22;border-radius:8px;padding:4px 8px;font:700 17px Georgia,serif;color:#ff4d55}
+/* ---------- done check ---------- */
+.dchk{width:16px;height:16px;border-radius:3px;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:transparent;font-size:11px;line-height:11px;font-weight:800;padding:0;cursor:pointer;text-align:center;flex:none}
+.dchk:hover{border-color:#fff}
+.dchk.on{background:#ff4d55;border-color:#ff4d55;color:#fff}
+.lsndate{display:flex;align-items:center;gap:10px;margin:14px 26px 0;flex-wrap:wrap}
+.lsndate label{font-size:13px;font-weight:800;color:var(--ink)}
+.lsndate input{background:#1d1e22;color:#f1f1f4;border:1px solid rgba(255,255,255,.14);border-radius:9px;padding:6px 9px;font:inherit;font-size:13.5px;color-scheme:dark}
+.lsndate .dtxt{font-size:12.5px;color:var(--muted)}
+.dmark{position:absolute;width:12px;height:12px;border-radius:3px;background:#ff4d55;color:#fff;font-size:9px;line-height:12px;font-weight:800;text-align:center;pointer-events:none;z-index:3}
+.dmark.in{position:static;display:inline-block;vertical-align:1px;margin-left:4px}
+.mc-b i{font-style:normal;font-size:13px;color:var(--muted);font-weight:600}
+/* ---------- payments ---------- */
+#screen-payments .schhead h2{margin:0}
+.po-top{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:14px;padding:16px 20px;background:#26272c;border:1px solid rgba(255,77,85,.35);border-radius:14px;color:var(--ink)}
+.po-lab{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#ff9aa0}
+.po-big{font-family:'Source Serif 4',Georgia,serif;font-size:30px;font-weight:700;margin-top:2px}
+.po-note{font-size:12.5px;color:var(--muted);margin-left:auto;max-width:300px}
+.pogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px;margin-top:14px}
+.pocard{background:#26272c;border:1px solid var(--line);border-radius:14px;padding:15px 17px;color:var(--ink)}
+.po-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.po-name{font-size:16px;display:block}
+.po-wp{font-size:12px;color:var(--muted)}
+.po-amt{font-size:20px;font-weight:700;color:#ff6d74;white-space:nowrap}
+.po-amt.ok{color:#cfcfd6;font-size:15px}
+.po-none{font-size:12.5px;color:var(--muted)}
+.po-sub{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.45}
+.po-row{display:flex;align-items:center;gap:8px;margin-top:12px}
+.po-row input{width:120px;padding:8px 10px}
+.po-cur{font-size:12.5px;color:var(--muted)}
+.po-btn{padding:8px 20px;font-size:14px;margin-left:auto}
+.po-tog{margin-top:10px;background:none;border:0;color:#ff9aa0;font-size:12.5px;cursor:pointer;padding:0}
+.po-log{margin-top:8px;border-top:1px solid var(--line)}
+.po-l{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:12.5px;border-bottom:1px solid var(--line)}
+.po-l b{margin-left:auto}
+.po-l .del{background:none;border:0;color:#ff6d74;font-size:16px;cursor:pointer}
+.po-mon{margin-top:18px;background:#26272c;border:1px solid var(--line);border-radius:14px;padding:12px 18px;color:var(--ink)}
+.po-mon h3{margin:0 0 6px;font-size:16px;font-family:'Source Serif 4',Georgia,serif}
+.po-m{display:flex;gap:16px;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.po-m>b{color:var(--ink);min-width:110px}
+.po-m span b{color:var(--ink)}
+
 </style>
 </head>
 <body>
@@ -739,13 +791,6 @@ body{background:#ffffff !important}
       </div>
     </div>
     <span class="spacer"></span>
-    <div class="clockbox" id="clockbox">
-      <div>
-        <div class="clocklabel">Left in lesson</div>
-        <div class="clockval" id="totalLeft">—</div>
-      </div>
-      <div class="bar"><i id="totalBar"></i></div>
-    </div>
     <div class="linkbtns" id="linkBtns"></div>
   </div>
   <div class="wpbar" id="wpbar"></div>
@@ -760,63 +805,9 @@ body{background:#ffffff !important}
 
   <section class="screen" id="screen-plan"></section>
 
-  <section class="screen" id="screen-run">
-    <div class="lesson-grid">
-      <div class="stage">
-        <div class="card stage-card" id="runCard">
-          <div class="stage-top">
-            <span class="pill acc" id="runIdx">—</span>
-            <span class="pill" id="runGoalPill">—</span>
-            <span class="spacer"></span>
-            <button class="ghost small" id="btnPlan" data-act="backPlan">Plan</button>
-            <button class="ghost small" id="btnFinish" data-act="finish">End lesson</button>
-          </div>
-          <h2 id="runTitle">—</h2>
-          <p class="goal" id="runGoal"></p>
 
-          <div class="timerwrap">
-            <div class="ring" id="ring">
-              <svg width="186" height="186" viewBox="0 0 186 186">
-                <circle class="bgc" cx="93" cy="93" r="80" fill="none" stroke-width="11"></circle>
-                <circle class="fgc" id="ringFg" cx="93" cy="93" r="80" fill="none" stroke-width="11"
-                        stroke-dasharray="502.65" stroke-dashoffset="0"></circle>
-              </svg>
-              <div class="tnum" id="timerText">--:--</div>
-            </div>
-            <div class="tinfo">
-              <div>
-                <div class="lab">Period time</div>
-                <div class="planned" id="plannedTxt">Planned: —</div>
-              </div>
-              <div class="controls">
-                <button class="btn-play" id="btnPlay" data-act="play">Start</button>
-                <button class="btn-soft" id="btnPlus" data-act="plus">+1 min</button>
-              </div>
-              <button class="btn-next" id="btnNext" data-act="next">Next &rarr;</button>
-            </div>
-          </div>
 
-          <div class="timeup-note" id="timeupNote">Time's up for this period — close it and move on.</div>
-
-          <div class="pinfo" id="runInfo"></div>
-          <div class="runfields" id="runFields"></div>
-
-          <div class="notesbox">
-            <label for="notes">Period notes <span class="savedhint" id="saveHint">auto-saved</span></label>
-            <textarea id="notes" placeholder="Anything that happens in this period…"></textarea>
-          </div>
-        </div>
-      </div>
-
-      <aside class="rail">
-        <p class="rt">Lesson periods</p>
-        <ol class="slist" id="runList"></ol>
-        <p class="railtip">Tap any period to jump to it. The clock pauses when you switch.</p>
-      </aside>
-    </div>
-  </section>
-
-  <section class="screen" id="screen-summary"></section>
+  <section class="screen" id="screen-payments"><div class="schhead"><h2>Payments</h2></div><div id="payBox"></div></section>
 
   <section class="screen" id="screen-schedule">
     <div class="schhead">
@@ -830,6 +821,7 @@ body{background:#ffffff !important}
     <div id="todayBox"></div>
     <div class="gridwrap"><div class="sgrid" id="sched"></div></div>
     <div id="outgrid"></div>
+    <div id="monthCount"></div>
     <p class="gridhint">A student’s days and time from their card land here on their own. Tap an empty cell to add a lesson for that date only, tap a lesson to cancel or move it on that date only. 45-minute lessons end halfway through a cell.</p>
   </section>
 
@@ -1075,6 +1067,8 @@ function normLevel(v){
 }
 
 /* ================== money ================== */
+const CUR_CHOICES = [['EGP','EGP'],['USD','USD'],['CAD','CAD'],['GBP','GBP'],['EUR','EUR']];
+function curOptions(cur){ let l = CUR_CHOICES.slice(); if(cur && !l.some(x=>x[0]===cur)) l.push([cur,cur]); return l.map(x=>`<option value="${x[0]}"${x[0]===cur?' selected':''}>${x[1]}</option>`).join(''); }
 const CURRENCIES = ['EGP','USD','EUR','GBP','SAR','AED','QAR','KWD','BHD','OMR','JOD','TRY','PKR','BDT','INR','MYR','IDR','CAD','AUD','NGN'];
 const CUR_SYM = {EUR:'\u20ac', USD:'$', GBP:'\u00a3', EGP:'E\u00a3', SAR:'SR', AED:'AED'};
 
@@ -1152,7 +1146,7 @@ function uid(p){ return (p||'s') + Math.random().toString(36).slice(2,8); }
 function todayISO(){ const d = new Date(); return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10); }
 
 function blankPeriod(type, min){
-  return {type:type, min:min, title:'', how:'', link:'', notes:'', spent:0, remain:min*60000, done:false};
+  return {type:type, min:min, title:'', how:'', link:'', notes:'', task:'', spent:0, remain:min*60000, done:false};
 }
 function newStudent(name, len){
   const s = {id:uid('s'), name:name||'New student', len:len||60, autoMin:true, cur:0, screen:'plan', hw:'', date:todayISO(),
@@ -1198,7 +1192,7 @@ function seed(){
 }
 
 function defaultLinks(){ return {zoom:'https://us05web.zoom.us/start/videomeeting', meet:'https://meet.google.com/meet/vxy-wqkh-dyc'}; }
-let st = {wp:[], activeWp:null, students:[], active:null, lessons:[], exc:[], view:'workplace', links:defaultLinks()};
+let st = {wp:[], activeWp:null, students:[], active:null, lessons:[], exc:[], done:[], view:'workplace', links:defaultLinks()};
 try{
   const raw = localStorage.getItem(KEY);
   if(raw){
@@ -1220,14 +1214,16 @@ try{
       st.active = p.active || null;
       st.lessons = Array.isArray(p.lessons) ? p.lessons.filter(l=>l && !l.auto) : [];
       st.exc = Array.isArray(p.exc) ? p.exc.filter(x=>x && typeof x==='object' && x.date && (x.type==='cancel' || x.type==='add')) : [];
-      st.view = p.view === 'schedule' ? 'schedule' : 'workplace';
+      st.done = Array.isArray(p.done) ? p.done.filter(x=>typeof x==='string') : [];
+      st.view = (p.view==='schedule'||p.view==='payments') ? p.view : 'workplace';
+      st.pay = Array.isArray(p.pay) ? p.pay.filter(x=>x && typeof x==='object' && x.sid && x.amt>0) : [];
       st.links = (p.links && typeof p.links==='object') ? p.links : defaultLinks();
     }
   }
 }catch(e){}
 if(!st.wp.length){ st.wp = seed(); st.activeWp = st.wp[0].id; st.active = null; }
 
-const $ = id => document.getElementById(id);
+const $ = id => document.getElementById(id) || document.createElement('div');
 function W(){ return st.wp.find(w=>w.id===st.activeWp) || st.wp[0]; }
 function hydrate(){
   const w = W();
@@ -1237,13 +1233,14 @@ function hydrate(){
 }
 hydrate();
 if(!Array.isArray(st.lessons)) st.lessons = [];
-if(st.view !== 'schedule') st.view = 'workplace';
+if(st.view !== 'schedule' && st.view !== 'payments') st.view = 'workplace';
+if(!Array.isArray(st.pay)) st.pay = [];
 
 let saveT = null;
 function save(){
   clearTimeout(saveT);
   saveT = setTimeout(()=>{
-    try{ localStorage.setItem(KEY, JSON.stringify({wp:st.wp, activeWp:st.activeWp, active:st.active, lessons:st.lessons, exc:st.exc||[], view:st.view, links:st.links||{}})); }catch(e){}
+    try{ localStorage.setItem(KEY, JSON.stringify({wp:st.wp, activeWp:st.activeWp, active:st.active, lessons:st.lessons, exc:st.exc||[], done:st.done||[], pay:st.pay||[], view:st.view, links:st.links||{}})); }catch(e){}
     if(typeof fbAfterSave==='function') fbAfterSave();
   }, 250);
 }
@@ -1315,6 +1312,7 @@ function renderWp(){
       ${esc(w.name)}<span class="n">${w.students.length}</span>
     </button>`).join('') +
     `<button class="wp addwp" data-act="newWp">+ New workplace</button>` +
+    `<button class="wp sched ${st.view==='payments'?'on':''}" data-act="view" data-view="payments">Payments</button>` +
     `<span class="spacer"></span>` +
     `<button class="ghost small" data-act="renameWp">Rename workplace</button>` +
     (st.wp.length>1 ? `<button class="ghost small danger" data-act="delWp">Delete</button>` : '');
@@ -1345,7 +1343,6 @@ function renderPlan(){
     <div class="phead">
       <input class="nameinput" data-field="name" value="${esc(s.name)}" placeholder="Student name" aria-label="Student name">
       <span class="spacer"></span>
-      <button class="btn-main" style="padding:10px 20px;font-size:15px" data-act="start">Start lesson</button>
       <button class="ghost danger small" data-act="delStudent">Delete</button>
     </div>
     <div class="cardbar" id="cardbar"></div>
@@ -1363,7 +1360,7 @@ function renderPlan(){
       <div class="pfield">Price per hour
         <span class="feewrap cur">
           <input type="number" min="0" step="1" inputmode="decimal" data-field="fee" data-k="amt" value="${feeOf(s).amt||''}" placeholder="5">
-          <select data-field="fee" data-k="cur" aria-label="Currency">${CURRENCIES.map(c=>`<option value="${c}"${c===feeOf(s).cur?' selected':''}>${c}</option>`).join('')}</select>
+          <select data-field="fee" data-k="cur" aria-label="Currency">${curOptions(feeOf(s).cur)}</select>
         </span>
       </div>
       <div class="pfield span3">Days
@@ -1435,9 +1432,18 @@ function renderPlan(){
     <div class="pcards" style="margin-top:14px">
       ${s.periods.map((p,i)=>periodCard(p,i)).join('')}
     </div>
+    <div class="hwplan">
+      <label for="hwPlan">Homework <span>Saved with this lesson in the history. You can still edit it after the lesson.</span></label>
+      <textarea id="hwPlan" rows="3" placeholder="e.g. Read Yasin 5-8 five times. Write the tajweed rule.">${esc(s.hw)}</textarea>
+    </div>
+    <div class="lsndate" style="margin-top:14px">
+      <label for="lessonDate">Lesson date</label>
+      <input type="date" id="lessonDate" value="${esc(s.date||'')}">
+      <button type="button" class="dchk inline ${studentDone(s)?'on':''}" data-act="doneLesson" data-sid="${s.id}" title="${studentDone(s)?'Done. Tap to undo':'Tap when this lesson is finished'}" aria-label="Lesson done">&#10003;</button>
+      <span class="dtxt">${studentDone(s)?'Done':'Tick when finished'}</span>
+    </div>
     <div class="planbar">
-      <button class="btn-main" data-act="start">Start lesson</button>
-      <span class="note">${ok ? 'The plan is ready — the time is split across the goals.' : 'The times do not add up to the lesson length, but you can still start.'}</span>
+      <span class="note">${ok ? 'The plan is ready.' : 'The times do not add up to the lesson length.'}</span>
     </div>
   </div>
 
@@ -1447,7 +1453,6 @@ function renderPlan(){
       <span class="spacer"></span>
       <span style="font-size:13px;color:var(--muted)">Every finished lesson is kept here</span>
     </div>
-    ${hblockHTML(s0)}
     <div class="histlist">
       ${(s.hist||[]).length ? s.hist.map(h=>`<button class="hrow" data-act="openHist" data-hid="${h.id}">
         <span class="hd">${fmtDate(h.date)}</span>
@@ -1487,6 +1492,12 @@ function periodCard(p, i){
       </label>
       <label class="full">How it goes
         <textarea data-field="how" data-pid="${i}" placeholder="e.g. We read the page together, then he reads it alone">${esc(p.how)}</textarea>
+      </label>
+      <label class="full">Task
+        <textarea data-field="task" data-pid="${i}" rows="2" placeholder="e.g. He repeats the ayat 3 times without looking">${esc(p.task||'')}</textarea>
+      </label>
+      <label class="full">Notes
+        <textarea data-field="notes" data-pid="${i}" rows="2" placeholder="Anything that happens in this period">${esc(p.notes||'')}</textarea>
       </label>
     </div>
   </div>`;
@@ -1542,9 +1553,10 @@ function renderRun(){
     </label>`;
 
   $('notes').value = p.notes || '';
+  $('taskBox').value = p.task || '';
   $('timeupNote').classList.toggle('on', p.remain<=0);
   card.classList.toggle('timeup', p.remain<=0);
-  $('btnPlay').textContent = tk.pid===i && tk.sid===s.id ? 'Pause' : (p.remain<=0 ? "Time's up" : (p.spent>0 ? 'Resume' : 'Start'));
+  $('btnPlay').textContent = tk.pid===i && tk.sid===s.id ? 'Pause' : (p.spent>0 ? 'Resume' : 'Go');
   $('btnPlay').classList.toggle('paused', tk.pid===i && tk.sid===s.id);
 
   $('runList').innerHTML = s.periods.map((q,j)=>{
@@ -1698,7 +1710,7 @@ function monthChips(s){
 function recordLesson(s){
   if(!s) return;
   const spent = mins(totalSpent(s));
-  const touched = spent>0 || s.periods.some(p=>p.title||p.how||p.notes||p.link) || (s.hw||'').trim();
+  const touched = spent>0 || s.periods.some(p=>p.title||p.how||p.notes||p.task||p.link) || (s.hw||'').trim();
   if(!touched) return;
   if(!Array.isArray(s.hist)) s.hist = [];
   const body = {
@@ -1707,7 +1719,7 @@ function recordLesson(s){
     spent: spent,
     hw: s.hw || '',
     targets: (s.targets||[]).slice(),
-    periods: s.periods.map(p=>({type:p.type, min:p.min, spent:mins(p.spent), title:p.title||'', how:p.how||'', link:p.link||'', notes:p.notes||'', done:!!p.done}))
+    periods: s.periods.map(p=>({type:p.type, min:p.min, spent:mins(p.spent), title:p.title||'', how:p.how||'', link:p.link||'', notes:p.notes||'', task:p.task||'', done:!!p.done}))
   };
   const old = s.rec ? s.hist.find(h=>h.id===s.rec) : null;
   if(old){ Object.assign(old, body); }
@@ -1744,6 +1756,7 @@ function histText(h, s){
     if(p.how) L.push('   Plan: ' + String(p.how).replace(/\n/g,' / '));
     if(p.link) L.push('   Link: ' + safeUrl(p.link));
     if(p.notes) L.push('   Notes: ' + String(p.notes).replace(/\n/g,' / '));
+    if(p.task) L.push('   Task: ' + String(p.task).replace(/\n/g,' / '));
   });
   L.push('');
   if(h.hw && h.hw.trim()){ L.push('Homework:'); h.hw.split('\n').forEach(l=>{ if(l.trim()) L.push(l.trim()); }); }
@@ -1767,6 +1780,7 @@ function openHist(hid){
         ${bits.length?`<div class="m">${bits.join(' · ')}</div>`:''}
         ${p.how?`<div class="nt">${esc(p.how)}</div>`:''}
         ${p.notes?`<div class="nt"><span class="m">Notes:</span> ${esc(p.notes)}</div>`:''}
+        ${p.task?`<div class="nt"><span class="m">Task:</span> ${esc(p.task)}</div>`:''}
       </div>`;
     }).join('') +
     (h.hw && h.hw.trim() ? `<div class="hrow2"><div class="ttl">Homework</div><div class="nt" style="white-space:pre-wrap">${esc(h.hw)}</div></div>` : '');
@@ -1807,6 +1821,7 @@ function renderSummary(){
             ${bits.length?`<div class="m">${bits.join(' · ')}</div>`:''}
             ${p.how?`<div class="nt">${esc(p.how)}</div>`:''}
             ${p.notes?`<div class="nt"><span class="m">Notes:</span> ${esc(p.notes)}</div>`:''}
+            ${p.task?`<div class="nt"><span class="m">Task:</span> ${esc(p.task)}</div>`:''}
           </div>
         </div>`;
       }).join('')}
@@ -1816,7 +1831,6 @@ function renderSummary(){
       <textarea id="hwBox" placeholder="The homework you'll send the student">${esc(s.hw)}</textarea>
     </div>
     <div class="sum-actions">
-      <button class="btn-main" data-act="nextLesson">Next lesson &rarr;</button>
       <button class="btn-soft" data-act="copy">Copy summary</button>
       <button class="btn-soft" data-act="backPlan">Back to plan</button>
       <span class="copyok" id="copyOk">✓ Copied — paste it into WhatsApp or Telegram</span>
@@ -1856,6 +1870,7 @@ function summaryText(){
     if(p.how) L.push('   Plan: ' + p.how.replace(/\n/g,' / '));
     if(p.link) L.push('   Link: ' + safeUrl(p.link));
     if(p.notes) L.push('   Notes: ' + p.notes.replace(/\n/g,' / '));
+    if(p.task) L.push('   Task: ' + String(p.task).replace(/\n/g,' / '));
   });
   L.push('');
   if(s.hw && s.hw.trim()){ L.push('Homework:'); s.hw.split('\n').forEach(l=>{ if(l.trim()) L.push(l.trim()); }); }
@@ -1879,17 +1894,16 @@ function fallbackCopy(txt, done){
 function show(screen){
   const s = S();
   if(s) s.screen = screen;
-  ['plan','run','summary','schedule'].forEach(k=>$('screen-'+k).classList.toggle('on', k===screen));
+  ['plan','run','summary','schedule','payments'].forEach(k=>$('screen-'+k).classList.toggle('on', k===screen));
   window.scrollTo({top:0, behavior:'smooth'});
   save();
 }
 function renderActive(){
   renderWp(); renderLinks(); renderStudents();
-  const sched = st.view === 'schedule';
+  const sched = st.view === 'schedule' || st.view === 'payments';
   const sbar = document.querySelector('.sbar');
   if(sbar) sbar.style.display = sched ? 'none' : '';
-  const cb = $('clockbox');
-  if(cb) cb.style.visibility = sched ? 'hidden' : '';
+  if(st.view === 'payments'){ showPayments(); return; }
   if(sched){ showSchedule(); return; }
   const s = S();
   if(!s){
@@ -1899,9 +1913,8 @@ function renderActive(){
     paintClock();
     return;
   }
-  if(s.screen==='run'){ renderRun(); show('run'); }
-  else if(s.screen==='summary'){ renderSummary(); show('summary'); }
-  else { renderPlan(); show('plan'); }
+  s.screen = 'plan';
+  renderPlan(); show('plan');
 }
 function emptyHTML(){
   return `<div class="card" style="margin-top:18px"><div class="empty">
@@ -1929,7 +1942,9 @@ document.addEventListener('input', e=>{
   }
   if(el.dataset.field === 'target'){ dOf(s).targets[+el.dataset.tid] = el.value; paintBar(); return; }
   if(el.id === 'customLen'){ const v = Math.max(10,Math.min(180, parseInt(el.value||'0',10)||0)); if(v){ dOf(s).len = v; paintBar(); } return; }
-  if(el.id === 'hwBox'){ s.hw = el.value; save(); return; }
+  if(el.id === 'lessonDate'){ if(/^\d{4}-\d{2}-\d{2}$/.test(el.value)){ s.date = el.value; save(); renderPlan(); } return; }
+  if(el.id === 'hwBox' || el.id === 'hwPlan'){ s.hw = el.value; save(); return; }
+  if(el.id === 'taskBox'){ const p=s.periods[s.cur]; if(p){ p.task = el.value; } save(); return; }
   if(el.id === 'notes'){ const p=s.periods[s.cur]; if(p){ p.notes = el.value; const h=$('saveHint'); if(h){ h.textContent='saving…'; clearTimeout(window._sh); window._sh=setTimeout(()=>{ h.textContent='saved ✓'; setTimeout(()=>h.textContent='auto-saved',1600); },350);} } save(); return; }
   const pid = el.dataset.pid !== undefined ? +el.dataset.pid : null;
   if(pid!==null && el.dataset.field){
@@ -1974,7 +1989,7 @@ document.addEventListener('click', e=>{
   const act = b.dataset.act;
   if(act === 'view'){
     if(!leaveOk()) return;
-    st.view = b.dataset.view === 'schedule' ? 'schedule' : 'workplace';
+    st.view = (b.dataset.view==='schedule'||b.dataset.view==='payments') ? b.dataset.view : 'workplace';
     renderActive(); save(); return;
   }
   if(act === 'wp'){
@@ -2152,6 +2167,51 @@ document.addEventListener('click', e=>{
 });
 
 
+
+/* ---- a lesson is ticked as done from inside the student's plan ---- */
+function dkey(sid, date){ return sid + '|' + date; }
+function isDone(l){
+  if(!l || !l.sid) return false;
+  const d = st.done || [];
+  return d.indexOf(dkey(l.sid, l.date)) > -1 || d.indexOf(l.id + '|' + l.date) > -1;
+}
+function studentDone(s){ return (st.done||[]).indexOf(dkey(s.id, s.date)) > -1; }
+function nextLessonDate(sid, after){
+  let best = null;
+  for(let o = 0; o <= 9; o++){
+    weekLessons(o).out.forEach(l=>{
+      if(l.sid !== sid || l.cancelled || l.date <= after) return;
+      if(!best || l.date < best) best = l.date;
+    });
+  }
+  if(best) return best;
+  const d = new Date(after + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + 7);
+  return d.toISOString().slice(0,10);
+}
+function recordDoneLesson(s){
+  const spent = mins(totalSpent(s));
+  const touched = spent>0 || s.periods.some(p=>p.title||p.how||p.notes||p.task||p.link) || (s.hw||'').trim();
+  if(!touched) return;
+  s.rec = null;
+  recordLesson(s);
+  s.periods = s.periods.map(p=>blankPeriod(p.type, p.min));
+  s.hw = ''; s.rec = null; s.cur = 0;
+}
+function toggleDone(sid){
+  const s = st.students.find(x=>x.id===sid); if(!s) return;
+  if(!Array.isArray(st.done)) st.done = [];
+  const k = dkey(sid, s.date), i = st.done.indexOf(k);
+  if(i > -1){ st.done.splice(i,1); }
+  else {
+    st.done.push(k);
+    recordDoneLesson(s);
+    s.date = nextLessonDate(sid, s.date);
+  }
+  save();
+  renderPlan();
+  if(typeof renderSchedule === 'function') renderSchedule();
+}
+
 /* ================== schedule (Cairo time, converted per date) ================== */
 const WEEK = ['Sat','Sun','Mon','Tue','Wed','Thu','Fri'];
 const BY_JS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
@@ -2305,7 +2365,7 @@ function renderSchedule(){
     ${todays.length
       ? `<div class="tlist">${todays.map(l=>`<button class="trow ${l.cancelled?'cx':''}" data-act="editLesson" data-lid="${l.id}">
            <span class="tt">${tLabel(l.start)}</span>
-           <b>${esc(l.name||'Student')}</b>
+           <b>${esc(l.name||'Student')}</b>${(!l.cancelled && isDone(l))?' <span class="dmark in" title="Done">&#10003;</span>':''}
            <span class="muted tiny">${l.cancelled?'cancelled today · ':(l.exc?'extra lesson · ':'')}${l.dur} min${l.wid?' · '+esc(wpName(l.wid)):''}${l.tz&&l.tz!==CAIRO_TZ?' · his '+tLabel(l.local):''}</span>
          </button>`).join('')}</div>`
       : `<p class="muted" style="margin:8px 0 0">${tk==='Fri' ? 'Friday — no lessons scheduled.' : 'No lessons today.'}</p>`}
@@ -2354,7 +2414,7 @@ function renderSchedule(){
           return `<button class="lsn ${conv?'conv':''} ${l.cancelled?'cx':''} ${l.exc?'xtra':''}" data-act="editLesson" data-lid="${l.id}" title="${esc(tip)}"
              style="left:calc(var(--cw) * ${col});width:calc(var(--cw) * ${cols} - 3px);top:${l._lane*LANE_H+5}px">
              <b>${esc(short)}</b><span>${tShort(l.start)}–${tShort(l.start+l.dur)}${conv?' *':''}</span>
-           </button>`;
+           </button>${(!l.cancelled && isDone(l))?`<span class="dmark" title="Done" style="left:calc(var(--cw) * ${col} + var(--cw) * ${cols} - 20px);top:${l._lane*LANE_H+(cols<1.6?8:LANE_H-22)}px">&#10003;</span>`:''}`;
         }).join('')}
       </div>
     </div>`;
@@ -2371,6 +2431,8 @@ function renderSchedule(){
     </div>` : '';
   }
 
+  renderMonthCount(wk);
+
   // on a phone the grid is wider than the screen: start it at the evening where the lessons are
   const gw = document.querySelector('.gridwrap');
   if(gw && window.innerWidth < 760){
@@ -2384,7 +2446,7 @@ function renderSchedule(){
 
 function showSchedule(){
   renderSchedule();
-  ['plan','run','summary'].forEach(k=>$('screen-'+k).classList.remove('on'));
+  ['plan','run','summary','payments'].forEach(k=>$('screen-'+k).classList.remove('on'));
   $('screen-schedule').classList.add('on');
   window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -2578,6 +2640,7 @@ document.addEventListener('click', e=>{
   const act = b.dataset.act;
   if(act === 'newLesson'){ openLesson(null, todayKey(), null); return; }
   if(act === 'editLesson'){ openLesson(b.dataset.lid); return; }
+  if(act === 'doneLesson'){ toggleDone(b.dataset.sid); return; }
   if(act === 'fillFromCards'){ fillFromCards(); return; }
   if(act === 'wk'){
     const n = +b.dataset.n;
@@ -2619,6 +2682,27 @@ document.addEventListener('change', e=>{
 /* boot */
 syncSchedule();
 renderActive();
+
+/* ---------- lessons per student in the month that is shown ---------- */
+function renderMonthCount(wk){
+  const el = $('monthCount'); if(!el) return;
+  const mid = wk.dates[2];
+  const pre = mid.y + '-' + String(mid.mo).padStart(2,'0');
+  const counts = new Map(), names = new Map(), dcount = new Map();
+  st.wp.forEach(w=>(w.students||[]).forEach(s=>{ counts.set(s.id, 0); dcount.set(s.id, 0); names.set(s.id, s.name); }));
+  for(let o = weekOff-6; o <= weekOff+6; o++){
+    const wl = weekLessons(o);
+    wl.out.forEach(l=>{
+      if(l.cancelled || !l.sid || String(l.date).slice(0,7) !== pre) return;
+      if(counts.has(l.sid)){ counts.set(l.sid, counts.get(l.sid) + 1); if(isDone(l)) dcount.set(l.sid, dcount.get(l.sid) + 1); }
+    });
+  }
+  const rows = Array.from(counts.keys());
+  el.innerHTML = `<div class="mcount">
+    <div class="mc-h"><b>Lessons this month</b><span class="muted tiny">${esc((MONTHS[mid.mo-1]||'') + ' ' + mid.y)} · done / scheduled · cancelled lessons are not counted</span></div>
+    <div class="mc-list">${rows.length ? rows.map(id=>`<div class="mc-row"><span class="mc-n">${esc(names.get(id)||'Student')}</span><b class="mc-b">${dcount.get(id)}<i> / ${counts.get(id)}</i></b></div>`).join('') : '<span class="muted tiny">No students yet.</span>'}</div>
+  </div>`;
+}
 
 /* ================== lessons per month + money (per hour) ================== */
 function hoursOf(mins){ return Math.round((Number(mins)||0) / 60 * 100) / 100; }
@@ -2668,6 +2752,7 @@ function hblockHTML(s){
   if(!has && !(feeOf(s).amt > 0)) return '';
   return `<div class="hblock" id="hblock">${duesLine(s)}<div class="hstats">${monthChips(s)}</div></div>`;
 }
+
 /* update it in place while he types a price, without losing the cursor */
 function refreshDues(){
   const el = document.getElementById('hblock'), s = S();
@@ -2687,6 +2772,108 @@ function timeOptionsHTML(s){
   return html;
 }
 
+/* ================== Payments tab ================== */
+let payOpen = {};
+function r2(n){ return Math.round((Number(n)||0)*100)/100; }
+function payList(){ return Array.isArray(st.pay) ? st.pay : (st.pay = []); }
+function lessonMinsFor(s, date){
+  const h = (s.hist||[]).find(x=>x.date===date && Number(x.len)>0);
+  return h ? Number(h.len) : (Number(s.len)||60);
+}
+function payInfo(s){
+  const f = feeOf(s);
+  const keys = Array.from(new Set((st.done||[]).filter(k=>k.indexOf(s.id+'|')===0)));
+  let mins = 0, earned = 0; const byMonth = {};
+  keys.forEach(k=>{
+    const date = k.split('|')[1] || '';
+    const m = lessonMinsFor(s, date);
+    const v = moneyFor(m, f.amt);
+    mins += m; earned += v;
+    const mk = date.slice(0,7);
+    byMonth[mk] = byMonth[mk] || {n:0, earned:0};
+    byMonth[mk].n++; byMonth[mk].earned += v;
+  });
+  const pays = payList().filter(p=>p.sid===s.id).sort((a,b)=> a.date<b.date?1:(a.date>b.date?-1:0));
+  const paid = pays.reduce((a,p)=>a+(Number(p.amt)||0), 0);
+  return {f:f, n:keys.length, mins:mins, earned:r2(earned), paid:r2(paid), owed:r2(earned-paid), pays:pays, byMonth:byMonth};
+}
+function curSum(map){
+  const ks = Object.keys(map).filter(c=>Math.abs(map[c])>0.004);
+  if(!ks.length) return '0';
+  return ks.map(c=>fmtMoney(r2(map[c]), c)).join(' + ');
+}
+function allStudentsPay(){
+  const out = [];
+  st.wp.forEach(w=>(w.students||[]).forEach(s=>out.push({s:s, w:w})));
+  return out;
+}
+function renderPayments(){
+  const box = $('payBox'); if(!box) return;
+  const rows = allStudentsPay().map(x=>({s:x.s, w:x.w, i:payInfo(x.s)}));
+  const owedTot = {}, mon = {};
+  rows.forEach(r=>{
+    const c = r.i.f.cur || 'USD';
+    owedTot[c] = (owedTot[c]||0) + r.i.owed;
+    Object.keys(r.i.byMonth).forEach(mk=>{
+      mon[mk] = mon[mk] || {n:0, earned:{}, got:{}};
+      mon[mk].n += r.i.byMonth[mk].n;
+      mon[mk].earned[c] = (mon[mk].earned[c]||0) + r.i.byMonth[mk].earned;
+    });
+    r.i.pays.forEach(p=>{
+      const mk = (p.date||'').slice(0,7);
+      mon[mk] = mon[mk] || {n:0, earned:{}, got:{}};
+      mon[mk].got[c] = (mon[mk].got[c]||0) + (Number(p.amt)||0);
+    });
+  });
+  const cards = rows.map(r=>{
+    const i = r.i, s = r.s, cur = i.f.cur;
+    const hasFee = i.f.amt > 0;
+    const owedHTML = !hasFee ? `<span class="po-none">Add a price on the card</span>`
+      : (i.owed > 0.004 ? `<span class="po-amt">${fmtMoney(i.owed, cur)}</span>`
+      : (i.owed < -0.004 ? `<span class="po-amt ok">Credit ${fmtMoney(-i.owed, cur)}</span>` : `<span class="po-amt ok">All paid</span>`));
+    const sub = `${i.n} lesson${i.n===1?'':'s'} ticked${hasFee ? ` \u00b7 ${hrsText(i.mins)} \u00d7 ${fmtMoney(i.f.amt, cur)} = ${fmtMoney(i.earned, cur)} \u00b7 paid ${fmtMoney(i.paid, cur)}` : ''}`;
+    const payRow = (hasFee && i.owed > 0.004) ? `<div class="po-row">
+        <input type="number" min="0" step="any" inputmode="decimal" id="pi-${s.id}" value="${i.owed}" aria-label="Amount paid">
+        <span class="po-cur">${esc(cur)}</span>
+        <button class="btn-main po-btn" data-act="payPaid" data-sid="${s.id}">Paid</button>
+      </div>` : '';
+    const open = !!payOpen[s.id];
+    const log = i.pays.length ? `<button class="po-tog" data-act="payLog" data-sid="${s.id}">${open?'Hide':'Show'} payments (${i.pays.length})</button>` : '';
+    const logList = (open && i.pays.length) ? `<div class="po-log">` + i.pays.map(p=>`<div class="po-l"><span>${fmtDate(p.date)}</span><b>${fmtMoney(p.amt, cur)}</b><button class="del" data-act="payUndo" data-pid="${p.id}" title="Remove this payment" aria-label="Remove this payment">\u00d7</button></div>`).join('') + `</div>` : '';
+    return `<div class="pocard">
+      <div class="po-head"><div><b class="po-name">${esc(s.name||'No name')}</b><span class="po-wp">${esc(r.w.name)}</span></div>${owedHTML}</div>
+      <div class="po-sub">${sub}</div>
+      ${payRow}${log}${logList}
+    </div>`;
+  }).join('');
+  const months = Object.keys(mon).sort().reverse().map(mk=>`<div class="po-m"><b>${monthLabel(mk)}</b><span>${mon[mk].n} lesson${mon[mk].n===1?'':'s'}</span><span>Earned <b>${curSum(mon[mk].earned)}</b></span><span>Received <b>${curSum(mon[mk].got)}</b></span></div>`).join('');
+  box.innerHTML = `<div class="po-top"><div><div class="po-lab">Owed now, all students</div><div class="po-big">${curSum(owedTot)}</div></div>
+      <div class="po-note">Counts ticked lessons. Unpaid amounts carry over until you press Paid.</div></div>
+    <div class="pogrid">${cards || '<p class="muted">No students yet.</p>'}</div>
+    ${months ? `<div class="po-mon"><h3>By month</h3>${months}</div>` : ''}`;
+}
+function showPayments(){
+  renderPayments();
+  ['plan','run','summary','schedule'].forEach(k=>$('screen-'+k).classList.remove('on'));
+  $('screen-payments').classList.add('on');
+  window.scrollTo({top:0});
+}
+document.addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  const act = b.dataset.act;
+  if(act === 'payPaid'){
+    const inp = document.getElementById('pi-'+b.dataset.sid);
+    const v = r2(inp ? parseFloat(inp.value) : 0);
+    if(!(v > 0)) return;
+    payList().push({id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5), sid:b.dataset.sid, date:todayISO(), amt:v});
+    save(); renderPayments(); return;
+  }
+  if(act === 'payUndo'){
+    st.pay = payList().filter(p=>p.id!==b.dataset.pid); save(); renderPayments(); return;
+  }
+  if(act === 'payLog'){ payOpen[b.dataset.sid] = !payOpen[b.dataset.sid]; renderPayments(); return; }
+});
+
 /* ================== backup: export / import ================== */
 function bpCounts(wp, lessons){
   const ws = Array.isArray(wp) ? wp.length : 0;
@@ -2699,7 +2886,7 @@ function bpLine(c){
 }
 function bpPayload(){
   return {app:'Lesson Board', version:3, exportedAt:new Date().toISOString(),
-          wp:st.wp, lessons:st.lessons||[], exc:st.exc||[], activeWp:st.activeWp, active:st.active, view:st.view, links:st.links||{}};
+          wp:st.wp, lessons:st.lessons||[], exc:st.exc||[], done:st.done||[], pay:st.pay||[], activeWp:st.activeWp, active:st.active, view:st.view, links:st.links||{}};
 }
 function exportBackup(){
   const blob = new Blob([JSON.stringify(bpPayload(),null,2)], {type:'application/json'});
@@ -2743,7 +2930,9 @@ function bpNorm(p){
               sid:l.sid||null, name:l.name||'', wid:l.wid||null}));
   const links = (p.links && typeof p.links==='object') ? p.links : defaultLinks();
   const exc = (Array.isArray(p.exc) ? p.exc : []).filter(x=>x && typeof x==='object' && x.date && (x.type==='cancel' || x.type==='add'));
-  return {wp:wp, lessons:lessons, exc:exc, links:links};
+  const done = (Array.isArray(p.done) ? p.done : []).filter(x=>typeof x==='string');
+  const pay = (Array.isArray(p.pay) ? p.pay : []).filter(x=>x && typeof x==='object' && x.sid && x.amt>0);
+  return {wp:wp, lessons:lessons, exc:exc, done:done, pay:pay, links:links};
 }
 
 let pendingImport = null;
@@ -2768,6 +2957,8 @@ function bpApply(){
   st.wp = p.wp;
   st.lessons = p.lessons;
   st.exc = p.exc || [];
+  st.done = p.done || [];
+  st.pay = p.pay || [];
   st.links = p.links || {};
   st.view = 'workplace';
   st.activeWp = p.wp[0].id;
@@ -2969,13 +3160,13 @@ function fbApplyCloud(json){
   if(!norm) throw new Error('The cloud data could not be read.');
   fb.skipNext = true;
   discardDraft();
-  st.wp = norm.wp; st.lessons = norm.lessons; st.exc = norm.exc; st.links = norm.links || {};
+  st.wp = norm.wp; st.lessons = norm.lessons; st.exc = norm.exc; st.done = norm.done || []; st.pay = norm.pay || []; st.links = norm.links || {};
   if(!st.wp.some(w=>w.id===st.activeWp)) st.activeWp = st.wp[0].id;
   hydrate(); syncSchedule(); renderActive(); save();
 }
 function fbBlankBoard(){
   fb.skipNext = true;
-  st.wp = seed(); st.lessons = []; st.exc = []; st.links = defaultLinks();
+  st.wp = seed(); st.lessons = []; st.exc = []; st.done = []; st.pay = []; st.links = defaultLinks();
   st.activeWp = st.wp[0].id; st.active = null; st.view = 'workplace';
   hydrate(); renderActive(); save();
 }
