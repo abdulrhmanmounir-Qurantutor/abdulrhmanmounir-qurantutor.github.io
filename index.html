@@ -746,6 +746,11 @@ body{background:#ffffff !important}
 .lsndate input{background:#1d1e22;color:#f1f1f4;border:1px solid rgba(255,255,255,.14);border-radius:9px;padding:6px 9px;font:inherit;font-size:13.5px;color-scheme:dark}
 .lsndate .dtxt{font-size:12.5px;color:var(--muted)}
 .dmark{position:absolute;width:12px;height:12px;border-radius:3px;background:#ff4d55;color:#fff;font-size:9px;line-height:12px;font-weight:800;text-align:center;pointer-events:none;z-index:3}
+.lchips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 26px 0}
+.lchip{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);color:var(--ink);border-radius:99px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer}
+.lchip:hover{border-color:#fff}
+.lchip.on{background:#ff4d55;border-color:#ff4d55;color:#fff}
+.lchip.dn:not(.on){opacity:.6}
 .dmark.in{position:static;display:inline-block;vertical-align:1px;margin-left:4px}
 .mc-b i{font-style:normal;font-size:13px;color:var(--muted);font-weight:600}
 /* ---------- payments ---------- */
@@ -1442,6 +1447,7 @@ function renderPlan(){
       <button type="button" class="dchk inline ${studentDone(s)?'on':''}" data-act="doneLesson" data-sid="${s.id}" title="${studentDone(s)?'Done. Tap to undo':'Tap when this lesson is finished'}" aria-label="Lesson done">&#10003;</button>
       <span class="dtxt">${studentDone(s)?'Done':'Tick when finished'}</span>
     </div>
+    ${lessonDateChips(s)}
     <div class="planbar">
       <span class="note">${ok ? 'The plan is ready.' : 'The times do not add up to the lesson length.'}</span>
     </div>
@@ -2175,6 +2181,33 @@ function isDone(l){
   const d = st.done || [];
   return d.indexOf(dkey(l.sid, l.date)) > -1 || d.indexOf(l.id + '|' + l.date) > -1;
 }
+/* quick picks: this student's lessons on the grid around now (regular, extra and moved ones), so the tick lands on the right date */
+function lessonDateChips(s){
+  let items = [];
+  try{
+    const seen = new Set();
+    for(let o = 0; o <= 1; o++){
+      weekLessons(o).out.forEach(l=>{
+        if(l.sid !== s.id || l.cancelled) return;
+        const k = l.date + '|' + l.start;
+        if(seen.has(k)) return; seen.add(k);
+        items.push(l);
+      });
+    }
+  }catch(e){ items = []; }
+  if(!items.length) return '';
+  items.sort((a,b)=> a.date < b.date ? -1 : a.date > b.date ? 1 : a.start - b.start);
+  return '<div class="lchips"><span class="muted tiny">Pick the lesson date:</span>' + items.map(l=>
+    `<button type="button" class="lchip ${l.date===s.date?'on':''} ${(st.done||[]).indexOf(dkey(s.id,l.date))>-1?'dn':''}" data-act="pickLessonDate" data-date="${l.date}">${esc(fmtDate(l.date).replace(/ \d{4}$/,''))} · ${tLabel(l.start)}${l.exc?' · extra':''}${(st.done||[]).indexOf(dkey(s.id,l.date))>-1?' ✓':''}</button>`).join('') + '</div>';
+}
+function lessonOnGrid(sid, date){
+  try{
+    for(let o = -8; o <= 8; o++){
+      if(weekLessons(o).out.some(l=>l.sid===sid && !l.cancelled && l.date===date)) return true;
+    }
+  }catch(e){ return true; }
+  return false;
+}
 function studentDone(s){ return (st.done||[]).indexOf(dkey(s.id, s.date)) > -1; }
 function nextLessonDate(sid, after){
   let best = null;
@@ -2203,6 +2236,7 @@ function toggleDone(sid){
   const k = dkey(sid, s.date), i = st.done.indexOf(k);
   if(i > -1){ st.done.splice(i,1); }
   else {
+    if(!lessonOnGrid(sid, s.date)) toast('No lesson is on the schedule for ' + s.date + '. Ticked anyway. Pick the right date above if this was wrong.');
     st.done.push(k);
     recordDoneLesson(s);
     s.date = nextLessonDate(sid, s.date);
@@ -2641,6 +2675,7 @@ document.addEventListener('click', e=>{
   if(act === 'newLesson'){ openLesson(null, todayKey(), null); return; }
   if(act === 'editLesson'){ openLesson(b.dataset.lid); return; }
   if(act === 'doneLesson'){ toggleDone(b.dataset.sid); return; }
+  if(act === 'pickLessonDate'){ const s = S(); if(s){ s.date = b.dataset.date; save(); renderPlan(); } return; }
   if(act === 'fillFromCards'){ fillFromCards(); return; }
   if(act === 'wk'){
     const n = +b.dataset.n;
