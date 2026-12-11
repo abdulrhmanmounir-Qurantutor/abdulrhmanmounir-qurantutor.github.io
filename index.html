@@ -356,6 +356,19 @@ html,body{overflow-x:hidden}
 .addgoal .go{border:1px dashed rgba(255,77,85,.4);color:#ff9aa0;background:#232429;padding:9px 16px;border-radius:10px;font-weight:700;font-size:14.5px}
 .addgoal .go:hover{background:rgba(255,77,85,.12)}
 
+/* ---------- drag a row to reorder it ---------- */
+.drag{flex:none;display:inline-flex;align-items:center;justify-content:center;width:18px;height:30px;
+  cursor:grab;user-select:none;-webkit-user-select:none;color:#8a8a94;background:transparent;border:0;
+  border-radius:7px;padding:0;touch-action:none}
+.drag:hover{color:#ff9aa0;background:rgba(255,255,255,.07)}
+.drag:active{cursor:grabbing}
+.row-drag{position:relative}
+.row-drag.dragging{opacity:.4}
+.row-drag.drop-top::before,.row-drag.drop-bot::before{content:'';position:absolute;left:0;right:0;height:3px;
+  border-radius:3px;background:#ff4d55;box-shadow:0 0 10px rgba(255,77,85,.75);pointer-events:none}
+.row-drag.drop-top::before{top:-4px}
+.row-drag.drop-bot::before{bottom:-4px}
+
 .totrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:15px}
 .totrow b{font-size:19px}
 .totrow .ok{color:var(--ok);font-weight:700}
@@ -584,6 +597,10 @@ h1,h2,.nameinput,.brand h1,.phead h2,.stage-card h2,.sum-head h2,.empty h3,.moda
 .histbody .ttl{font-weight:700;font-size:14.5px}
 .histbody .m{color:var(--muted);font-size:12.5px;font-weight:400}
 .histbody .nt{font-size:13.5px;margin-top:3px;white-space:pre-wrap}
+/* the task line reads as a task, not as another detail line */
+.nt.task{margin-top:9px;padding:8px 13px 8px 9px;border-radius:10px;border-left:6px solid #ff7b84;box-sizing:border-box;
+  background:rgba(255,90,100,.15);color:#ffe1e3;font-size:13.5px;font-weight:600;line-height:1.45;white-space:pre-wrap}
+.nt.task .m{color:#ffb8be;font-weight:800}
 @media(max-width:620px){
   .hrow{grid-template-columns:1fr 18px;gap:3px;padding:10px 12px}
   .hrow .hd,.hrow .hm,.hrow .hw{grid-column:1}
@@ -602,6 +619,14 @@ h1,h2,.nameinput,.brand h1,.phead h2,.stage-card h2,.sum-head h2,.empty h3,.moda
 .ledit{margin-left:6px;width:26px;height:26px;border-radius:8px;border:1px solid var(--line);
   background:transparent;color:#cfcfd8;font-size:14px;cursor:pointer;line-height:1;padding:0}
 .ledit:hover{color:var(--ink);border-color:rgba(255,255,255,.3)}
+/* each program button carries the program's own colour (sampled from his screenshot) */
+.lbtn[data-k="zoom"]{--lc:#0d84fc;--lct:#ffffff}
+.lbtn[data-k="meet"]{--lc:#f7ac02;--lct:#ffffff}
+.lbtn[data-k="teams"]{--lc:#b962f1;--lct:#ffffff}
+.lbtn[data-k]{background:var(--lc);border-color:var(--lc);color:var(--lct);text-shadow:0 1px 1px rgba(0,0,0,.18);font-weight:400}
+.lbtn[data-k]:hover{border-color:var(--lc);filter:brightness(1.07)}
+.lbtn.add[data-k]{background:rgba(255,255,255,.05);border-style:dashed;border-color:var(--lc);color:var(--lc);text-shadow:none}
+.lbtn.add[data-k] .sub{color:var(--lc);opacity:.85}
 
 /* ---------- white page, dark panels ---------- */
 body{background:#ffffff !important}
@@ -1203,7 +1228,10 @@ function seed(){
   ];
 }
 
-function defaultLinks(){ return {zoom:'https://us05web.zoom.us/start/videomeeting', meet:'https://meet.google.com/meet/vxy-wqkh-dyc'}; }
+const TEAMS_URL = 'https://teams.live.com/meet/9387248687263?p=zIoU7LPLHDmsrLDi1X';
+function defaultLinks(){ return {zoom:'https://us05web.zoom.us/start/videomeeting', meet:'https://meet.google.com/meet/vxy-wqkh-dyc', teams:TEAMS_URL}; }
+/* data saved before Teams existed gets his Teams link once; a removed link is kept as '' so it stays removed */
+function seedTeams(o){ if(o && typeof o==='object' && !('teams' in o)) o.teams = TEAMS_URL; return o; }
 let st = {wp:[], activeWp:null, students:[], active:null, lessons:[], exc:[], done:[], view:'workplace', links:defaultLinks()};
 try{
   const raw = localStorage.getItem(KEY);
@@ -1229,7 +1257,7 @@ try{
       st.done = Array.isArray(p.done) ? p.done.filter(x=>typeof x==='string') : [];
       st.view = (p.view==='schedule'||p.view==='payments') ? p.view : 'workplace';
       st.pay = Array.isArray(p.pay) ? p.pay.filter(x=>x && typeof x==='object' && x.sid && x.amt>0) : [];
-      st.links = (p.links && typeof p.links==='object') ? p.links : defaultLinks();
+      st.links = seedTeams((p.links && typeof p.links==='object') ? p.links : defaultLinks());
     }
   }
 }catch(e){}
@@ -1311,6 +1339,7 @@ function mmss(ms){ const t = Math.max(0, Math.ceil(ms/1000)); return String(Math
 function mins(ms){ return Math.round(ms/60000); }
 function totalPlanned(s){ return s.periods.reduce((a,p)=>a+p.min,0); }
 function totalSpent(s){ return s.periods.reduce((a,p)=>a+p.spent,0); }
+const GRIP = '<svg width="10" height="16" viewBox="0 0 10 16" fill="currentColor" aria-hidden="true"><circle cx="2.6" cy="3" r="1.4"/><circle cx="7.4" cy="3" r="1.4"/><circle cx="2.6" cy="8" r="1.4"/><circle cx="7.4" cy="8" r="1.4"/><circle cx="2.6" cy="13" r="1.4"/><circle cx="7.4" cy="13" r="1.4"/></svg>';
 function esc(t){ return String(t==null?'':t).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function fmtDate(iso){ if(!iso) return ''; const p = iso.split('-'); if(p.length<3) return iso; return (+p[2])+' '+(MONTHS[(+p[1])-1]||'')+' '+p[0]; }
 function safeUrl(u){ if(!u) return ''; u = String(u).trim(); if(!/^https?:\/\//i.test(u)) u = 'https://' + u; return u; }
@@ -1401,7 +1430,8 @@ function renderPlan(){
     <div class="targets">
       <div class="tgt-head"><span class="plab">Targets</span><span class="tiny muted">What he is working towards</span></div>
       <div class="tgt-list">
-        ${s.targets.map((t,i)=>`<div class="tgt">
+        ${s.targets.map((t,i)=>`<div class="tgt row-drag">
+          <span class="drag" draggable="true" data-drag="target" title="Drag to reorder">${GRIP}</span>
           <input data-field="target" data-tid="${i}" value="${esc(t)}" placeholder="e.g. Read the whole khatma with correct tajweed">
           <button class="del" data-act="delTarget" data-tid="${i}" title="Remove target">×</button>
         </div>`).join('')}
@@ -1413,7 +1443,8 @@ function renderPlan(){
       <p class="hint" style="margin:0 0 6px">The student's goals and how many minutes each one gets. If the total does not match the lesson length, press “Split evenly”.</p>
       <div id="goalRows">
         ${s.periods.map((p,i)=>`
-          <div class="grow">
+          <div class="grow row-drag">
+            <span class="drag" draggable="true" data-drag="goal" title="Drag to reorder">${GRIP}</span>
             <select data-field="type" data-pid="${i}">
               ${GOAL_KEYS.map(k=>`<option value="${k}" ${p.type===k?'selected':''}>${GOALS[k].label}</option>`).join('')}
             </select>
@@ -1655,14 +1686,15 @@ function chime(){
 }
 
 /* ================== header links ================== */
-const LINK_DEFS = {zoom:{label:'Zoom', ph:'https://zoom.us/j/1234567890'}, meet:{label:'Meet', ph:'https://meet.google.com/abc-defg-hij'}};
+const LINK_DEFS = {zoom:{label:'Zoom', ph:'https://zoom.us/j/1234567890'}, meet:{label:'Meet', ph:'https://meet.google.com/abc-defg-hij'}, teams:{label:'Teams', ph:'https://teams.live.com/meet/...'}};
 function renderLinks(){
   const el = $('linkBtns'); if(!el) return;
   if(!st.links || typeof st.links!=='object') st.links = {};
+  seedTeams(st.links);
   el.innerHTML = Object.keys(LINK_DEFS).map(k=>{
     const d = LINK_DEFS[k], url = st.links[k] || '';
     if(url){
-      return `<span class="lwrap"><a class="lbtn" href="${esc(safeUrl(url))}" target="_blank" rel="noopener" title="${esc(url)}">${d.label}</a>` +
+      return `<span class="lwrap"><a class="lbtn" data-k="${k}" href="${esc(safeUrl(url))}" target="_blank" rel="noopener" title="${esc(url)}">${d.label}</a>` +
              `<button class="ledit" data-act="editLink" data-k="${k}" title="Change the ${d.label} link"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button></span>`;
     }
     return `<span class="lwrap"><button class="lbtn add" data-act="editLink" data-k="${k}">${d.label}<span class="sub">add link</span></button></span>`;
@@ -1683,7 +1715,7 @@ function openLinkEditor(k){
 function saveLink(){
   const v = ($('linkUrl').value||'').trim();
   if(!st.links) st.links = {};
-  if(v) st.links[linkKey] = safeUrl(v); else delete st.links[linkKey];
+  if(v) st.links[linkKey] = safeUrl(v); else st.links[linkKey] = '';
   $('ovlLink').classList.remove('on');
   renderLinks(); save();
   toast(v ? LINK_DEFS[linkKey].label + ' link saved' : LINK_DEFS[linkKey].label + ' link removed');
@@ -1787,7 +1819,7 @@ function openHist(hid){
         ${bits.length?`<div class="m">${bits.join(' · ')}</div>`:''}
         ${p.how?`<div class="nt">${esc(p.how)}</div>`:''}
         ${p.notes?`<div class="nt"><span class="m">Notes:</span> ${esc(p.notes)}</div>`:''}
-        ${p.task?`<div class="nt"><span class="m">Task:</span> ${esc(p.task)}</div>`:''}
+        ${p.task?`<div class="nt task"><span class="m">Task:</span> ${esc(p.task)}</div>`:''}
       </div>`;
     }).join('');
   $('ovlHist').classList.add('on');
@@ -1827,7 +1859,7 @@ function renderSummary(){
             ${bits.length?`<div class="m">${bits.join(' · ')}</div>`:''}
             ${p.how?`<div class="nt">${esc(p.how)}</div>`:''}
             ${p.notes?`<div class="nt"><span class="m">Notes:</span> ${esc(p.notes)}</div>`:''}
-            ${p.task?`<div class="nt"><span class="m">Task:</span> ${esc(p.task)}</div>`:''}
+            ${p.task?`<div class="nt task"><span class="m">Task:</span> ${esc(p.task)}</div>`:''}
           </div>
         </div>`;
       }).join('')}
@@ -1925,6 +1957,66 @@ function emptyHTML(){
     <button class="btn-main" data-act="newStudent">+ Add student</button>
   </div></div>`;
 }
+
+/* ================== drag a row to reorder ================== */
+let dragRow = null;
+function moveArr(a, from, to){
+  if(from === to || from < 0 || to < 0 || from >= a.length || to >= a.length) return;
+  const x = a.splice(from,1)[0]; a.splice(to,0,x);
+}
+function clearDropMarks(){
+  document.querySelectorAll('.row-drag.drop-top,.row-drag.drop-bot').forEach(r=>r.classList.remove('drop-top','drop-bot'));
+}
+function moveGoal(s, from, to){
+  const keep = s.periods[s.cur] || null;      /* the running pointer follows the row it points at */
+  moveArr(s.periods, from, to);
+  if(keep){ const i = s.periods.indexOf(keep); if(i >= 0) s.cur = i; }
+  save(); renderPlan();
+}
+function moveTarget(s, from, to){
+  if(draft && draft.sid === s.id){ moveArr(draft.targets, from, to); paintBar(); }  /* keeps its place in the unsaved card */
+  else { s.targets = (s.targets||[]).slice(); moveArr(s.targets, from, to); save(); }
+  renderPlan();
+}
+document.addEventListener('dragstart', e=>{
+  const h = e.target.closest ? e.target.closest('.drag') : null; if(!h) return;
+  const row = h.closest('.row-drag'); if(!row) return;
+  dragRow = {kind:h.dataset.drag, row:row, list:row.parentElement, target:null};
+  row.classList.add('dragging');
+  try{ e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain','row'); }catch(err){}
+});
+document.addEventListener('dragover', e=>{
+  if(!dragRow) return;
+  const over = e.target.closest ? e.target.closest('.row-drag') : null;
+  if(!over || over === dragRow.row || over.parentElement !== dragRow.list) return;
+  e.preventDefault();
+  try{ e.dataTransfer.dropEffect = 'move'; }catch(err){}
+  const r = over.getBoundingClientRect();
+  const after = (e.clientY - r.top) > r.height/2;
+  clearDropMarks();
+  over.classList.add(after ? 'drop-bot' : 'drop-top');
+  dragRow.target = {row:over, after:after};
+});
+document.addEventListener('drop', e=>{
+  if(!dragRow) return;
+  e.preventDefault();
+  const d = dragRow; dragRow = null;
+  clearDropMarks(); d.row.classList.remove('dragging');
+  if(!d.target) return;
+  const s = S(); if(!s) return;
+  const rows = Array.from(d.list.children).filter(x=>x.classList.contains('row-drag'));
+  const from = rows.indexOf(d.row);
+  let to = rows.indexOf(d.target.row);
+  if(from < 0 || to < 0) return;
+  if(d.target.after) to++;
+  if(to > from) to--;
+  if(to === from) return;
+  if(d.kind === 'goal') moveGoal(s, from, to); else moveTarget(s, from, to);
+});
+document.addEventListener('dragend', ()=>{
+  if(dragRow && dragRow.row) dragRow.row.classList.remove('dragging');
+  dragRow = null; clearDropMarks();
+});
 
 /* ================== events ================== */
 document.addEventListener('input', e=>{
@@ -2986,7 +3078,7 @@ function bpNorm(p){
     .map(l=>({id:l.id||uid('l'), day:l.day, start:l.start,
               dur:[30,45,60].indexOf(l.dur)>-1 ? l.dur : 60,
               sid:l.sid||null, name:l.name||'', wid:l.wid||null}));
-  const links = (p.links && typeof p.links==='object') ? p.links : defaultLinks();
+  const links = seedTeams((p.links && typeof p.links==='object') ? p.links : defaultLinks());
   const exc = (Array.isArray(p.exc) ? p.exc : []).filter(x=>x && typeof x==='object' && x.date && (x.type==='cancel' || x.type==='add'));
   const done = (Array.isArray(p.done) ? p.done : []).filter(x=>typeof x==='string');
   const pay = (Array.isArray(p.pay) ? p.pay : []).filter(x=>x && typeof x==='object' && x.sid && x.amt>0);
