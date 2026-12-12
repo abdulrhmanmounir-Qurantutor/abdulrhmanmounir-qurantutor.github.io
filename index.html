@@ -1161,7 +1161,7 @@ const GOALS = {
             goal:'Keep a steady pace through the khatma and correct his recitation.'},
   tajweed: {label:'Tajweed rule',     title:"Today's rule",        hint:'e.g. Madd Muttasil', color:'#ff4d55', tint:'rgba(255,77,85,.07)',
             goal:'One rule only, applied to the text he is reading, with examples.'},
-  arabic:  {label:'Arabic reading',   title:'Lesson or passage',   hint:'e.g. the school lesson', color:'#ff4d55', tint:'rgba(255,77,85,.07)',
+  arabic:  {label:'Arabic Lesson',   title:'Lesson or passage',   hint:'e.g. the school lesson', color:'#ff4d55', tint:'rgba(255,77,85,.07)',
             goal:'Reading and clear pronunciation, plus the meaning of the new words.'},
   islamic: {label:'Islamic studies',  title:'Topic or surah',      hint:'e.g. Surat Al-Falaq', color:'#ff4d55', tint:'rgba(255,77,85,.07)',
             goal:'A short surah in full: reading, meaning, the main idea, and how it applies to him.'},
@@ -1794,7 +1794,6 @@ function histText(h, s){
     if(p.title) line += ' (' + p.title + ')';
     L.push(line);
     if(p.how) L.push('   Plan: ' + String(p.how).replace(/\n/g,' / '));
-    if(p.link) L.push('   Link: ' + safeUrl(p.link));
     if(p.notes) L.push('   Notes: ' + String(p.notes).replace(/\n/g,' / '));
     if(p.task) L.push('   Task: ' + String(p.task).replace(/\n/g,' / '));
   });
@@ -1813,7 +1812,6 @@ function openHist(hid){
       const g = GOALS[p.type] || GOALS.other;
       const bits = [];
       if(p.title) bits.push(`${g.title}: ${esc(p.title)}`);
-      if(p.link) bits.push(`Link: ${esc(p.link)}`);
       return `<div class="hrow2">
         <div class="ttl">${i+1}. ${g.label} <span class="m">· ${p.min} min${p.spent?' · used '+p.spent:''}</span></div>
         ${bits.length?`<div class="m">${bits.join(' · ')}</div>`:''}
@@ -1852,8 +1850,7 @@ function renderSummary(){
         const g = GOALS[p.type] || GOALS.other;
         const bits = [];
         if(p.title) bits.push(`${g.title}: ${esc(p.title)}`);
-        if(p.link) bits.push(`Link: ${esc(p.link)}`);
-        return `<div class="sumrow">
+          return `<div class="sumrow">
           <div class="nm"><span class="ttl"><i style="background:${g.color}"></i>${g.label}</span><span class="m">${mins(p.spent)} / ${p.min} min</span></div>
           <div class="bd">
             ${bits.length?`<div class="m">${bits.join(' · ')}</div>`:''}
@@ -1902,7 +1899,6 @@ function summaryText(){
     if(p.title) line += ` (${p.title})`;
     L.push(line);
     if(p.how) L.push('   Plan: ' + p.how.replace(/\n/g,' / '));
-    if(p.link) L.push('   Link: ' + safeUrl(p.link));
     if(p.notes) L.push('   Notes: ' + p.notes.replace(/\n/g,' / '));
     if(p.task) L.push('   Task: ' + String(p.task).replace(/\n/g,' / '));
   });
