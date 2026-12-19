@@ -1292,6 +1292,17 @@ body.sx-full .sx-wrap{height:100%;min-height:0}
 .sx-chip .sx-dot{width:16px;height:16px}
 .sx-chip .sx-bar{width:18px}
 .sx-chip .sx-mini{width:22px;height:16px}
+/* a tool and the values that belong to it sit inside one thin outline */
+.sx-box{display:flex;align-items:center;gap:3px;flex:none;margin:0 2px;padding:1px 4px;
+  border:1px solid rgba(255,255,255,.32);border-radius:11px;background:rgba(255,255,255,.03)}
+.sx-box>*{flex:none}
+/* the typing size keeps its own small square inside the Text box */
+.sx-chip.sx-sq{width:32px;min-width:32px;height:32px;padding:0;margin-left:4px;border-radius:9px;
+  border-color:rgba(255,255,255,.34);background:rgba(255,255,255,.04)}
+.sx-chip.sx-sq b{font-size:13px}
+/* a dark colour still reads as a filled dot, not an empty ring */
+.sx-chip .sx-dot{border-color:rgba(255,255,255,.5);box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.sx-chip .sx-dot{border:0;box-shadow:0 0 0 2px rgba(255,255,255,.78)}
 
 </style>
 </head>
@@ -4179,8 +4190,14 @@ function render(){
   if(boxEd) placeBoxFrame();     /* the text box frame follows pan and zoom */
 }
 
+/* while an object's text is being edited, the editor shows it: drawing it on the
+   canvas as well leaves a ghost copy behind the letters, so it is skipped here */
+function isEditing(o){
+  return !!o && ((editor && editor.o===o) || (boxEd && boxEd.o===o));
+}
 function drawObj(t,o){
   if(!o) return;
+  if(o.t==='x' && isEditing(o)) return;
   if(o.t==='p') drawStroke(t,o);
   else if(o.t==='s') drawShape(t,o);
   else if(o.t==='x') drawText(t,o);
@@ -4758,7 +4775,7 @@ function openEd(world, existing){
   el.value = existing ? existing.v : '';
   fr.appendChild(el);
   var obj = existing || {t:'x',x:world.x,y:world.y,v:'',s:size,c:B.color,d:'rtl',f:(B&&B.font)||'naskh'};
-  editor={el:el,o:obj,isNew:!existing,locked:!!existing,frame:fr};
+  editor={el:el,o:obj,isNew:!existing,locked:!!existing,frame:fr,orig:el.value};
   el.style.fontSize=(size*cam.k)+'px';
   el.style.fontFamily=fontCss(obj.f || (B&&B.font));
   el.style.color=obj.c;
@@ -4774,7 +4791,17 @@ function openEd(world, existing){
     sizeEd(); placeEd();
   });
   el.addEventListener('keydown',function(ev){
-    if(ev.key==='Escape'||(ev.key==='Enter'&&(ev.ctrlKey||ev.metaKey))){ ev.preventDefault(); closeEd(true); }
+    if(ev.key==='Escape'||(ev.key==='Enter'&&(ev.ctrlKey||ev.metaKey))){ ev.preventDefault(); closeEd(true); ev.stopPropagation(); return; }
+    var m=ev.ctrlKey||ev.metaKey, k=ev.key;
+    if(m && !ev.altKey && (k==='z'||k==='Z'||k==='y'||k==='Y')){
+      var isRedo = (k==='y'||k==='Y') || ev.shiftKey;
+      /* typing in the box undoes inside the box; with nothing typed yet, the board undoes */
+      if(el.value!==editor.orig) return;
+      ev.preventDefault(); ev.stopPropagation();
+      closeEd(true);
+      if(isRedo) redo(); else undo();
+      return;
+    }
     ev.stopPropagation();
   });
   el.addEventListener('blur',function(){ if(editor && !editor.drag) closeEd(true); });
@@ -5272,7 +5299,7 @@ function drawNote(t,o){
   t.fill();
   t.strokeStyle='rgba(0,0,0,.16)'; t.lineWidth=1/cam.k; t.stroke();
   var s=o.s||18;
-  if(o.v){
+  if(o.v && !isEditing(o)){
     t.fillStyle=inkOn(o.c);
     t.font=s+'px '+fontCss(o.f||(B&&B.font));
     t.textBaseline='top'; t.direction='rtl'; t.textAlign='right';
@@ -5354,7 +5381,7 @@ function dropConnectors(id){
 /* ---------- text inside a shape ---------- */
 function shapeTextSize(o){ return o.s || Math.max(13, Math.min(30, Math.abs(o.y2-o.y1)*0.3)); }
 function drawShapeText(t,o){
-  if(!o.v) return;
+  if(!o.v || isEditing(o)) return;
   var b=bounds(o); if(!b) return;
   var pad=14/cam.k;
   var maxW=Math.max(24, (b.x1-b.x0)-pad*2);
@@ -5400,7 +5427,7 @@ function openBoxText(o){
   el.spellcheck=false;
   el.value=o.v||'';
   fr.appendChild(el);
-  boxEd={el:el,o:o,frame:fr};
+  boxEd={el:el,o:o,frame:fr,orig:el.value};
   el.style.fontFamily=fontCss(o.f||(B&&B.font));
   el.style.color=(o.t==='n')?inkOn(o.c):(o.tc||o.c);
   el.style.textAlign=(o.t==='n')?'right':'center';
@@ -5410,8 +5437,17 @@ function openBoxText(o){
   setTimeout(function(){ try{ el.focus(); el.setSelectionRange(el.value.length,el.value.length); }catch(e){} },0);
   el.addEventListener('input',function(){ placeBoxFrame(); });
   el.addEventListener('keydown',function(ev){
-    if(ev.key==='Escape'){ ev.preventDefault(); closeBoxText(false); }
-    else if(ev.key==='Enter'&&(ev.ctrlKey||ev.metaKey)){ ev.preventDefault(); closeBoxText(true); }
+    if(ev.key==='Escape'){ ev.preventDefault(); closeBoxText(false); ev.stopPropagation(); return; }
+    if(ev.key==='Enter'&&(ev.ctrlKey||ev.metaKey)){ ev.preventDefault(); closeBoxText(true); ev.stopPropagation(); return; }
+    var m=ev.ctrlKey||ev.metaKey, k=ev.key;
+    if(m && !ev.altKey && (k==='z'||k==='Z'||k==='y'||k==='Y')){
+      var isRedo = (k==='y'||k==='Y') || ev.shiftKey;
+      if(el.value!==boxEd.orig) return;
+      ev.preventDefault(); ev.stopPropagation();
+      closeBoxText(true);
+      if(isRedo) redo(); else undo();
+      return;
+    }
     ev.stopPropagation();
   });
   el.addEventListener('blur',function(){ if(boxEd && !teDrag) closeBoxText(true); });
@@ -5844,12 +5880,27 @@ function drawConnHandles(t,o){
 }
 
 /* ---------- the toolbar, in FigJam's order ---------- */
+/* left to right: Move, Hand | (Marker, stroke width, colour) | (Text, typing size) |
+   Highlight, Eraser | Sticky, Shape, Connect | Stamps | background | Media.
+   A nested array is drawn inside one thin outline, so a tool and the values that
+   belong to it read as one small box: the pen with its stroke and colour, and the
+   Text tool with the size it types at. */
 var FJ_GROUPS=[
   [{id:'select',label:'Move',key:'V'},{id:'hand',label:'Hand',key:'H'}],
-  [{id:'pen',label:'Marker',key:'M'},{id:'hlite',label:'Highlight',key:'⇧M'},{id:'eraser',label:'Eraser',key:'⇧E'}],
+  [[{id:'pen',label:'Marker',key:'M'},'wid','col']],
+  [[{id:'text',label:'Text',key:'T'},'size']],
+  [{id:'hlite',label:'Highlight',key:'⇧M'},{id:'eraser',label:'Eraser',key:'⇧E'}],
   [{id:'note',label:'Sticky',key:'S'},{id:'shape',label:'Shape',key:'R'},{id:'connect',label:'Connect',key:'L'}],
-  [{id:'text',label:'Text',key:'T'},{id:'stamp',label:'Stamps',key:'E'}]
+  [{id:'stamp',label:'Stamps',key:'E'}],
+  ['bg'],
+  ['media']
 ];
+function chipHtml(kind){
+  if(kind==='size') return '<button type="button" class="sx-chip sx-sq" data-sxchip="size" title="Text size, 1 to 5"><b>2</b></button>';
+  if(kind==='col') return '<button type="button" class="sx-chip" data-sxchip="col" title="Colour"><i class="sx-dot"></i></button>';
+  if(kind==='wid') return '<button type="button" class="sx-chip" data-sxchip="wid" title="Stroke width"><i class="sx-bar"></i></button>';
+  return '<button type="button" class="sx-chip" data-sxchip="bg" title="Background lines"><span class="sx-mini"></span></button>';
+}
 
 /* ---------- one chip per value group; the rest of the choices wait behind a press ---------- */
 function widthPx(w){
@@ -5946,23 +5997,22 @@ document.addEventListener('pointerdown',function(e){
 window.addEventListener('resize',function(){ if(chipOpen) closeChips(); });
 document.addEventListener('scroll',function(){ if(chipOpen) closeChips(); },true);
 
+function toolItemHtml(t){
+  if(Array.isArray(t)) return '<span class="sx-box">'+t.map(toolItemHtml).join('')+'</span>';
+  if(typeof t==='string'){
+    if(t==='media') return '<button type="button" class="sx-tool sx-plus" id="sxImgBtn" title="Add media — an image, or paste one with Ctrl+V">'+svg(ICO.plus,2.2)+'<b>Media</b></button>';
+    return chipHtml(t);
+  }
+  var extra = t.id==='shape' ? ' data-pop="sxShapePop"' : (t.id==='stamp' ? ' data-pop="sxStampWheel"' : '');
+  return '<button type="button" class="sx-tool" data-sxt="'+t.id+'" title="'+t.label+(t.key?' ('+t.key+')':'')+'"'+extra+'>'+svg(ICO[t.id]||ICO.select)+'<b>'+t.label+'</b></button>';
+}
 function buildTools(){
   var box=$id('sxTools'); if(!box) return;
   var h='';
   FJ_GROUPS.forEach(function(g,gi){
     if(gi) h+='<span class="sx-sep"></span>';
-    g.forEach(function(t){
-      var extra = t.id==='shape' ? ' data-pop="sxShapePop"' : (t.id==='stamp' ? ' data-pop="sxStampWheel"' : '');
-      h+='<button type="button" class="sx-tool" data-sxt="'+t.id+'" title="'+t.label+(t.key?' ('+t.key+')':'')+'"'+extra+'>'+svg(ICO[t.id]||ICO.select)+'<b>'+t.label+'</b></button>';
-    });
+    h+=g.map(toolItemHtml).join('');
   });
-  h+='<span class="sx-sep"></span><div class="sx-chips">';
-  h+='<button type="button" class="sx-chip" data-sxchip="size" title="Text size, 1 to 5"><b>2</b></button>';
-  h+='<button type="button" class="sx-chip" data-sxchip="col" title="Colour"><i class="sx-dot"></i></button>';
-  h+='<button type="button" class="sx-chip" data-sxchip="wid" title="Stroke width"><i class="sx-bar"></i></button>';
-  h+='<button type="button" class="sx-chip" data-sxchip="bg" title="Background lines"><span class="sx-mini"></span></button>';
-  h+='</div><span class="sx-sep"></span>';
-  h+='<button type="button" class="sx-tool sx-plus" id="sxImgBtn" title="Add media — an image, or paste one with Ctrl+V">'+svg(ICO.plus,2.2)+'<b>Media</b></button>';
   box.innerHTML=h;
 
   box.addEventListener('click',function(e){
@@ -6301,6 +6351,11 @@ function whoName(){
 function studentsHere(){
   try{ return (W().students||[]).map(function(x){ return {id:x.id, name:x.name||'Student'}; }); }catch(e){ return []; }
 }
+/* the menu reads as first names only; the full name stays on the row as its tooltip */
+function firstName(n){
+  var v=String(n==null?'':n).replace(/\s+/g,' ').trim();
+  return v ? v.split(' ')[0] : 'Student';
+}
 function renderWho(){
   var n=$id('sxWhoName'); if(n) n.textContent = whoName();
 }
@@ -6311,15 +6366,26 @@ function buildWhoMenu(){
   var TICK='<svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg>';
   var wps=[];
   try{ wps=(st.wp||[]).slice(); }catch(e){}
+  /* a student belongs to the workplace that holds them; if the saved data ever carries the
+     same record twice (a restored backup, or the same workplace listed twice), the menu
+     still lists that student once, under the first workplace that holds them. */
+  var seenS={}, seenW={};
   wps.forEach(function(w){
     var list=(w && w.students)||[];
     if(!list.length) return;
-    total += list.length;
-    h += '<div class="sx-wgrp">'+esc(w.name||'Workplace')+'</div>';
+    if(w && w.id){ if(seenW[w.id]) return; seenW[w.id]=1; }
+    var fresh=[];
     list.forEach(function(x){
+      if(x && x.id){ if(seenS[x.id]) return; seenS[x.id]=1; }
+      fresh.push(x);
+    });
+    if(!fresh.length) return;
+    total += fresh.length;
+    h += '<div class="sx-wgrp">'+esc(w.name||'Workplace')+'</div>';
+    fresh.forEach(function(x){
       var on = !!(cur && cur.id===x.id);
-      h += '<button type="button" role="menuitem" class="sx-wmi'+(on?' on':'')+'" data-wid="'+w.id+'" data-sid="'+x.id+'">'+
-        '<span class="nm">'+esc(x.name||'Student')+'</span>'+(on?TICK:'')+'</button>';
+      h += '<button type="button" role="menuitem" class="sx-wmi'+(on?' on':'')+'" data-wid="'+w.id+'" data-sid="'+x.id+'" title="'+esc(x.name||'Student')+'">'+
+        '<span class="nm">'+esc(firstName(x.name))+'</span>'+(on?TICK:'')+'</button>';
     });
   });
   if(!total) h = '<div class="sx-wempty">No students yet</div>';
