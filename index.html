@@ -1240,7 +1240,7 @@ body.sx-full .sx-wrap{height:100%;min-height:0}
 .sx-pbg.on b{color:#fff}
 /* the box editor's frame: press the frame to drag the box while typing in it */
 .sx-teframe{position:absolute;z-index:5;border:1.5px solid rgba(255,77,85,.85);border-radius:7px;
-  background:rgba(255,255,255,.9);box-shadow:0 3px 12px rgba(0,0,0,.12);cursor:grab;touch-action:none}
+  background:#fff;box-shadow:0 3px 12px rgba(0,0,0,.12);cursor:grab;touch-action:none}
 .sx-teframe.grabon{cursor:grabbing}
 .sx-teframe .sx-te-box{position:absolute;left:6px;top:6px;right:6px;bottom:6px;width:auto;height:auto;
   border:0;background:transparent;border-radius:0;box-shadow:none;padding:0;margin:0;overflow:auto;resize:none;outline:none}
@@ -4169,6 +4169,9 @@ function bg(t,v,s,w,h){
 }
 
 function render(){
+  if(boxEd && boxEd.o && boxEd.o.id && B && B.o){
+    if(B.o.indexOf(boxEd.o)<0) for(var bi=0;bi<B.o.length;bi++) if(B.o[bi].id===boxEd.o.id){ boxEd.o=B.o[bi]; break; }
+  }
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.fillStyle = '#fff'; ctx.fillRect(0,0,vw,vh);
   bg(ctx,cam,dpr,vw,vh);
@@ -4193,7 +4196,12 @@ function render(){
 /* while an object's text is being edited, the editor shows it: drawing it on the
    canvas as well leaves a ghost copy behind the letters, so it is skipped here */
 function isEditing(o){
-  return !!o && ((editor && editor.o===o) || (boxEd && boxEd.o===o));
+  if(!o) return false;
+  /* matched by id as well as by reference: a board re-read from storage hands back
+     new objects, and the open editor must still own the copy it is typing into */
+  if(editor && (editor.o===o || (o.id && editor.o.id===o.id))) return true;
+  if(boxEd && (boxEd.o===o || (o.id && boxEd.o.id===o.id))) return true;
+  return false;
 }
 function drawObj(t,o){
   if(!o) return;
@@ -4577,6 +4585,7 @@ function onMove(e){
   var p=sp(e), w=tw(p);
   if(drag.mode==='pan'){
     cam.x=drag.cx-(p.x-drag.sx)/cam.k; cam.y=drag.cy-(p.y-drag.sy)/cam.k;
+    if(B) B.cam={x:cam.x,y:cam.y,k:cam.k};   /* a pan is where he left the page, so it is kept */
     paint(); persist(900); return;
   }
   if(drag.mode==='move'){
@@ -5428,6 +5437,10 @@ function openBoxText(o){
   el.value=o.v||'';
   fr.appendChild(el);
   boxEd={el:el,o:o,frame:fr,orig:el.value};
+  /* the frame covers the box while typing: it takes the box's own colour, so the
+     note never looks like a white sheet and no canvas copy can show through */
+  if(o.t==='n' && o.c) fr.style.background=o.c;
+  else if(o.t==='s' && o.fill) fr.style.background=o.fill;
   el.style.fontFamily=fontCss(o.f||(B&&B.font));
   el.style.color=(o.t==='n')?inkOn(o.c):(o.tc||o.c);
   el.style.textAlign=(o.t==='n')?'right':'center';
@@ -6301,10 +6314,16 @@ document.addEventListener('keydown',function(e){
     backToApp(); return;
   }
   if(crop) return;
-  if((e.key==='Delete'||e.key==='Backspace')&&sel){
+  if(e.key==='Delete'||e.key==='Backspace'){
+    /* the whole selection goes, whether it is one object or several, whatever kind */
+    var gone = (selSet && selSet.length>1) ? selSet.slice() : (sel ? [sel] : []);
+    if(!gone.length) return;
     e.preventDefault();
-    var i=B.o.indexOf(sel);
-    if(i>=0){ dropConnectors(sel.id); B.o.splice(i,1); sel=null; pushH(); paint(); }
+    for(var gi=0; gi<gone.length; gi++){
+      var o=gone[gi], i=B.o.indexOf(o);
+      if(i>=0){ if(o.id) dropConnectors(o.id); B.o.splice(i,1); }
+    }
+    selOne(null); paint(); persist(); pushH();
     return;
   }
   if(e.key===' '&&!spaceDown&&!mod){ spaceDown=true; e.preventDefault(); return; }
