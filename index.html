@@ -6356,8 +6356,13 @@ function firstName(n){
   var v=String(n==null?'':n).replace(/\s+/g,' ').trim();
   return v ? v.split(' ')[0] : 'Student';
 }
+/* the header reads the first name too, with the full name on the button as its tooltip */
 function renderWho(){
-  var n=$id('sxWhoName'); if(n) n.textContent = whoName();
+  var s=curStu();
+  var full = s ? (s.name || 'Student') : 'No student';
+  var n=$id('sxWhoName'); if(n) n.textContent = s ? firstName(s.name) : 'No student';
+  var b=$id('sxWhoBtn');
+  if(b){ b.setAttribute('title', full); b.setAttribute('aria-label', 'Switch student — '+full); }
 }
 /* the whole roster, grouped under its workplace */
 function buildWhoMenu(){
