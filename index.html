@@ -4392,7 +4392,13 @@ function hitTest(wx,wy,tol){
 }
 
 /* ---------- history ---------- */
-function snap(){ return JSON.stringify((B&&B.o)||[]); }
+/* a step is the whole board as it stood: the objects and the view and the tool
+   values, so a colour, a stroke width, a background or a pan undoes like a stroke */
+function snap(){
+  if(!B) return '{}';
+  return JSON.stringify({o:B.o||[], cam:{x:cam.x,y:cam.y,k:cam.k},
+    bg:B.bg||'plain', color:B.color||'#26272c', width:B.width||4, size:B.size||2, font:B.font||'naskh'});
+}
 function pushH(){
   if(!B) return;
   var s = snap();
@@ -4403,8 +4409,18 @@ function pushH(){
   updH(); persist(500);
 }
 function applyH(){
-  try{ B.o = JSON.parse(hist[hi])||[]; }catch(e){ B.o=[]; }
-  sel = null; paint(); updH(); persist(500);
+  var s={}; try{ s=JSON.parse(hist[hi])||{}; }catch(e){ s={}; }
+  if(B){
+    B.o = s.o || [];
+    if(s.cam){ cam = {x:s.cam.x, y:s.cam.y, k:s.cam.k}; B.cam = {x:cam.x, y:cam.y, k:cam.k}; }
+    if(s.bg) B.bg = s.bg;
+    if(s.color) B.color = s.color;
+    if(s.width) B.width = s.width;
+    if(s.size) B.size = s.size;
+    if(s.font) B.font = s.font;
+  }
+  sel = null; selSet = []; live = null; connFrom = null; marquee = null;
+  updZoom(); refreshTools(); paint(); updH(); persist(500);
 }
 function undo(){ if(hi>0){ hi--; applyH(); return true; } return false; }
 function redo(){ if(hi<hist.length-1){ hi++; applyH(); return true; } return false; }
@@ -4740,14 +4756,18 @@ function onUp(e){
   if(mode==='move'&&drag.moved) pushH();
   if(mode==='resize'&&drag.moved) pushH();
   if(mode==='laser'){ drag=null; requestAnimationFrame(laserTick); return; }
-  if(mode==='pan'){ boardEl.classList.remove('pan'); persist(700); }
+  if(mode==='pan'){ boardEl.classList.remove('pan'); pushH(); persist(700); }
   if(mode==='crop'){ drag=null; paint(); return; }
   drag=null; paint();
 }
+/* the eraser rubs out what was drawn by hand: pen and highlighter strokes, nothing
+   else. Pictures, typed text, stickies, shapes and connectors are left untouched,
+   even when a stroke sits on top of them. */
 function eraseAt(w){
   var tol=6/cam.k, ch=false, list=B.o;
   for(var i=list.length-1;i>=0;i--){
-    if(hit(list[i],w.x,w.y,tol)){ dropConnectors(list[i].id); list.splice(i,1); ch=true; }
+    if(!list[i] || list[i].t!=='p') continue;
+    if(hit(list[i],w.x,w.y,tol)){ list.splice(i,1); ch=true; }
   }
   if(ch){ drag.ch=true; paint(); }
 }
@@ -5948,18 +5968,31 @@ function chipPop(kind){
   el.addEventListener('click',function(e){
     var b=e.target.closest('button'); if(!b||!B) return;
     if(b.dataset.sxsz){ setTextStep(+b.dataset.sxsz); closeChips(); return; }
-    if(b.dataset.sxc){ B.color=b.dataset.sxc; refreshTools(); persist(); closeChips(); return; }
-    if(b.dataset.sxw){ B.width=+b.dataset.sxw; refreshTools(); persist(); closeChips(); return; }
-    if(b.dataset.sxb){ B.bg=b.dataset.sxb; refreshTools(); paint(); persist(); closeChips(); return; }
+    if(b.dataset.sxc){ B.color=b.dataset.sxc; applyColorToSel(b.dataset.sxc); refreshTools(); paint(); pushH(); persist(); closeChips(); return; }
+    if(b.dataset.sxw){ B.width=+b.dataset.sxw; refreshTools(); pushH(); persist(); closeChips(); return; }
+    if(b.dataset.sxb){ B.bg=b.dataset.sxb; refreshTools(); paint(); pushH(); persist(); closeChips(); return; }
   });
   var cu=el.querySelector('#sxCustom');
   if(cu){
     if(B) cu.value=B.color;
-    cu.addEventListener('input',function(){ if(!B) return; B.color=cu.value; refreshTools(); persist(); });
-    cu.addEventListener('change',function(){ closeChips(); });
+    cu.addEventListener('input',function(){ if(!B) return; B.color=cu.value; applyColorToSel(cu.value); refreshTools(); paint(); persist(); });
+    cu.addEventListener('change',function(){ pushH(); persist(); closeChips(); });
   }
   CHIPS[kind]=el;
   return el;
+}
+/* a colour picked with something selected recolours the selection, the way a
+   whiteboard is expected to behave; with nothing selected it sets the pen colour */
+function applyColorToSel(c){
+  if(!B) return false;
+  var list = (selSet && selSet.length) ? selSet.slice() : (sel ? [sel] : []);
+  if(!list.length) return false;
+  for(var i=0;i<list.length;i++){
+    var o=list[i]; if(!o) continue;
+    o.c = c;
+    if(o.t==='x' && o.tc) o.tc = c;
+  }
+  return true;
 }
 function setTextStep(n){
   if(!B) return;
@@ -6289,12 +6322,18 @@ document.addEventListener('keydown',function(e){
   var scr=$id('screen-session');
   if(!scr || !scr.classList.contains('on')) return;
   if(!B){ if(e.key==='Escape'){ if(whoOpen()){ closeWhoMenu(); return; } backToApp(); } return; }
-  var t=e.target, tag=(t&&t.tagName||'').toLowerCase();
+  var t=e.target, tag=(t&&t.tagName||'').toLowerCase(), mod=e.ctrlKey||e.metaKey;
+  /* a text field keeps its own undo; anywhere else - a chip, a colour picker, a
+     button, the canvas - Ctrl+Z belongs to the board and is never swallowed */
+  var typing = tag==='textarea' || !!(t&&t.isContentEditable) ||
+    (tag==='input' && !/^(color|checkbox|radio|range|file|button|submit|reset)$/i.test((t&&t.type)||'text'));
+  if(mod && !typing && /^(z|y)$/i.test(e.key||'')){
+    e.preventDefault();
+    if(e.key.toLowerCase()==='y' || e.shiftKey){ if(!redo()) toast('Nothing to redo'); }
+    else{ if(!undo()) toast('Nothing to undo'); }
+    return;
+  }
   if(tag==='input'||tag==='textarea'||(t&&t.isContentEditable)) return;
-  var mod=e.ctrlKey||e.metaKey;
-  if(mod&&!e.shiftKey&&(e.key==='z'||e.key==='Z')){ e.preventDefault(); if(!undo()) toast('Nothing to undo'); return; }
-  if(mod&&e.shiftKey&&(e.key==='z'||e.key==='Z')){ e.preventDefault(); if(!redo()) toast('Nothing to redo'); return; }
-  if(mod&&(e.key==='y'||e.key==='Y')){ e.preventDefault(); if(!redo()) toast('Nothing to redo'); return; }
   if(e.key==='Escape'){
     if(whoOpen()){ closeWhoMenu(); return; }
     if(boxEd){ closeBoxText(false); return; }
