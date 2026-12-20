@@ -858,8 +858,8 @@ body{background:#ffffff !important}
 .sx-te{position:absolute;z-index:5;margin:0;padding:2px 3px;border:1px dashed rgba(255,77,85,.85);border-radius:4px;
   background:rgba(255,255,255,.88);resize:none;overflow:hidden;line-height:1.32;outline:none;white-space:pre;
   box-shadow:0 3px 12px rgba(0,0,0,.12);min-width:34px;font-family:'NNk','NSo',sans-serif}
-.sx-tools{display:flex;align-items:center;gap:2px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);
-  border-radius:var(--r);padding:4px 6px}
+.sx-tools{display:flex;align-items:center;gap:2px;flex-wrap:nowrap;justify-content:space-between;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r);padding:3px 5px}
 .sx-tool{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:34px;height:38px;
   border-radius:10px;border:1px solid transparent;color:var(--muted);transition:.13s}
 .sx-tool:hover{background:rgba(255,255,255,.07);color:#fff}
@@ -867,7 +867,7 @@ body{background:#ffffff !important}
 .sx-tool.on svg{color:var(--red)}
 .sx-tool svg{width:14px;height:14px}
 .sx-tool b{font-size:7px;font-weight:700;line-height:1.1;letter-spacing:-.1px}
-.sx-sep{width:1px;height:24px;background:var(--line);margin:0 1px;flex:none}
+.sx-sep{width:1px;height:18px;background:var(--line);margin:0 1px;flex:none}
 .sx-ico{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#c9ccd6}
 .sx-ico:hover{background:rgba(255,255,255,.08);color:#fff}
 .sx-ico svg{width:16px;height:16px}
@@ -953,13 +953,14 @@ body{background:#ffffff !important}
   .sx-rblock{padding:6px 7px}
   .sx-rhead{margin-bottom:6px}
   .sx-parts,.sx-refs{gap:6px}
-  .sx-tool{width:40px;height:42px}
-  .sx-tool b{font-size:8.5px}
+  .sx-tool{width:30px;height:34px}
+  .sx-tool b{font-size:6.5px}
   .sx-sw{width:17px;height:17px}
   .sx-cw{width:17px;height:17px}
   .sx-w{width:24px}
   .sx-bg{width:24px;height:24px}
 }
+/* the tool row stays one line: it tightens rather than wrapping */
 @media(max-width:820px){
   .sx-body{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
   .sx-rail{flex-direction:row;overflow-x:auto;overflow-y:visible;gap:8px;padding-bottom:4px}
@@ -980,7 +981,7 @@ body{background:#ffffff !important}
   .sx-tools{margin-top:8px}
   .sx-rail{margin-top:8px}
   .sx-tool b{display:none}
-  .sx-tool{width:40px;height:40px}
+  .sx-tool{width:30px;height:30px}
   .sx-hint{display:none}
 }
 
@@ -1139,7 +1140,7 @@ body.sx-full .sx-wrap{height:100%;min-height:0}
 }
 
 /* ---------- nothing floats over the canvas any more ---------- */
-.sx-foot{display:flex;align-items:center;gap:8px;min-width:0}
+.sx-foot{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:nowrap}
 .sx-foot .sx-tools{flex:1 1 auto;min-width:0}
 .sx-foot .sx-hud{position:static;bottom:auto;left:auto;flex:none}
 .sx-foot .sx-hint{position:static;bottom:auto;right:auto;flex:none;background:none;padding:0;
@@ -1178,12 +1179,37 @@ body.sx-full .sx-wrap{height:100%;min-height:0}
   .sx-body.railoff .sx-whobtn[aria-expanded="true"] svg{transform:rotate(-90deg)}
   .sx-body.railoff .sx-rheadbar .sx-whomenu{top:-4px;right:calc(100% + 6px);left:auto}
 }
+/* the tool row stays one line: it tightens rather than wrapping */
+@media(max-width:1250px){
+  /* the zoom cluster drops to its own line instead of squeezing the tools */
+  .sx-foot{flex-wrap:wrap}
+  .sx-foot .sx-tools{flex:1 1 100%}
+  .sx-foot .sx-hud{order:3;margin-left:auto}
+  .sx-foot .sx-hint{order:2}
+}
+@media(max-width:1180px){
+  .sx-tools{gap:2px;padding:3px 5px}
+  .sx-tool{width:28px;height:33px}
+  .sx-sep{margin:0}
+}
+@media(max-width:1000px){
+  .sx-tools{gap:1px;padding:3px 4px}
+  .sx-tool{width:24px;height:29px}
+  .sx-tool b{font-size:6px}
+  .sx-sep{margin:0}
+  .sx-tools .sx-chip{min-width:18px;padding:0 3px}
+  .sx-tools .sx-box{gap:1px;padding:0 2px}
+}
 @media(max-width:820px){
   .sx-rail{flex-direction:column;overflow:visible;gap:6px}
   .sx-rbody{flex-direction:row;overflow-x:auto;overflow-y:visible;gap:8px;padding-bottom:4px}
 }
 @media(max-width:700px){
   .sx-foot{flex-wrap:wrap;gap:6px}
+  .sx-tools{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .sx-tools::-webkit-scrollbar{display:none}
+  .sx-tools>*{flex:none}
   .sx-foot .sx-tools{flex:1 1 100%}
   .sx-rbody{flex-direction:column;overflow:visible}
   .sx-rheadbar{background:transparent;border-color:transparent;padding:0}
@@ -1281,28 +1307,110 @@ body.sx-full .sx-wrap{height:100%;min-height:0}
 .sx-rheadbar .sx-whobtn{padding:0 5px 0 6px;gap:4px}
 .sx-ib.sx-home{padding:0 5px}
 /* the tool glyphs at twice the size, with the label still under each one */
-.sx-tool{width:48px;height:56px;gap:2px}
-.sx-tool svg{width:28px;height:28px}
-.sx-tool b{font-size:9px;line-height:1.1;letter-spacing:-.1px}
-.sx-tool.sx-plus svg{width:26px;height:26px}
-.sx-tool.sx-plus b{font-size:9px}
-/* the value chips stay legible beside the bigger icons */
-.sx-chip{height:30px;min-width:30px;padding:0 7px}
-.sx-chip b{font-size:12px}
-.sx-chip .sx-dot{width:16px;height:16px}
-.sx-chip .sx-bar{width:18px}
-.sx-chip .sx-mini{width:22px;height:16px}
+.sx-tool{width:36px;height:42px;gap:1px}
+.sx-tool svg{width:21px;height:21px}
+.sx-tool b{font-size:7px;line-height:1.05;letter-spacing:-.1px}
+.sx-tool.sx-plus svg{width:20px;height:20px}
+.sx-tool.sx-plus b{font-size:7px}
+/* the value chips stay legible beside the icons */
+.sx-chip{height:22px;min-width:22px;padding:0 5px}
+.sx-chip b{font-size:9px}
+.sx-chip .sx-dot{width:12px;height:12px}
+.sx-chip .sx-bar{width:14px}
+.sx-chip .sx-mini{width:16px;height:12px}
 /* a tool and the values that belong to it sit inside one thin outline */
-.sx-box{display:flex;align-items:center;gap:3px;flex:none;margin:0 2px;padding:1px 4px;
-  border:1px solid rgba(255,255,255,.32);border-radius:11px;background:rgba(255,255,255,.03)}
+.sx-box{display:flex;align-items:center;gap:2px;flex:none;margin:0 1px;padding:1px 3px;
+  border:1px solid rgba(255,255,255,.32);border-radius:8px;background:rgba(255,255,255,.03)}
 .sx-box>*{flex:none}
 /* the typing size keeps its own small square inside the Text box */
-.sx-chip.sx-sq{width:32px;min-width:32px;height:32px;padding:0;margin-left:4px;border-radius:9px;
+.sx-chip.sx-sq{width:24px;min-width:24px;height:24px;padding:0;margin-left:3px;border-radius:7px;
   border-color:rgba(255,255,255,.34);background:rgba(255,255,255,.04)}
-.sx-chip.sx-sq b{font-size:13px}
+.sx-chip.sx-sq b{font-size:10px}
 /* a dark colour still reads as a filled dot, not an empty ring */
 .sx-chip .sx-dot{border-color:rgba(255,255,255,.5);box-shadow:0 0 0 1px rgba(0,0,0,.35)}
 .sx-chip .sx-dot{border:0;box-shadow:0 0 0 2px rgba(255,255,255,.78)}
+
+/* ---------- the mushaf: pick a juz, pick a surah, land on the page ---------- */
+.sx-qbody{display:flex;flex-direction:column;gap:6px}
+.sx-qopen{height:30px;border-radius:8px;border:1px dashed rgba(255,255,255,.2);background:none;color:#c9ccd6;
+  font-size:11.5px;font-weight:700;cursor:pointer}
+.sx-qopen:hover{background:rgba(255,255,255,.07);color:#fff;border-color:rgba(255,255,255,.34)}
+.sx-qnav{display:flex;align-items:center;gap:6px}
+.sx-qnav button{width:26px;height:26px;border-radius:7px;border:1px solid var(--line);background:none;color:#e6e7ec;
+  font-size:15px;line-height:1;cursor:pointer;flex:none}
+.sx-qnav button:hover{background:rgba(255,255,255,.08)}
+.sx-qnav button[disabled]{opacity:.35;cursor:default}
+.sx-qnav span{flex:1;text-align:center;font-size:11.5px;font-weight:700;color:#e6e7ec}
+.sx-qhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.sx-qhead b{font-size:14px;font-weight:800;color:#fff}
+.sx-qx{border:1px solid var(--line);background:none;color:#c9ccd6;border-radius:8px;height:26px;padding:0 10px;
+  font-size:11.5px;font-weight:700;cursor:pointer}
+.sx-qx:hover{background:rgba(255,255,255,.08);color:#fff}
+.sx-qnote{font-size:11.5px;color:var(--muted);margin:0 0 10px}
+.sx-qjuzs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-height:56vh;overflow:auto}
+.sx-qj{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px;border-radius:9px;
+  border:1px solid var(--line);background:rgba(255,255,255,.03);color:#e6e7ec;cursor:pointer}
+.sx-qj:hover{background:rgba(255,77,85,.14);border-color:rgba(255,77,85,.5)}
+.sx-qj b{font-size:15px;font-weight:800}
+.sx-qj span{font-size:9px;color:var(--muted);letter-spacing:.3px}
+.sx-qback{align-self:flex-start;border:0;background:none;color:#c9ccd6;font-size:11.5px;font-weight:700;
+  padding:0 0 8px;cursor:pointer}
+.sx-qback:hover{color:#fff}
+.sx-qsurahs{display:flex;flex-direction:column;gap:4px;max-height:56vh;overflow:auto}
+.sx-qs{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;border-radius:8px;
+  border:1px solid var(--line);background:rgba(255,255,255,.03);color:#e6e7ec;cursor:pointer;text-align:right}
+.sx-qs:hover{background:rgba(255,77,85,.14);border-color:rgba(255,77,85,.5)}
+.sx-qs .nm{font-size:13.5px;font-weight:700;font-family:'NNk','NSo',sans-serif}
+.sx-qs .pg{font-size:10.5px;color:var(--muted);flex:none}
+
+.sx-qinfo{font-size:11.5px;font-weight:700;color:#e6e7ec;text-align:right;direction:rtl;font-family:'NNk','NSo',sans-serif;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* the ayah range inside a surah: two numbers and two buttons */
+.sx-qs .en{font-size:10.5px;color:var(--muted);flex:1;text-align:right;direction:ltr;margin-right:6px}
+.sx-qrange{display:flex;gap:10px;margin:2px 0 12px}
+.sx-qrange label{flex:1;display:flex;flex-direction:column;gap:5px;font-size:11px;color:var(--muted);
+  font-weight:700;letter-spacing:.3px}
+.sx-qrange input{padding:10px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.04);
+  color:#e6e7ec;font:inherit;font-size:15px;font-weight:700;text-align:center;width:100%}
+.sx-qrange input:focus{outline:none;border-color:rgba(255,77,85,.6)}
+.sx-qactions{display:flex;gap:8px}
+.sx-qgo,.sx-qwhole{flex:1;padding:11px;border-radius:9px;border:1px solid var(--line);
+  background:rgba(255,255,255,.04);color:#e6e7ec;font:inherit;font-weight:700;font-size:12.5px;cursor:pointer}
+.sx-qgo{background:rgba(255,77,85,.18);border-color:rgba(255,77,85,.55);color:#fff}
+.sx-qgo:hover{background:rgba(255,77,85,.3)}
+.sx-qwhole:hover{background:rgba(255,255,255,.1)}
+
+/* the lesson picker inside a part editor */
+.sx-lspick{display:flex;flex-direction:column;gap:6px}
+.sx-lspick input{padding:9px 10px;border-radius:8px;border:1px solid var(--line);
+  background:rgba(255,255,255,.04);color:#e6e7ec;font:inherit;font-size:13px}
+.sx-lspick input:focus{outline:none;border-color:rgba(255,77,85,.6)}
+.sx-lslist{max-height:34vh;overflow:auto;border:1px solid var(--line);border-radius:9px;
+  background:rgba(0,0,0,.18);padding:4px}
+.sx-lsfold{font-size:10px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);
+  padding:7px 8px 4px;font-weight:800}
+.sx-lsrow{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;border:0;background:none;
+  padding:6px 8px;border-radius:7px;cursor:pointer;color:#e6e7ec;font:inherit}
+.sx-lsrow:hover{background:rgba(255,77,85,.16)}
+.sx-lsrow .nm{font-size:12.5px;font-weight:700}
+.sx-lsrow .u{font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr}
+.sx-lsmsg{font-size:11.5px;color:var(--muted);padding:10px 8px}
+.sx-lstoggle{margin:-4px 0 10px}
+.sx-lstoggle button{border:0;background:none;color:#c9ccd6;font:inherit;font-size:11.5px;font-weight:700;
+  padding:0;cursor:pointer;text-decoration:underline}
+.sx-lstoggle button:hover{color:#fff}
+
+/* the phone number and its one-tap chat, on the student card */
+.phonewrap{display:flex;align-items:center;gap:6px}
+.phonewrap input{flex:1 1 auto;min-width:0}
+.wabtn{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+  background:#25D366;color:#fff;text-decoration:none;transition:.13s}
+.wabtn svg{width:15px;height:15px}
+.wabtn:hover{filter:brightness(1.1)}
+.wabtn.off{background:rgba(255,255,255,.07);color:#7b7f8c;pointer-events:none;opacity:.75}
+.pfield.span2{grid-column:span 2}
+@media(max-width:900px){.pfield.span2{grid-column:span 1}}
 
 </style>
 </head>
@@ -1401,6 +1509,18 @@ body.sx-full .sx-wrap{height:100%;min-height:0}
             <div class="sx-rblock">
               <div class="sx-rhead">References<span class="n" id="sxRefsN"></span></div>
               <div class="sx-refs" id="sxRefs"></div>
+            </div>
+            <div class="sx-rblock">
+              <div class="sx-rhead">Mushaf<span class="n" id="sxQN"></span></div>
+              <div class="sx-qbody" id="sxQBody">
+                <button type="button" class="sx-qopen" id="sxQOpen">Choose surah…</button>
+                <div class="sx-qinfo" id="sxQInfo" style="display:none"></div>
+                <div class="sx-qnav" id="sxQNav" style="display:none">
+                  <button type="button" id="sxQPrev" title="Previous page">‹</button>
+                  <span id="sxQPage">page 1</span>
+                  <button type="button" id="sxQNext" title="Next page">›</button>
+                </div>
+              </div>
             </div>
           </div>
         </aside>
@@ -1958,9 +2078,15 @@ function renderPlan(){
           <select data-field="fee" data-k="cur" aria-label="Currency">${curOptions(feeOf(s).cur)}</select>
         </span>
       </div>
-      <div class="pfield span3">Days
+      <div class="pfield span2">Days
         <div class="daychips">${['Sat','Sun','Mon','Tue','Wed','Thu'].map(d=>`<button type="button" class="dchip ${parseDays(s.profile.days).indexOf(d)>-1?'on':''}" data-act="day" data-d="${d}">${d}</button>`).join('')}</div>
       </div>
+      <label class="pfield">Phone
+        <span class="phonewrap">
+          <input type="tel" data-field="profile" data-k="phone" value="${esc(s.profile.phone||'')}" placeholder="0101 234 5678" aria-label="Phone number" dir="ltr">
+          <a class="wabtn${waLink(s.profile.phone)?'':' off'}" href="${waLink(s.profile.phone)||'#'}" data-wa="${waLink(s.profile.phone)||''}"${waLink(s.profile.phone)?' target="_blank" rel="noopener"':' aria-disabled="true"'} title="${waLink(s.profile.phone)?'Open the chat on WhatsApp':'Add a number first'}">${WA_SVG}</a>
+        </span>
+      </label>
       <div class="pfield wide">Time at his place
         <span class="feewrap">
           <select data-field="time" aria-label="Lesson time">${timeOptionsHTML(s)}</select>
@@ -2061,6 +2187,22 @@ function renderPlan(){
   paintClock();
 }
 
+/* a student's phone number, and the one-tap chat beside it.
+   He types it the way he says it (0101 234 5678); the chat needs the international
+   number with digits only, so 0 + Egyptian mobile becomes 20 + the rest. */
+var WA_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.03c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.03.24-3.47-.72-2.94-1.16-4.8-4.2-4.94-4.4-.14-.2-1.17-1.56-1.17-2.98s.74-2.11 1-2.4c.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.81 1.98.88 2.12.07.14.12.31.02.5-.1.19-.15.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.29-.12.57.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.45.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.65.78 1.93.92.29.14.48.21.55.33.07.12.07.7-.17 1.38z"/></svg>';
+function waLink(raw){
+  var v = String(raw||'').replace(/[^0-9+]/g,'');
+  if(!v) return '';
+  if(v.indexOf('+') === 0) v = v.slice(1);
+  if(v.indexOf('00') === 0) v = v.slice(2);
+  if(v.indexOf('20') === 0 && v.length >= 11) return 'https://wa.me/' + v;
+  if(v.charAt(0) === '0') v = v.slice(1);
+  if(v.length === 10 && v.charAt(0) === '1') return 'https://wa.me/20' + v;   /* Egyptian mobile */
+  if(v.length === 11 && v.charAt(0) === '2') return 'https://wa.me/' + v;
+  if(v.length >= 8) return 'https://wa.me/' + v;
+  return '';
+}
 function pf(label, key, s, type, ph){
   return `<label class="pfield">${label}<input type="${type}" data-field="profile" data-k="${key}" value="${esc(s.profile[key]||'')}" placeholder="${ph||''}"></label>`;
 }
@@ -2575,6 +2717,15 @@ document.addEventListener('input', e=>{
   if(el.dataset.field === 'name'){ dOf(s).name = el.value; paintBar(); return; }
   if(el.dataset.field === 'profile'){
     dOf(s).profile[el.dataset.k] = el.value; paintBar();
+    if(el.dataset.k === 'phone'){
+      var wb = el.parentNode && el.parentNode.querySelector('.wabtn');
+      if(wb){ var wl = waLink(el.value);
+        wb.setAttribute('data-wa', wl);
+        wb.setAttribute('href', wl || '#');
+        if(wl){ wb.classList.remove('off'); wb.setAttribute('target','_blank'); wb.removeAttribute('aria-disabled'); wb.title='Open the chat on WhatsApp'; }
+        else { wb.classList.add('off'); wb.removeAttribute('target'); wb.setAttribute('aria-disabled','true'); wb.title='Add a number first'; }
+      }
+    }
     if(el.dataset.k==='days' || el.dataset.k==='time'){
       const th = document.querySelector('.tzhint'); if(th) th.innerHTML = cairoHint(viewOf(s));
     }
@@ -4062,7 +4213,16 @@ var rid = function(){ return 'b'+Math.random().toString(36).slice(2,9)+Date.now(
 
 /* his app keeps the current student in the global S() */
 function curStu(){ try{ return S(); }catch(e){ return null; } }
-var persist = (function(){ var t=0; return function(ms){ clearTimeout(t); t=setTimeout(function(){ try{ save(); }catch(e){ try{ toast('Could not save — browser storage is full. Export a backup, then delete an image.'); }catch(e2){} } }, ms||420); }; })();
+/* A mushaf picture is never written into his saved board: the object keeps the surah
+   and the ayah range, and the picture is composed again from the page host when the
+   board opens. That keeps the saved board small and keeps their page images out of
+   the file and out of his storage. */
+var persist = (function(){ var t=0; return function(ms){ clearTimeout(t); t=setTimeout(function(){
+  var kept=[];
+  try{ if(typeof B!=='undefined' && B && B.o) B.o.forEach(function(o){ if(o && o.sq && o.src){ kept.push([o,o.src]); o.src=''; } }); }catch(e){}
+  try{ save(); }catch(e){ try{ toast('Could not save — browser storage is full. Export a backup, then delete an image.'); }catch(e2){} }
+  finally{ for(var i=0;i<kept.length;i++) kept[i][0].src=kept[i][1]; }
+}, ms||420); }; })();
 
 /* his own screens re-read the student, so a change made here shows up there */
 function refreshApp(){
@@ -4219,6 +4379,8 @@ function drawObj(t,o){
 /* pasted images stay in the page: no upload, no network */
 var IMG_CACHE = {};
 function imgOf(o){
+  /* a mushaf picture lives only in memory, never in his saved board */
+  if(o && o.id && typeof QPIX!=='undefined' && QPIX[o.id]) return QPIX[o.id];
   if(!o || !o.src) return null;
   var im = IMG_CACHE[o.src];
   if(!im){
@@ -4236,6 +4398,20 @@ function drawImageObj(t,o){
     var c=o.crop;
     if(c && c.w>0 && c.h>0) t.drawImage(im, c.x, c.y, c.w, c.h, o.x, o.y, o.w, o.h);
     else t.drawImage(im, o.x, o.y, o.w, o.h);
+  }
+  else if(o.pg){
+    /* a mushaf page that has not arrived: say so on the page itself, never a blank frame */
+    var slow = o.qstate==='slow', bad = o.qstate==='failed';
+    t.fillStyle='#fff'; t.fillRect(o.x,o.y,o.w,o.h);
+    t.strokeStyle = bad ? '#ff4d55' : '#c9cdd8'; t.lineWidth=2; t.setLineDash([8,6]);
+    t.strokeRect(o.x+1,o.y+1,o.w-2,o.h-2); t.setLineDash([]);
+    t.fillStyle = bad ? '#c0392b' : '#8d909b';
+    t.textAlign='center'; t.textBaseline='middle';
+    t.font = Math.round(Math.min(o.w,o.h)*0.09)+'px system-ui, sans-serif';
+    t.fillText('page '+o.pg, o.x+o.w/2, o.y+o.h/2 - Math.min(o.w,o.h)*0.05);
+    t.font = Math.round(Math.min(o.w,o.h)*0.045)+'px system-ui, sans-serif';
+    t.fillText(bad ? 'could not load — check the connection' : (slow ? 'still loading…' : 'loading…'), o.x+o.w/2, o.y+o.h/2 + Math.min(o.w,o.h)*0.06);
+    t.textAlign='start'; t.textBaseline='alphabetic';
   }
   else{ t.fillStyle='#eef0f4'; t.fillRect(o.x,o.y,o.w,o.h); }
   t.restore();
@@ -4520,10 +4696,18 @@ function onDown(e){
       canvas.style.cursor='grabbing';
       paint(); return;
     }
-    selOne(null);
-    marquee={x0:w.x,y0:w.y,x1:w.x,y1:w.y};
-    drag={mode:'marquee'};
-    paint(); return;
+    /* Empty canvas with Move: a drag pans the board exactly like Hand does.
+       A shift-drag still draws a selection box, and a plain click, no movement,
+       still clears the selection when the pointer comes up. */
+    if(e.shiftKey){
+      selOne(null);
+      marquee={x0:w.x,y0:w.y,x1:w.x,y1:w.y};
+      drag={mode:'marquee'};
+      paint(); return;
+    }
+    drag={mode:'pan',sx:p.x,sy:p.y,cx:cam.x,cy:cam.y,clickClear:true,moved:false};
+    boardEl.classList.add('pan');
+    return;
   }
   if(tool==='hand'){ drag={mode:'pan',sx:p.x,sy:p.y,cx:cam.x,cy:cam.y}; boardEl.classList.add('pan'); return; }
   if(tool==='shape'){
@@ -4554,7 +4738,7 @@ function onDown(e){
     var cobj={t:'c', a:connFrom.id, b:hitO.id, c:B.color, w:B.width, elbow:(B.elbow||e.shiftKey)?1:0};
     B.o.push(cobj); connFrom=null; pushH(); paint(); toast('Connected'); return;
   }
-  if(tool==='eraser'){ drag={mode:'erase',ch:false}; eraseAt(w); return; }
+  if(tool==='eraser'){ drag={mode:'erase',ch:false}; eraseStrokesAt(w); return; }
   if(tool==='text'){
     if(hadEditor) return;
     var t=hitTest(w.x,w.y,4/cam.k);
@@ -4593,13 +4777,17 @@ function onMove(e){
       var ho = sel || hitTest(hw.x,hw.y,8/cam.k);
       if(ho && ho.t!=='c' && ho.t!=='p' && edgeBand(ho,hw,11)) ch2='grab';
     }
-    var cur = ch2 ? (ch2==='grab' ? 'grab' : ((ch2==='nw'||ch2==='se')?'nwse-resize':'nesw-resize')) : '';
+    if(!ch2 && B.tool==='select' && !hitTest(hw.x,hw.y,8/cam.k)) ch2='panempty';
+    var cur = '';
+    if(ch2==='grab'||ch2==='panempty') cur='grab';
+    else if(ch2) cur=((ch2==='nw'||ch2==='se')?'nwse-resize':'nesw-resize');
     if(canvas.style.cursor!==cur) canvas.style.cursor=cur;
   }
   if(drag&&drag.mode==='pinch'){ movePinch(); return; }
   if(!drag) return;
   var p=sp(e), w=tw(p);
   if(drag.mode==='pan'){
+    if(Math.abs(p.x-drag.sx)+Math.abs(p.y-drag.sy)>3) drag.moved=true;
     cam.x=drag.cx-(p.x-drag.sx)/cam.k; cam.y=drag.cy-(p.y-drag.sy)/cam.k;
     if(B) B.cam={x:cam.x,y:cam.y,k:cam.k};   /* a pan is where he left the page, so it is kept */
     paint(); persist(900); return;
@@ -4681,7 +4869,7 @@ function onMove(e){
     paint(); return;
   }
   if(drag.mode==='laser'){ laser.push({x:w.x,y:w.y,t:Date.now()}); return; }
-  if(drag.mode==='erase'){ eraseAt(w); return; }
+  if(drag.mode==='erase'){ eraseStrokesAt(w); return; }
   if(drag.mode==='draw'){
     if(live.t==='p'){
       var evs = (typeof e.getCoalescedEvents==='function') ? e.getCoalescedEvents() : null;
@@ -4756,20 +4944,28 @@ function onUp(e){
   if(mode==='move'&&drag.moved) pushH();
   if(mode==='resize'&&drag.moved) pushH();
   if(mode==='laser'){ drag=null; requestAnimationFrame(laserTick); return; }
-  if(mode==='pan'){ boardEl.classList.remove('pan'); pushH(); persist(700); }
+  if(mode==='pan'){
+    boardEl.classList.remove('pan');
+    if(drag.clickClear && !drag.moved){ selOne(null); paint(); }
+    else { pushH(); persist(700); }
+  }
   if(mode==='crop'){ drag=null; paint(); return; }
   drag=null; paint();
 }
-/* the eraser rubs out what was drawn by hand: pen and highlighter strokes, nothing
-   else. Pictures, typed text, stickies, shapes and connectors are left untouched,
-   even when a stroke sits on top of them. */
-function eraseAt(w){
-  var tol=6/cam.k, ch=false, list=B.o;
-  for(var i=list.length-1;i>=0;i--){
-    if(!list[i] || list[i].t!=='p') continue;
-    if(hit(list[i],w.x,w.y,tol)){ list.splice(i,1); ch=true; }
+/* The eraser has one job: rub out what was drawn by hand. It walks the strokes and
+   nothing else, so a picture, a typed text box, a sticky, a shape or a connector is
+   never even considered, however wide the eraser is or wherever the drag starts.
+   Nothing else in the file deletes from the eraser: no selection, no shared delete. */
+function eraseStrokesAt(w){
+  if(!B || !B.o) return;
+  var tol=6/cam.k, ch=false, i, o;
+  for(i=B.o.length-1; i>=0; i--){
+    o = B.o[i];
+    if(!o || o.t!=='p' || !o.p || !o.p.length) continue;   /* strokes only */
+    if(hit(o, w.x, w.y, tol)){ B.o.splice(i,1); ch=true; }
   }
-  if(ch){ drag.ch=true; paint(); }
+  if(ch && drag){ drag.ch=true; paint(); }
+  else if(ch) paint();
 }
 function startPinch(){
   if(live) live=null;
@@ -5010,7 +5206,7 @@ function refreshTools(){
   Array.prototype.forEach.call(box.querySelectorAll('[data-sxw]'),function(b){ b.classList.toggle('on', +b.dataset.sxw===B.width); });
   Array.prototype.forEach.call(box.querySelectorAll('[data-sxb]'),function(b){ b.classList.toggle('on', b.dataset.sxb===B.bg); });
   var cu=$id('sxCustom'); if(cu) cu.value=B.color;
-  updFontRow(); updToolRows(); updChips();
+  updFontRow(); updToolRows(); updChips(); if(typeof updQBlock==='function') updQBlock();
   var DRAW=['pen','highlighter','hlite','eraser','line','arrow','connect','rect','ellipse','note','stamp'];
   var cls='sx-board';
   if(B.tool==='select') cls+=' tsel';
@@ -5125,7 +5321,7 @@ function renderParts(){
     h+='<button type="button" class="sx-prow'+(u?' has':'')+'" data-sxp="'+i+'" title="'+esc(tip)+'">'+
        '<span class="ed" data-sxpe="'+i+'" title="Edit part">'+svg(ICO.pencil,2)+'</span>'+
        '<span class="sx-pname'+(t?'':' sx-mut')+'">'+esc(t||'Untitled part')+'</span>'+
-       (u? '<span class="sx-plink" title="'+esc(tip)+'"><b>'+(i+1)+'.</b> '+esc(shortUrl(u))+'</span>'
+       (u? '<span class="sx-plink" title="'+esc(tip)+'"><b>'+(i+1)+'.</b> '+esc(String(p.lname||'').trim()||shortUrl(u))+'</span>'
          : '<span class="sx-plink sx-mut">No link</span>')+
        '</button>';
   });
@@ -5185,8 +5381,12 @@ function editPart(i){
   sheet('<h3>Lesson part '+(i+1)+'</h3>'+
     '<p>This is the student\u2019s own lesson part, so renaming, moving or deleting it here changes it in the lesson too.</p>'+
     '<div class="mfield"><label>Title</label><input id="sxpT" value="'+esc(p.title||'')+'" placeholder="e.g. Tilawah — Al-Mulk"></div>'+
-    '<div class="mfield"><label>Link</label><input id="sxpU" value="'+esc(p.link||'')+'" placeholder="https://…" style="direction:ltr">'+
+    lsPickerHtml(String(p.lname||'').trim())+
+    '<div class="mfield" id="sxpUWrap"'+(String(p.link||'').trim()?'':' style="display:none"')+'><label>Link</label>'+
+      '<input id="sxpU" value="'+esc(p.link||'')+'" placeholder="https://…" style="direction:ltr">'+
       '<div class="hintline">Leave empty if this part has no link.</div></div>'+
+    '<div class="sx-lstoggle"><button type="button" id="sxpManual">'+
+      (String(p.link||'').trim()?'Hide the link field':'Paste a link instead')+'</button></div>'+
     '<div class="acts">'+
       '<div class="ord">'+
         '<button type="button" id="sxpUp" title="Move up"'+(i===0?' disabled':'')+'>'+svg(ICO.up)+'</button>'+
@@ -5196,8 +5396,25 @@ function editPart(i){
       '<button type="button" class="btn-soft" id="sxpCx">Cancel</button>'+
       '<button type="button" class="btn-main" id="sxpSv">Save</button></div>');
   var T=$id('sxpT'), U=$id('sxpU');
+  var pickedName = String(p.lname||'').trim();
   setTimeout(function(){ try{ T.focus(); T.select(); }catch(e){} },40);
-  var saveIt=function(){ p.title=T.value.trim(); p.link=normUrl(U.value); renderParts(); refreshApp(); persist(); closeSheet(); };
+  lsWire(function(url, name){
+    U.value = url; pickedName = name;
+    var hint = $id('sxlsHint');
+    if(hint) hint.textContent = 'Chosen: ' + name;
+    var w = $id('sxpUWrap'); if(w) w.style.display = '';
+    var m = $id('sxpManual'); if(m) m.textContent = 'Hide the link field';
+  });
+  var man = $id('sxpManual'), wrap = $id('sxpUWrap');
+  if(man && wrap) man.onclick = function(){
+    var shown = wrap.style.display !== 'none';
+    wrap.style.display = shown ? 'none' : '';
+    man.textContent = shown ? 'Paste a link instead' : 'Hide the link field';
+    if(!shown) U.focus();
+  };
+  if(U) U.addEventListener('input', function(){ pickedName = ''; var hint=$id('sxlsHint');
+    if(hint) hint.textContent = 'Pasted link — the part will show this address.'; });
+  var saveIt=function(){ p.title=T.value.trim(); p.link=normUrl(U.value); p.lname = pickedName || ''; renderParts(); refreshApp(); persist(); closeSheet(); };
   $id('sxpCx').onclick=closeSheet;
   $id('sxpSv').onclick=saveIt;
   [T,U].forEach(function(inp){ inp.addEventListener('keydown',function(ev){ if(ev.key==='Enter'){ ev.preventDefault(); saveIt(); } }); });
@@ -6083,6 +6300,498 @@ function buildTools(){
   var ib=$id('sxImgBtn');
   if(ib) ib.addEventListener('click',function(e){ e.preventDefault(); if(B) pickImage(); });
 }
+/* ==== mushaf tables, built offline from the page images: 6236 ayahs, 604 pages ==== */
+var QBP=["hw,jl.jm,lb.mp,nw.nx,p4.pw,r2.r3,s8.sp,ty.tz,v7.vq,wu.wv,xy.yi,zp.zq,10x.11n,12u.12v,141.14p,16w","ha,iz.j0,kp.mw,oe.of,px.qk,rl.rm,sn.t8,ug.uh,vp.wl,xv.xw,z6.zb,10j.10k,11r.11s,138.139,14p.15n,17h","7x,ag.b1,dq.e0,gd.gx,jg.jn,m3.mu,pe.pn,s4.sp,v4.vx,y1.yg,10y.11q,13z.14j,16x.17n,1a4.1ah,1d0.1do,1fx","7v,a9.ay,dh.dw,gm.gt,j9.jl,ma.mi,pl.pq,sb.sm,v6.vl,y4.ym,11b.11k,141.14f,179.17p,1a3.1ao,1cy.1d8,1g0","7w,ag.ay,df.dn,gc.gl,jg.jt,me.mq,p8.pq,s6.sn,v7.vu,y4.yq,112.11j,143.14k,16z.17m,1a5.1ao,1cv.1dr,1ga","7p,ah.ay,dn.dw,gc.gv,j4.js,m8.mk,p7.pn,sj.sp,v6.vv,y6.yr,118.11o,13x.14e,16y.17k,1a0.1al,1de.1dn,1g2","7v,as.at,dh.dk,gb.gq,jg.jp,m8.mo,pb.pt,sc.sm,v1.vp,y7.y8,110.11j,147.14h,174.17c,1a6.1ao,1d4.1dc,1fu","85,ad.ai,di.dv,ge.gs,j5.jn,m6.mp,p5.pp,s2.sk,v8.vp,y6.yd,112.11n,141.14g,16x.17i,19w.1ag,1d1.1dc,1fv","7y,a2.ap,d1.dk,g7.gj,j1.jq,m4.mp,p7.pc,rx.sm,v3.vn,y8.ym,116.11d,13u.14a,16w.17k,1a3.1ad,1cu.1dh,1fu","7r,a8.aq,d9.dq,gb.gn,j3.ji,m6.mm,oz.pk,s9.sh,v1.vs,y1.yg,10v.11e,13z.14h,173.17d,19y.1ab,1d1.1dc,1g5","7n,ae.ak,d8.dm,g6.gr,j8.jf,md.mr,p9.pj,s2.sf,uv.vi,xt.yk,118.11d,140.14o,16z.17g,19v.1ae,1da.1db,1fu","7q,a9.aj,d5.do,g7.gh,j3.jk,m4.me,p0.pf,rv.sl,v4.va,y1.yq,10y.11e,13z.14o,171.17e,19x.1ae,1cq.1d4,1fv","7r,ad.aq,db.dq,g3.gp,j9.jg,lz.mo,p7.pu,s1.sm,v4.ve,y8.yi,10z.11r,13s.14l,177.17l,19w.1ah,1d1.1d8,1fw","7z,a1.as,d5.dx,ga.go,j4.jm,m3.mx,pi.pj,s6.st,ux.vm,xz.yp,113.11o,13y.14i,16r.17e,19x.1ak,1cz.1dc,1ft","7y,a6.b0,d8.dr,g7.gl,j4.jp,m8.ml,p3.pr,s3.sr,v1.vv,y1.yj,113.11m,144.14h,16s.17k,19w.1a8,1cz.1d9,1fx","80,aa.aw,d4.dg,ga.gr,j2.jl,m5.mi,p6.pq,rz.sq,vb.vi,y0.ye,10z.11e,13u.14e,16y.17f,1a1.1ah,1d9.1df,1fu","7q,aj.as,d8.du,g0.gp,jl.js,m7.ms,p7.pt,s2.so,us.vn,y5.yj,10y.11p,13z.144,16x.17j,19w.1a9,1cv.1dd,1fv","7z,aa.av,dc.dq,g9.gp,j5.jm,m9.ma,p4.pt,s6.sb,ve.vg,xz.ye,10z.11j,13y.14g,16s.17g,1a0.1ai,1cv.1db,1fw","7u,a9.ae,da.dp,gc.gp,j7.js,ma.ml,p6.pi,s5.st,v4.vc,y1.yj,10z.11f,140.14g,179.17h,19x.1ah,1cz.1d5,1fu","7w,a6.at,d8.d9,g7.go,j8.ju,lx.mm,p6.ph,rz.so,v1.vl,y2.yo,113.11f,13y.14g,16x.17l,19w.1a9,1cv.1dg,1ft","7s,a8.ar,de.di,gb.gf,jc.jp,ma.mg,p6.pk,sc.sj,uw.vm,y1.yd,10z.11k,13x.14d,16s.17c,19t.1a8,1d7.1df,1ft","7q,ad.as,dc.dl,g7.gp,j6.jh,mj.mk,p3.pj,s3.s4,v3.vp,xw.y8,10t.11d,13s.14c,176.17i,1a0.1ae,1d3.1dl,1ft","7t,ae.ax,di.dp,g9.gl,j3.jr,m5.mm,p4.po,sk.so,uy.vd,xx.yd,113.11f,13y.14g,16t.17b,19w.1aa,1cv.1dg,1g2","7o,ad.ao,dg.dw,gd.gm,j5.jd,m8.mo,p4.pn,se.sk,vc.vm,y0.yg,114.11a,141.14f,16x.178,1a1.1aj,1cv.1d7,1ft","7p,aa.aq,do.ds,g9.gv,je.js,m6.mn,p9.pm,s1.sn,v3.vm,y7.yl,113.11k,143.14p,174.17m,19x.1an,1d3.1df,1ft","7u,al.ao,d1.dr,ge.gt,jk.js,m8.mv,p3.pt,s6.sl,va.vo,y4.yg,113.11r,13z.14d,171.17i,19t.1ac,1cy.1dn,1fw","7l,ad.ax,de.dz,ga.gr,jb.jx,m2.mi,p7.pe,s9.sh,v7.ve,ya.yo,11g.11h,145.14h,170.17f,1a4.1ak,1cv.1df,1gb","7v,al.ao,d9.dp,g6.gu,j6.jq,m8.mm,pj.pn,s4.sa,v3.vp,y5.yi,114.117,142.14n,16y.17f,19v.1a6,1d3.1de,1fy","7r,a9.aq,d8.dr,g7.gk,j2.jp,m1.mm,p8.pn,s1.si,v4.vl,y8.yj,115.11d,145.14h,174.17d,1a0.1af,1d1.1de,1ft","7r,a5.ao,dc.dk,ga.gr,j5.jl,m6.mq,pa.pg,sh.sk,v9.vk,yd.ye,11b.11f,13t.14h,175.176,19u.19v,1cy.1dd,1ft","7o,ao.aq,dk.do,gf.gi,ja.jl,m9.ms,p7.pu,s0.s1,v1.vq,y3.ym,111.11f,13t.14l,16x.17i,19u.1ai,1cz.1dg,1g4","7x,aa.ar,da.dt,g7.gr,j5.jp,m7.mt,p2.pn,s3.sh,v4.vq,y6.yf,10z.11l,13w.14k,172.17i,1a0.1aa,1cv.1d8,1g8","7u,ad.aw,d8.do,g6.go,ja.jt,ma.mm,p8.pf,s2.sn,uz.vo,y5.yk,114.11c,13v.14e,173.17e,19z.1ac,1d2.1dd,1fz","7s,a8.ar,d3.dl,gc.gn,j8.jj,ma.mn,oz.pl,s3.sm,v3.vb,y5.y8,10z.11k,145.14g,174.17h,1ad.1ae,1d0.1db,1g7","7q,al.ar,d6.dv,gr.gu,j4.jn,m2.mn,p8.pd,s3.si,v4.vl,y6.ye,10z.11g,149.14f,16x.17e,19y.1ag,1cv.1dh,1g4","7o,af.ap,db.do,gb.gf,ji.jm,m1.mn,p9.pi,se.so,v4.vg,yd.ye,110.11c,148.149,170.17d,1ab.1ad,1d4.1dd,1fy","7n,a6.at,de.do,g4.gi,j5.jk,md.mj,p0.po,s5.sg,v6.vf,y1.ye,110.11b,13w.14h,170.17b,1a5.1aa,1d1.1db,1fw","7o,aa.ao,dc.do,g9.gt,jb.ji,lz.mf,p1.pg,s9.sa,ux.ve,yg.yi,115.11i,14d.14i,170.17f,19x.1aa,1d5.1de,1fu","7x,a5.aj,da.do,g7.gk,j1.jp,mg.mn,pd.pl,sj.sm,v3.vg,y0.y5,111.11i,147.14b,16x.17h,1a4.1a5,1cq.1de,1ft","7v,aa.am,df.dg,g9.ga,ja.jg,m6.mf,p3.pi,s1.sk,uy.vm,y0.yj,10w.11h,148.14g,16y.17k,19q.1ad,1cw.1dj,1fy","7q,aa.b0,ds.dt,ge.gi,j1.jn,m2.mj,oz.ph,sb.se,v1.vf,ye.yj,114.11i,13s.147,16s.16t,1a1.1ag,1d5.1dg,1fv","7m,ag.av,db.dc,gk.gr,j8.jl,m0.mg,p8.pg,sk.sl,v1.ve,y1.y9,10z.111,141.148,17a.17e,1a0.1ae,1d4.1d8,1g7","7n,af.am,d3.de,g8.gj,jh.jk,m3.m4,p6.pe,s9.sd,v1.vf,y3.yb,10y.119,13x.14b,16y.17f,19w.1ah,1cq.1d6,1fx","7o,ag.am,df.dv,gd.gh,j8.jj,mb.mo,p3.p4,s2.s5,v6.ve,y4.yl,10z.11d,141.14b,175.17i,1a0.1a7,1cx.1db,1fz","7s,a5.ap,dc.dd,g7.gm,j5.jk,md.mi,p8.pf,rz.sk,v9.vd,y4.yo,10y.11d,13x.148,16z.17k,1af.1ag,1cr.1cz,1ft","7n,a5.ai,d8.dv,g3.gk,j0.jq,m5.mp,ox.pj,s2.sj,v3.v8,y1.yj,114.11f,141.14l,16v.17b,19w.1ab,1cx.1dd,1fy","7o,a6.an,d7.d8,g2.g4,j9.je,m5.mk,p9.pi,s0.sl,v5.vi,y1.yc,116.11b,145.14j,16x.17c,19u.1ai,1cu.1d7,1ft","7p,ai.aj,d4.di,fz.gj,iz.ji,mi.mn,p6.pk,s7.se,v0.vg,y2.yc,111.118,13u.14i,179.17b,19z.1ae,1cw.1d9,1ft","7i,ae.ag,db.dl,g3.gr,j4.jl,m5.mf,p3.pb,s4.sf,v5.vh,y2.yf,10z.11d,13p.14b,16u.178,19v.1ae,1cs.1d6,1ft","6w,ab.bj,el.fv,i9.is,lc.lm,o6.oo,r7.rj,u7.ub,x8.xd,zw.10c,133.134,160.16d,18w.19a,1c5.1c6,1f1.1fi,1i1","7o,ad.af,da.dm,g8.gs,j6.jk,m7.mm,p3.pp,sb.sm,v2.vi,y6.yl,10z.11i,13z.14j,179.17g,1ab.1ac,1d5.1dc,1ft","7s,a9.ay,d8.du,ga.gf,j6.jh,m7.mb,ox.pg,rx.sm,ve.vf,y6.y7,10y.11d,141.142,16y.17d,19x.1a2,1d0.1d6,1fx","7p,ab.aq,de.dj,g9.gr,j7.jk,m3.mo,ph.pp,ry.rz,vg.vi,yg.yk,11f.11g,13z.149,16w.176,19v.1ac,1cv.1df,1fx","7u,ac.ad,d7.do,g7.gl,j2.jf,m5.mu,p9.pp,s8.sl,vf.vj,yi.yj,110.118,13y.14m,175.177,1a3.1a6,1d0.1d4,1fu","7t,ab.av,dv.dw,gf.gv,j8.jp,m7.mq,p4.pe,ry.sp,ve.vn,y1.yp,113.11e,140.141,16z.17k,19w.1al,1d7.1dj,1fv","80,a9.ap,de.dq,g7.gr,j6.jm,mb.mi,pg.ph,s3.s8,v3.vd,y1.yf,10w.11d,142.14b,175.17r,19w.1ad,1cv.1db,1ft","7y,ah.an,d9.dw,g9.gl,j2.jp,m6.mk,p3.ps,s2.si,v3.vd,y3.yq,111.11l,146.14j,173.17k,19t.1a9,1cp.1d8,1fv","7n,a9.au,da.dq,gb.gl,jb.jm,m3.ml,p3.pa,s5.sl,v5.vh,y0.yo,110.11n,142.14d,174.17f,1a2.1aa,1cv.1d9,1ft","7t,ad.an,da.di,g9.gl,j8.j9,m1.mc,p7.pk,s8.s9,v6.vg,y5.yf,10y.11e,13y.14i,16z.17c,19z.1ab,1cx.1dd,1fu","7v,af.ap,d9.dq,g7.gn,jf.jq,m1.mq,p5.ps,s2.sk,v9.vi,y3.yp,110.11f,13x.14c,174.176,19y.1ad,1cy.1dg,1ft","7l,ac.as,d6.dr,gc.gt,j7.jv,m5.mk,p4.pq,s5.sb,v4.vg,y2.ye,10z.11e,13z.14j,16t.176,19x.1ad,1cq.1d3,1fv","7v,ad.aq,dc.dn,ge.gx,j5.jv,ma.mi,p4.pl,sk.sl,v2.vm,y1.yl,116.11j,13z.14j,16x.17b,1a0.1ab,1d2.1d7,1fx","7s,an.aw,d8.dp,g3.go,j7.jj,m8.mk,p3.pg,s4.sa,v1.vj,y9.ye,110.11m,13y.14c,16u.17d,19w.1af,1cv.1de,1fv","7p,a9.aa,d9.dq,ga.gm,j5.ji,m4.mr,p7.pi,s3.sr,vb.vi,y0.yn,110.114,13z.14g,172.17n,1a1.1ah,1cw.1df,1ft","7r,ag.ah,d8.du,ge.gl,j1.jo,m4.mn,p1.pi,s2.sf,v1.vl,y1.ye,10s.11c,140.14h,16x.178,19z.1ad,1cv.1dd,1g4","7q,af.ai,db.dr,g7.go,j5.jl,ma.mn,p7.pj,s3.sp,vh.vj,y4.yi,112.11h,13y.14h,16x.176,19z.1a7,1cz.1da,1fv","7x,ac.ai,d8.dw,g5.gk,j9.jk,m1.mh,p7.pr,s2.sl,v5.vj,y1.yk,10z.11p,13y.14h,16z.17g,1ab.1ac,1cu.1de,1ft","7r,ac.ao,d2.dp,g7.gn,j8.ji,m4.mf,p4.ps,s3.sf,v6.vp,xx.yq,119.11c,147.148,170.17c,1a4.1ak,1cy.1dh,1fu","7o,a8.ax,dc.du,gd.gi,j8.jn,m6.mt,p3.ps,s4.sj,v3.vj,xx.yo,113.11l,148.14h,16x.17g,19v.1ai,1cx.1dc,1ft","7r,a9.am,d6.dn,ga.gm,j3.jk,m5.mk,p8.pg,s7.sf,v4.vo,y0.yi,10z.11e,13y.14f,16r.17h,1a2.1af,1d0.1db,1ft","7s,ac.ao,d8.dq,gc.go,j6.ji,lz.mh,pa.pl,s1.sm,v7.v8,y7.yg,112.11h,142.14o,171.17l,19z.1a0,1cu.1d6,1fw","7p,a9.ap,df.dk,gc.gn,jd.jm,m7.m8,p2.pp,se.sj,v5.vi,y2.yc,110.11e,14d.14h,16x.17d,1a9.1ae,1ct.1dg,1ft","7s,ab.aq,di.dq,gb.gm,j9.ji,m8.ml,p7.pk,s2.sg,v9.vs,y1.ym,115.11n,146.14i,16x.17c,19u.1ag,1cv.1dg,1fu","7m,al.ap,df.dt,g9.gl,j9.jj,m9.mh,p8.pi,s7.sm,v1.vh,y5.ya,10z.118,147.14m,16z.170,19s.1a6,1ct.1d7,1fv","7k,ab.ax,da.dm,g7.gn,j3.jt,m4.mo,p6.pi,s7.se,v4.vl,y1.yq,10z.11e,140.14o,173.17a,19y.1ae,1cz.1d0,1fw","7j,a6.a8,de.df,gc.gd,ja.jr,ly.mg,p4.pm,sk.sm,v8.vm,xx.yj,111.11c,145.14o,16y.179,19z.1ad,1d8.1db,1ft","6w,ab.bj,el.fp,ia.io,l6.lm,oa.ol,rd.rj,u4.ue,x4.x5,103.10o,134.13l,166.16q,196.19h,1bz.1cg,1ev.1ff,1hy","7t,ab.at,d6.dl,g7.gr,j5.jt,m3.mp,p6.pi,s0.sv,v1.vc,y1.yg,10x.11l,143.14c,16z.17f,19x.1ac,1cw.1df,1fw","7l,an.as,dk.dx,g6.g9,jf.js,m2.mn,p1.p4,s7.sl,v0.vq,y0.yc,119.11l,13y.14o,172.17k,19w.1ak,1cu.1dk,1fw","7v,ae.ao,dc.dp,g7.gl,j5.jf,m8.mn,p2.pn,sc.sm,v1.vi,y6.y8,110.117,13y.14a,16s.17a,1a0.1ag,1cz.1da,1ft","7n,87.8a,ae.ap,d8.do,g7.go,j8.js,p1.pa,s5.ss,uv.v8,yg.yi,10t.11n,13z.14f,175.17f,1a1.1a9,1cw.1dh,1ft","7l,a6.ag,d6.do,g6.ge,jc.jv,m9.ml,pk.pl,ry.sj,v1.vj,y5.ym,10z.117,142.14l,16y.17a,19w.1ae,1d0.1de,1ft","7p,ai.an,df.dn,g8.gh,j4.jk,m7.ms,p3.pp,ry.so,v1.vn,y2.yj,112.11m,13v.14k,170.17j,19z.1a3,1cu.1di,1fx","7x,af.as,db.dp,ge.gq,j8.jk,m6.mr,p5.pj,s0.sm,v5.vh,y3.yk,114.11h,140.14c,174.17c,19w.1al,1d2.1di,1fv","7r,a6.ar,dc.dm,gc.gs,j5.jj,m0.mo,p8.pl,s2.sm,v2.vh,y1.ye,112.11f,14a.14e,16v.178,19y.1a3,1cv.1d9,1fw","7q,a9.al,d9.dw,g4.g5,ji.jk,m6.mg,p3.pm,s4.sh,v0.vk,y1.yo,112.11c,142.14j,16w.17a,19w.1ac,1cu.1d9,1ft","7p,ag.ap,d8.dx,g6.gv,j5.jq,m4.ml,p7.pm,s1.sk,v4.vd,y7.y9,116.11f,13t.14i,16y.178,19x.1a9,1d0.1da,1fu","7l,ae.ah,dm.do,ga.gn,j6.jn,m0.mj,p3.ph,s2.s9,v1.vr,y4.y9,111.11e,142.14i,16r.17i,19x.1ak,1cw.1dc,1ft","7q,aa.an,d8.dw,g6.gn,j5.jd,ml.mo,p4.pe,s4.si,v1.vf,y1.ye,10y.11e,140.14f,16s.17a,1a1.1ah,1cz.1da,1ft","7u,ad.an,de.dm,g7.gl,j8.jn,ma.mi,p5.pl,sa.sf,ux.vi,ye.yh,115.11a,140.14h,16x.17c,19s.1ae,1cy.1db,1ft","7h,aq.as,d9.da,g9.gk,j9.jo,m7.mn,p3.pg,s9.sh,uz.vh,y1.yf,117.11d,13v.14h,16x.16y,1ac.1al,1d4.1d5,1fy","7l,a8.an,d8.do,gb.gn,jb.jl,m1.mg,p6.pd,s1.si,v1.vi,xw.y5,10y.11g,140.148,172.177,19y.1ab,1ct.1d9,1fu","7l,ad.ar,dc.dj,ga.gp,jc.jp,m4.mf,p5.pr,s3.sq,v1.vp,xu.ya,10z.11d,142.14g,16t.17m,19s.1am,1cq.1d2,1ft","7o,ab.am,dg.di,g4.gs,j7.jn,m4.mi,p3.pe,s6.sd,v4.vr,y3.yd,10z.11k,146.14i,178.17g,19w.19x,1d0.1d7,1fw","7o,a9.ao,d7.dg,g8.gk,iw.ji,lz.mj,pb.pk,sa.si,v4.vq,y2.ye,115.11n,13y.14f,16x.17c,19r.1af,1d1.1da,1fu","7r,ae.ak,dc.dp,g7.gr,j7.jm,m3.mn,p0.pp,s3.sp,v7.vn,y2.yj,10z.11p,145.14k,16v.178,19r.1ac,1ct.1dg,1ft","7l,a9.as,d8.d9,g7.gu,j1.j2,mb.ml,p3.pp,s6.st,v2.vg,y4.yc,10z.11k,13t.14f,173.17o,19w.1a4,1cv.1db,1ft","7u,ab.ao,d8.di,ga.go,j9.jr,m6.mi,pj.pn,s3.sm,uy.vk,y3.yj,115.11l,144.14l,16z.17i,19z.1ae,1d1.1dh,1ft","7s,ab.aq,da.db,g8.g9,j6.jo,lz.mk,p0.po,s8.sj,v1.vd,xy.yj,110.11l,13y.14k,16x.179,19y.1an,1cz.1dk,1ft","7u,a8.ar,de.dq,g7.gq,j9.jj,m4.mf,p4.pm,s7.sl,v1.vk,y8.ye,115.11h,13v.14e,16x.17a,1a2.1ac,1cw.1dj,1g3","7r,am.ar,d8.dp,gb.go,j1.jw,m7.mm,oz.ps,s3.sm,v7.vk,y5.yk,113.11l,141.14a,16v.17j,1a7.1ac,1cv.1dd,1ft","7l,ab.ar,d9.dp,g7.go,jc.jq,md.me,p5.pt,s4.sb,v5.vd,y1.yi,10z.11h,13y.14i,16z.17p,19w.1ag,1cu.1da,1ft","7v,aj.ax,dc.dd,gd.gu,jk.jn,m4.mj,pc.pq,s6.sh,v4.vi,y3.yk,116.11h,145.14h,17e.17n,19z.1ae,1cy.1d3,1fy","7p,aj.ar,d8.dp,g6.h1,j5.jk,m2.mp,p5.pl,s5.sm,v6.vi,y1.yh,118.11i,13s.14a,173.17d,19z.1ac,1cz.1di,1ft","7t,ad.aw,dk.dp,gh.gj,j4.jg,m3.mm,p3.pl,sf.ss,v1.vf,y1.ya,119.11f,13u.14n,175.17b,1a2.1a5,1ct.1dn,1g7","5o,89.8e,b9.bk,e9.ej,h9.hi,k5.lq,p5.qf,tg.ud,x5.xd,109.10f,136.13q,15w.16o,192.19c,1c3.1ch,1f1.1fd,1i0","7z,ab.ar,da.do,gl.gm,j6.jk,m0.mp,pb.ps,s6.sb,va.vh,y2.yi,112.113,140.14k,16z.178,19t.1ad,1ct.1dj,1g0","7t,a9.as,dd.du,gc.gr,je.jr,m3.mh,p8.pc,sb.so,vf.vm,xy.yh,10z.11f,13z.14g,171.17d,1a0.1ag,1cy.1dg,1ft","7j,ab.al,d8.di,g3.ga,j8.jm,m6.mo,p5.pm,ry.sj,v8.vf,y5.yh,111.11l,144.14j,16s.17g,19r.1aa,1d8.1di,1g3","7q,a7.as,d8.dv,g8.go,j7.jp,m5.mk,p9.pt,s5.sl,vf.vn,y4.yg,11a.11j,14c.14i,16w.17g,1a2.1ab,1cq.1dh,1fv","7o,a8.al,dr.dt,g1.gp,j8.jn,m9.mh,pd.pq,s4.sm,v3.vl,y1.yg,114.11f,140.14p,16z.17g,19z.1af,1d0.1dd,1ft","7q,a9.as,dd.dj,g7.gp,j9.jo,m5.ml,p6.pm,s6.sq,v1.vi,y3.ye,114.11g,13y.14d,17b.17k,19y.1ac,1ct.1d0,1g1","7p,ag.aq,d9.dl,g2.gr,j8.js,m7.mm,p5.ph,s5.s6,v1.vh,y1.yb,115.118,13y.14k,16y.17b,19w.1af,1ct.1da,1fu","7p,af.as,d8.dq,g4.gt,jh.jo,m4.mo,ox.pi,s8.si,v5.vk,y2.yp,10u.11h,148.149,16s.17l,19z.1a9,1d2.1da,1fw","7r,a8.ao,d2.dn,gk.gr,j5.jk,m2.m8,p3.pg,s1.so,v0.vo,y2.yh,10w.119,13x.14f,16y.178,1a4.1ac,1cv.1d0,1g2","7z,ad.av,d9.dw,g7.gg,ja.jf,m6.mp,p6.pj,s2.s3,v8.vf,y0.y8,110.117,148.14b,16z.170,1a3.1ad,1d0.1d9,1ft","7q,a5.an,db.dp,g8.gg,jh.jp,m6.md,oy.pl,s7.sg,v2.vl,y7.yn,117.118,13x.14h,16x.17c,19w.1a5,1ct.1d9,1ft","7s,a8.al,d9.dh,gd.gg,j7.jb,m4.mi,pa.pk,s6.sm,v7.vq,y1.yc,113.11e,140.14d,172.176,1a3.1a9,1cw.1d9,1ft","7t,a9.aq,dc.dr,gb.ge,j8.jo,m3.ma,pk.po,s0.sj,v7.va,y4.yb,116.11i,144.14k,171.17g,19z.1ab,1cy.1df,1fv","7n,a9.at,d8.dp,gl.gv,jg.jj,m0.mj,p5.pf,s3.sh,v2.vn,y1.y9,10x.10y,143.14i,170.17i,19w.1a0,1cy.1d7,1fz","7t,a8.ar,dc.dw,g9.gu,j4.jj,m2.mk,p4.pr,s3.s5,v4.vh,y1.yf,10z.11e,13x.14e,16v.17k,19z.1ac,1ct.1cw,1g5","7q,ad.ae,dj.ds,ga.gc,j5.ji,m8.me,p4.pq,s4.sj,v3.vb,y7.yk,10v.119,141.14c,16w.177,19x.1ae,1cv.1dg,1g0","7q,af.ag,de.dk,g7.gk,j3.jm,ml.mp,pa.pj,rz.sk,v2.vl,y8.yg,115.11a,13s.14h,17c.17h,19u.19w,1d0.1dd,1fy","7r,a4.ar,dc.dq,g9.gs,j1.jq,m2.mk,p3.pc,sh.sj,v6.vc,y3.yf,10z.11a,13x.14g,16x.17d,1a2.1ad,1cw.1da,1ft","7p,aj.al,d1.dl,g7.gj,j7.jl,m4.mh,p5.ph,s8.si,v3.vn,y1.yh,10z.11p,13x.14k,173.17b,19w.1ac,1cv.1d7,1ft","7h,a6.a7,d9.do,gl.gm,j6.jk,m4.mi,pg.pl,se.sp,v5.vl,y3.yf,115.11g,145.14j,17c.17d,19z.1a8,1d3.1dc,1fu","7q,ad.ap,d3.da,gc.gg,j5.jk,m2.mh,p3.pj,s8.sg,v3.vg,y5.yh,113.11f,143.14h,173.174,1a1.1aa,1cv.1df,1fx","6w,ab.bj,el.fq,i5.il,l9.lg,o5.on,r6.rk,u9.ui,xa.xk,109.10i,136.13k,167.16h,194.19i,1c4.1c9,1f3.1fc,1hw","7w,a9.aq,df.dk,gb.gq,j6.jo,m7.mp,p0.pj,s2.sf,vh.vj,y8.y9,111.11b,143.14v,179.17i,1a1.1a6,1d2.1dd,1fu","7h,aa.ak,dk.dl,g9.gh,jc.jj,m8.mo,p3.p7,s2.sg,v6.vi,y1.yi,112.113,142.14d,16v.17a,19w.1ac,1cx.1dd,1ft","7t,a5.ai,d8.do,g8.gh,j7.jl,m3.mk,p0.pf,s7.se,v1.vj,y0.yl,10z.114,13w.14j,16x.17a,19v.1a8,1ct.1d9,1ft","7r,a8.ar,db.do,g7.gc,j6.jr,m5.ml,p3.pq,s2.si,v1.vi,y1.yf,115.116,141.14c,16x.17i,19v.1ac,1d4.1d5,1fu","7l,a9.aa,d6.dj,ga.gj,jf.jj,m4.mi,pf.pg,s4.sf,v1.vj,y1.y2,11c.11f,13y.14f,17i.17l,1a8.1am,1cx.1dm,1fx","7p,ac.ae,dl.dn,g6.go,iz.ju,mj.mn,p4.pk,s2.sk,v1.vp,y8.yb,10x.11h,13y.14j,172.17d,1ah.1am,1cy.1d8,1g5","7r,aj.ao,dj.dq,g9.gk,j3.jr,mc.mh,pg.pi,s4.so,v7.vh,y1.yg,10y.11l,144.14d,179.17b,19w.1ai,1cz.1dh,1fy","7u,a9.as,d8.du,g7.gy,jb.je,mb.mh,p5.pn,s6.sm,v0.vl,xy.yf,10y.11a,13z.14c,16w.17f,1a9.1aa,1d9.1dg,1ft","7v,a9.b2,de.dr,g7.gl,iz.jt,m4.mj,p8.pt,s7.si,v6.vn,xx.yf,110.11f,144.14g,16w.16x,19w.1ae,1cu.1db,1fw","7k,aa.ay,d7.dk,gl.gp,j4.jq,m5.mu,p6.pk,s6.sl,uy.vr,y3.ys,115.11j,13x.14b,16y.17f,19t.1a7,1cz.1da,1ft","7v,ab.ap,d7.dq,g4.gk,j9.jk,m4.md,p1.pm,s5.sc,uz.v0,y6.y9,114.11j,143.14m,16z.17h,19t.1ae,1cs.1db,1g6","80,ai.aq,dc.dr,g5.gq,j7.jt,m9.mh,ph.pm,s2.sv,v5.vv,y9.yl,112.11k,145.14m,16y.17m,19y.1ad,1cq.1dj,1fv","7h,a9.av,dc.dt,g7.go,j8.jp,m9.mn,pg.ph,s7.se,uz.vl,y6.y8,114.11l,142.14e,16y.17e,19x.1af,1cv.1dg,1ft","7p,a9.aq,d6.ds,gl.gu,j9.ji,ly.mn,p2.po,s3.sg,v0.vj,y2.yi,110.11g,14d.14i,17c.17o,19y.1ab,1cw.1dl,1ft","7q,a4.am,da.db,g9.ga,j8.jr,m4.mr,p6.pk,s5.sm,v0.vm,y3.yq,114.11d,142.14n,16x.17a,19x.1ab,1cv.1dl,1ft","7y,af.ag,d2.dn,ga.gr,j6.jt,m4.ms,pf.ps,s9.sn,v8.v9,y3.yj,110.11l,13y.14i,171.17h,1a1.1ab,1cy.1d9,1fw","7q,ad.at,d8.dz,ge.h2,j0.jn,m7.mp,pe.pf,s1.sp,vf.vk,xv.yj,10y.11g,13z.14k,171.17m,1a7.1ai,1d1.1di,1ft","7r,a3.ao,dc.dw,gc.gr,jc.jo,m7.mo,ph.pk,s2.se,v2.vj,y3.yu,11a.11b,13y.14h,173.17j,19z.1ag,1cu.1di,1fz","7p,ag.ap,da.dl,g8.gs,jb.jg,m6.mm,p1.pl,s7.sh,v2.vf,y0.yi,111.112,149.14k,16y.17l,1a9.1ah,1cw.1dg,1g1","7x,a9.an,dd.dq,g5.gl,j5.jy,mf.mg,p3.pl,s2.sh,v6.vk,y0.y6,116.11c,13z.14h,171.17m,1a5.1ag,1d1.1da,1fx","7o,ac.ad,d7.dn,g2.gm,j5.jm,m5.mo,p5.pl,s2.sk,va.vp,y6.ya,110.11q,13y.145,170.17m,19y.1ab,1cv.1dh,1ft","7q,ab.ar,dp.dq,gb.gm,j5.jm,m4.mm,p5.pl,s9.sr,v2.vt,y4.y8,118.11h,142.149,172.17h,19z.1ac,1d7.1db,1g4","6w,ab.bj,el.fv,if.iv,lb.lq,oa.om,qz.ri,u6.ud,x5.xw,108.10c,138.13b,165.16k,18z.19o,1c0.1co,1es.1fd,1hw","7n,af.at,d8.dq,ge.gt,ja.jn,m8.ml,p8.pm,sb.so,v1.vl,y1.yp,110.11h,13x.14l,16x.17l,1a2.1ab,1cw.1dd,1ft","80,a6.aq,dd.dx,gm.go,j9.jo,m0.mj,p8.pk,sf.sx,v7.vl,y1.yj,10y.11a,140.14j,175.17g,19w.1ag,1cz.1dc,1fu","80,ae.av,dc.ds,gj.gt,j4.jt,mb.mo,p8.pe,sd.sg,v1.vh,y8.yj,11g.11h,140.14i,175.17b,1a0.1ac,1cu.1da,1fw","7y,ae.al,d8.dk,gc.gl,ja.je,lz.mn,p3.pm,s0.so,vd.vs,y5.yr,111.11d,13z.14y,16y.17e,19x.1a7,1d0.1d5,1fu","7o,a7.aj,d6.do,g7.gv,je.jm,m7.md,p3.pj,s5.si,vf.vk,y1.yi,10v.11e,13y.149,16s.17g,19x.1ak,1cq.1dk,1ft","85,aa.am,d8.ds,ga.go,j1.jk,m1.mk,p2.pk,s1.sq,v4.ve,y3.yk,10z.11k,13x.14m,16y.17g,1a6.1ae,1cx.1d7,1g7","7q,al.as,de.dr,g2.gn,j9.jr,mi.mn,p9.pf,sj.sl,v5.vj,y4.y9,10w.11m,13y.14d,16v.17c,19w.1aj,1cv.1df,1g2","7p,ab.ac,db.df,g8.g9,j5.jl,lz.mu,p3.pv,s9.sa,v5.vl,y4.yh,111.11g,13y.14c,16s.178,1a3.1ah,1cs.1d8,1ft","7t,a9.ax,d7.dr,g5.gl,j4.jn,m0.mp,p7.pk,s2.sv,v5.vm,yg.yh,110.11f,13y.14d,16x.17g,19w.1ae,1cy.1d8,1fw","7n,ac.af,d7.dk,g6.gn,j9.jk,ly.mk,p9.pl,ry.sk,v4.vi,y1.yn,113.11n,142.14g,16x.17h,19w.1a3,1cx.1dh,1ft","7o,ac.an,d6.dm,ga.gl,j4.jl,m5.m6,p9.ph,s2.si,v1.vf,xw.yf,113.11j,13w.14d,176.177,19w.1ad,1cx.1dc,1ft","7q,aa.ao,d5.di,g7.gn,j4.jl,m4.mi,p3.pi,s4.sj,v4.v5,xz.yk,119.11j,143.144,170.17l,19v.1af,1cv.1da,1fu","7m,ad.ap,df.dz,g7.gv,j5.j7,m9.mi,pa.pj,s8.sl,va.vp,y1.yf,115.11c,13y.14j,173.17b,19w.1aj,1de.1di,1fy","7r,ac.as,d9.ds,gc.gj,j6.jo,m7.mh,pj.pn,s2.sn,uy.vn,y4.yd,110.11l,13y.146,16s.17d,19w.1ae,1cv.1dd,1ft","7p,ac.al,d8.do,g7.go,j5.js,m9.mr,p6.pn,si.sn,v6.vr,y2.ym,11c.11h,13z.14e,16x.17g,1a2.1ac,1d2.1di,1g8","7t,af.an,d8.dw,g7.gt,j5.jm,m4.mv,p1.pk,s2.ss,v5.vi,y4.yg,11g.11j,13y.14g,172.17j,1a1.1al,1cy.1d8,1ft","7w,ad.au,d8.dq,gh.gi,jb.jl,m8.mj,p5.pq,s5.sm,v8.vm,y1.yg,10z.11h,142.146,16q.17c,19x.1a9,1d0.1di,1ft","7r,ac.ad,dd.de,gd.gs,jb.jc,m4.ml,p3.pg,s9.sj,v2.vu,y1.yc,119.11j,13z.14e,16s.179,19v.1a5,1ct.1cu,1fx","7y,aa.ag,dd.do,g8.gm,j5.ji,me.ml,p9.pn,s6.so,vn.vo,y1.y9,114.11f,13x.147,173.17d,1a7.1ah,1cv.1de,1fy","7d,a7.an,db.dc,g2.gk,j9.jp,m6.mq,p3.pr,s0.sp,ux.vm,y2.yg,10v.11o,140.14m,171.17e,1a0.1ab,1d0.1dj,1ft","7m,a5.as,db.dp,g9.gm,jj.jr,m4.mo,p4.pt,sc.sh,ut.vl,y4.yn,114.11k,13s.14c,16z.17a,19w.1ab,1cv.1da,1g5","7r,am.ar,d8.dq,gc.gm,jc.jo,m4.mj,p1.pn,s2.sh,vg.vl,y1.yd,10x.11j,143.14e,16u.17e,19w.1ae,1cv.1d4,1fu","7q,ag.ah,d6.di,ge.gf,j8.jr,m7.mm,p5.pe,sa.sd,v2.vn,xz.ye,112.11n,145.14g,171.178,1a3.1a6,1cs.1df,1ft","7o,a8.ap,d8.d9,g6.gq,j7.jp,m4.ml,p7.ps,s0.sh,v4.vk,y5.y7,10y.11e,13z.14h,175.179,19w.1a6,1cs.1da,1fx","7p,a9.aq,d4.di,g7.gu,j4.jl,m9.mq,pj.pk,s8.sq,v7.vg,y7.yi,11g.11k,143.14d,16x.17k,1a3.1a7,1cy.1dg,1ft","6w,ab.bj,el.fk,ie.io,l7.lp,o7.ow,rb.ro,u4.ub,x4.xv,108.10q,137.13l,166.16k,18z.19f,1bu.1ch,1fa.1fl,1hz","7t,as.ax,db.dm,g7.gl,j8.jk,m8.ml,pa.pi,s2.se,v5.vf,y6.yb,110.11g,141.14a,16x.17a,19z.1a7,1cy.1d7,1ft","7w,a7.aw,db.dq,gp.gs,jg.jl,lz.mm,p3.p5,rz.si,v1.vs,y1.yc,113.11d,145.14c,170.17f,19w.1a9,1cv.1d4,1ft","7p,a7.aq,d4.do,g8.gm,j5.jm,ly.ml,p3.pi,s4.sj,v6.vj,y5.yr,113.11l,13v.14f,16y.17m,19q.1ak,1cz.1di,1fw","7q,ae.am,d5.dt,g7.gf,j3.jn,m3.mi,pa.pk,s4.so,v2.vu,y4.ya,114.11m,13v.14m,16x.17b,19u.1ag,1cv.1d9,1ft","7q,a5.aw,de.dq,g8.gr,j9.jr,mf.mp,p0.pk,s0.sn,v3.vn,yg.yh,115.11g,14c.14g,174.175,19u.1ac,1cw.1cy,1ft","7r,a4.ap,dp.dr,ga.gt,ja.jo,m0.mi,p2.pl,s7.sh,v1.vl,y5.yl,111.11h,145.14f,171.17b,19y.1a9,1cx.1dd,1fw","7r,ae.an,db.dc,gc.gl,j9.jr,m5.mu,p8.pq,sa.sp,v1.vo,y3.yg,10z.11j,146.14e,170.17l,1a0.1ad,1cv.1dg,1g6","7t,ah.as,dj.dp,gg.gn,j5.jv,mg.mv,p8.pm,s5.sk,v4.vm,y8.yl,116.11k,143.144,177.17i,1a9.1am,1cv.1da,1fz","7w,af.as,dh.e1,g8.gr,j6.js,mf.mg,p8.pw,sd.sj,vc.vk,y3.yg,111.11l,142.14a,179.17j,1a6.1a8,1d2.1dc,1g3","7h,aw.ca,eq.fb,hu.i9,kw.l9,nv.nw,ql.r3,tv.u2,wq.x4,zm.105,12i.133,15h.161,18i.191,1bi.1c6,1ed.1ee,1hd","7x,a8.as,db.dy,g8.gy,j6.jp,ma.mv,p7.ps,s9.sd,vd.vq,y4.ys,115.11n,13y.14k,179.17j,19w.1aj,1da.1di,1fw","7s,ah.b1,db.dj,g8.gm,j4.jo,lz.mh,p6.pd,s7.so,v6.vj,y5.yb,10y.11h,140.14n,176.179,19w.1aa,1d0.1d6,1ft","82,af.ap,d8.dq,g7.gl,jb.jd,m4.ml,ox.pi,rz.sh,uy.vr,y3.ye,113.11p,145.14i,16u.17b,1a0.1ah,1cv.1d8,1ft","7v,aa.ao,dc.dx,gc.gu,j0.jn,m4.ms,p7.pr,s6.sd,v1.vn,y1.yf,11g.11i,140.14c,16x.17g,19x.19y,1ct.1d4,1fx","7o,ad.ap,db.du,gb.gj,j8.jp,m2.mj,p9.po,rx.sp,vd.vr,y0.ye,119.11f,142.14j,16z.17d,19z.1ae,1cr.1da,1fu","7m,ad.an,d4.dm,g9.gt,jc.ji,m1.mm,pa.pn,s2.s5,v1.vo,xx.ya,111.11c,13z.14i,16y.17c,19r.1aa,1ct.1d8,1fu","7s,ae.as,dd.dz,g3.go,j7.jn,m7.ml,p3.pp,s2.sj,v6.vi,y4.yf,10z.11q,142.14j,178.17h,19w.19x,1d7.1de,1ft","7q,a5.as,db.dh,gb.gu,jb.jo,lz.ml,p9.pg,s2.ss,v5.vn,y6.yi,117.11g,144.14t,177.179,19t.1a9,1cy.1dg,1fy","7u,a8.av,d9.dt,g6.go,j6.jo,m6.mb,p2.pm,s2.sn,uz.vq,y5.yg,113.11m,148.14f,16x.175,1a8.1ak,1d2.1dc,1ft","7u,a7.an,d8.dp,g6.gp,j5.jt,mc.mm,pi.pl,s0.sn,v6.vd,y2.yh,113.11k,142.14f,174.17i,19w.1ae,1ct.1d7,1ft","7p,a5.aq,db.dq,gc.gd,jk.jo,m8.mh,p3.p4,s4.sr,v2.vk,y1.yg,118.11o,13v.146,173.17l,1a2.1ah,1cy.1d9,1ft","7v,ab.ac,dd.dt,gd.gm,j4.jj,m3.mp,p3.pr,s9.sq,v1.vj,y3.yq,116.11g,144.14f,16u.17d,1a2.1ac,1cx.1dk,1ft","7y,aa.ap,d7.dr,gl.gp,jc.jn,ma.mn,p3.po,s2.sh,vc.vg,y3.yg,11g.11l,13z.14d,16t.17g,19w.1a9,1d1.1d2,1g8","7t,ao.at,d9.di,g9.gd,j9.jn,m4.mk,p4.pk,ry.sk,v0.vr,ye.yk,110.11c,13x.149,17i.17k,19y.1ac,1cw.1df,1g7","7o,ab.ao,d6.ds,g8.gs,j5.jn,ma.mk,p7.po,s2.sq,v5.vh,xz.ye,111.11k,140.14e,17d.17l,1a0.1aa,1cv.1di,1ft","7p,ad.az,de.dg,gb.gs,j7.jh,m8.mt,p9.pr,sa.sj,v4.vk,y8.yc,11d.11g,13s.14h,173.17j,19w.1a6,1d1.1di,1fx","7t,a8.ax,d4.dm,ga.gf,j7.jj,me.mg,p7.pk,s9.si,v5.vh,y0.yh,11e.11f,13u.14f,171.17j,1a2.1ab,1cv.1db,1ft","7u,a9.at,da.dp,gb.gn,jh.ji,m0.mi,p2.pg,s0.sf,v3.vn,y1.yq,114.11m,140.14f,177.17e,1a7.1al,1db.1dg,1fw","7q,ac.ak,d9.dl,g8.gk,jj.jq,m6.mi,p3.pe,s4.sq,va.vf,y4.yb,11h.11n,13z.14f,16z.17i,19w.1al,1cz.1de,1fw","7n,a4.am,d5.dv,gd.ge,j2.k1,m4.ml,p3.pn,s3.sj,v5.va,y3.yl,10w.11g,140.14d,16x.17k,1a2.1aa,1d3.1d7,1ft","6w,ab.bj,el.fs,ic.io,lc.lr,oa.on,r5.rl,u5.u6,x4.xi,106.10g,133.13k,169.16e,190.19c,1c3.1cd,1f1.1fj,1hy","7r,ac.ai,d9.dp,g7.gt,ja.ju,m9.ml,p1.pt,s5.si,v3.vr,y4.yh,10r.11b,149.14f,16x.17g,19w.1ae,1d1.1dd,1ft","7r,ab.an,dc.dg,gf.gg,j5.jl,m3.mm,p3.pj,s8.so,vh.vm,xw.yj,10y.11l,141.145,16s.17k,19x.1a6,1cm.1dh,1g0","7y,a3.ao,di.dm,gb.gz,jj.jk,mg.mj,p2.pm,s4.sc,vd.vl,y8.y9,10x.11i,13x.14f,16r.17a,19t.1ac,1cv.1di,1g3","7l,ad.af,d9.dn,ga.gb,j7.je,m5.m8,oy.pg,s4.sm,v2.vh,y3.ye,10z.11f,14g.14j,178.17d,19w.1a2,1cz.1da,1fu","7t,af.ap,db.dl,gc.gi,j6.j7,mi.mk,p4.pj,s4.si,v6.vj,y6.ye,111.11d,13y.14f,177.17g,1a3.1ag,1d1.1d8,1g7","7q,a9.ar,d4.dm,g7.gl,j3.jk,mc.mu,p6.p7,s2.sl,v1.ve,y7.yf,10z.11h,13z.14f,17c.17f,19v.1aj,1d4.1d5,1g0","7s,ae.ap,d8.dl,g8.gp,jb.jt,m3.mo,p4.pt,s9.sk,v6.vg,xz.yo,10z.11e,143.14e,171.17c,1a4.1af,1cx.1d5,1g3","7o,ac.aq,d8.dt,g8.gm,j5.jl,m4.mm,p1.p3,s4.sr,v1.vf,xy.yi,111.11c,143.149,173.177,19w.1ai,1d6.1de,1ft","7s,aj.at,d6.dn,g2.gl,jc.je,m8.mq,p0.pi,s3.ss,v3.vk,yf.yo,10z.11k,140.14f,172.17c,1a0.1a2,1cv.1df,1ft","7w,ah.aq,d8.dq,gk.gr,j8.ji,m7.ml,p7.pp,s9.sn,v3.vn,y1.yh,112.11g,13w.14f,173.17e,19y.1a8,1cu.1dg,1fy","7w,aa.ar,de.dp,g6.gh,j3.jn,m4.ms,p3.pm,s2.si,v5.vl,y2.yj,10z.11j,141.14i,16z.178,1a2.1ad,1d0.1db,1ft","7m,a8.av,d3.ds,g7.gi,j9.ji,m9.mi,p7.pi,s5.sj,v4.vm,y4.yf,111.112,140.141,16y.17a,19w.1ai,1d2.1d9,1ft","5n,8i.8s,b4.bm,e4.eq,hc.hl,kn.kq,n1.oo,s3.td,wf.xa,108.10g,134.13h,163.167,199.19b,1c3.1cc,1ew.1fl,1hx","7p,ab.aq,d8.dm,g8.gh,j5.jm,m4.mi,p4.pe,s7.ss,v9.vm,y1.yt,10z.11l,148.149,16w.17f,19x.1a7,1cz.1d2,1fv","7m,af.ao,d9.di,g8.gg,j8.jm,m9.mf,p4.pi,s2.so,v4.v8,y1.yg,10z.11f,140.141,172.17e,1a1.1ad,1d4.1df,1g7","7m,ab.an,d3.df,gn.gp,j5.jr,m6.mb,p3.pn,s6.sd,ve.vk,y1.ye,110.11d,13w.14b,16u.17l,1a0.1ae,1d6.1d9,1fx","7l,ac.ak,dd.dk,g7.gn,j5.jk,m8.mg,p3.pi,sd.sj,v0.vk,y7.y8,117.118,147.14g,173.174,1a0.1ag,1cw.1d2,1fy","7n,a3.at,d8.dl,g9.gn,j5.ji,m6.mp,p2.pk,s7.sp,vc.vl,yb.yj,116.117,14a.14f,16x.17j,19w.1ak,1d5.1dd,1ft","7q,am.an,d8.dk,g8.go,ji.jq,m7.ma,p3.pk,s3.sf,v2.vl,xu.yc,10z.11c,140.14l,172.17e,19x.1ag,1d0.1dn,1ft","7i,aa.ap,dc.dk,gd.gh,j9.ja,m3.mk,p9.pi,s1.sp,v5.vd,y5.yg,10t.11g,140.14e,16v.17c,19z.1a9,1cq.1dk,1g0","80,af.ao,de.ds,g7.g8,j2.jw,m9.md,p6.pk,s1.se,v7.vh,y2.y6,10z.11k,13y.14b,174.17f,19v.1a5,1cv.1df,1ft","7q,ah.am,dc.ds,g7.gp,jd.je,m8.mi,p4.pl,s3.sq,v1.vj,y2.yg,10z.11k,146.14e,170.17e,1a0.1a1,1cz.1db,1g5","7l,a3.ar,dc.dp,g7.gi,iy.jo,mc.mm,p3.pj,rz.sn,v1.vl,y2.yd,111.115,13x.14c,16x.176,1a3.1a4,1cy.1cz,1ft","7t,ad.ar,dl.ds,ga.gp,j5.jk,lw.mi,p4.pf,s4.sp,v1.vg,y4.yg,110.11g,13x.14e,16x.177,19w.1aj,1cz.1db,1fu","7o,ae.ag,d7.ds,gb.gx,j5.jg,m7.mi,p6.p7,s2.sl,v1.vf,yd.ye,10z.11e,13y.14l,170.17a,19y.1ab,1cs.1d7,1ft","7n,a5.ap,d8.dt,g2.gt,je.ji,m1.md,p3.pr,s2.sh,uy.vg,y1.ye,113.11d,141.142,16w.17d,1a2.1a3,1cy.1da,1fv","5k,87.8t,b6.bm,e4.ej,h6.hn,k2.kk,n1.ni,pu.ql,t2.um,y1.zb,12d.13k,163.16f,194.19f,1bx.1cg,1ey.1fc,1hw","7p,a7.ax,db.du,g8.gm,j3.ji,m4.mm,p4.pj,sd.sg,v1.vk,y1.yn,110.11b,13z.14i,17a.17e,19x.1ac,1cv.1d7,1ft","7p,aa.ar,da.dr,g9.gj,iz.ju,m6.m7,pf.pn,s1.sh,v2.vo,y5.ym,10z.11f,141.148,16t.17d,19z.1ad,1da.1dd,1ft","7p,ad.am,da.dr,gl.gn,j9.jq,m4.mr,pd.pi,s0.sl,v4.vo,xv.yq,10z.11q,13y.14d,174.17h,1a5.1a9,1cz.1d5,1g0","7p,ad.aq,de.dm,g8.gl,ja.ji,m4.mn,p8.ph,s9.so,uy.vj,yg.yi,114.11f,141.14c,16w.17c,19w.1ae,1d3.1d4,1fu","7x,a8.an,dc.dt,gb.gp,j8.jk,m1.mj,p8.pi,s3.si,v7.vk,xz.yh,10z.11g,143.14p,17c.17g,1ae.1ah,1d8.1d9,1fw","7o,ag.ah,da.dl,gk.go,jk.jl,mg.mh,p9.pa,s2.s4,v1.vp,y1.yl,111.112,145.14b,16w.17d,19z.1ac,1cu.1d8,1fv","7l,ai.aq,dh.dl,g7.gu,jb.jg,m2.mf,pg.pp,s2.sn,v2.vb,ya.yb,110.11k,140.14m,171.17f,19z.1aa,1d6.1dc,1ft","7k,a6.ap,d8.do,g7.gj,j6.jp,m4.m5,pa.pd,s2.sm,vb.vc,y6.yd,111.11f,13x.14k,171.17d,19t.1ae,1cv.1d8,1ft","7u,ah.as,de.dn,gj.gn,j7.jb,m9.ml,p3.pn,s6.sh,v5.vh,y6.y7,111.11k,143.14e,177.17a,19u.1ac,1cz.1d8,1ft","7o,a7.am,d8.dm,ga.gj,iz.jj,m5.mk,p4.pr,s4.sg,v9.vi,yd.yf,112.11d,13x.14o,173.17j,19r.1ae,1cx.1d9,1fy","7u,ab.ak,dk.ds,g7.gj,j5.jd,m8.mi,p2.ph,s4.sg,v3.vk,y1.yn,111.11e,13y.14a,172.17b,19z.1ae,1d4.1dc,1ft","7o,a9.ap,d8.dj,g7.gn,je.jn,m3.mk,pg.pj,s5.sb,va.vk,yd.yi,118.11g,146.14g,174.17b,1a4.1ac,1cx.1dc,1ft","7m,aj.av,d7.dn,gc.gn,jc.jn,m3.mk,pd.pj,s8.sd,v7.vf,xx.yg,10z.11f,140.14a,16z.179,1a2.1ak,1cq.1dk,1fx","6w,ab.bj,el.fi,ie.ip,ll.lp,o7.oj,r8.ro,u7.uj,x7.xk,103.10l,13h.13s,168.16f,195.19f,1bz.1c3,1f1.1f6,1i0","7x,ac.aq,d9.dp,g7.gl,j9.jf,m4.mm,p8.pp,s2.si,v7.vu,y1.yb,113.11b,140.14g,174.17j,1ab.1af,1cw.1dd,1ft","7q,ag.an,dl.dq,gb.gr,j8.jj,m1.mk,p8.pi,rw.sj,v6.vk,y1.ye,10x.10y,13x.14g,16s.16v,19x.1ac,1cw.1d1,1fw","7k,ac.ak,da.dn,g5.go,j9.jm,m1.mq,pa.pn,sj.sn,v8.vj,xw.ya,112.11m,142.14g,173.176,1a9.1ac,1cw.1d7,1fz","7v,a9.ac,d5.dq,ge.gl,j5.jj,m5.mk,oz.pk,rx.se,v4.vl,y5.yg,10y.11g,143.14e,16u.17e,1a7.1ac,1d3.1d4,1ft","7p,ad.aj,d9.dn,gc.gh,j8.jf,m7.mi,p6.pp,s7.si,v3.vf,y8.y9,112.11e,144.145,16x.17f,1a7.1aa,1cx.1d8,1fw","5m,86.8x,b6.ct,g8.hh,kj.lq,oj.ot,rc.rm,u0.um,xe.xq,109.10d,134.13g,169.16a,192.19g,1c8.1cc,1ey.1ff,1i2","7x,a4.aq,d8.dp,g6.go,j8.jp,m9.mk,p2.pi,s7.su,v9.vh,xu.ye,110.11g,149.14e,16r.17c,1a1.1a3,1d1.1dk,1g5","7n,a5.ar,d8.dj,gk.go,j5.jv,m6.mk,p7.ph,s3.sm,v0.vq,y1.yp,112.11l,13y.14q,172.17f,19y.1am,1da.1dj,1ft","7r,ac.ao,dj.dt,g2.gq,j5.jr,m4.mn,p7.po,ry.se,vc.vf,y7.yh,11c.11f,13z.148,170.17h,1a0.1ai,1cy.1d7,1ft","7j,ai.ar,d8.ds,gd.gm,jc.jg,m6.mk,p3.pe,s3.sb,v1.vj,y3.yn,10v.11a,144.145,17a.17c,19y.1ac,1d1.1db,1fw","7q,a3.am,d9.dw,gd.gn,j7.ju,m9.mw,p7.pm,rx.sl,v4.vm,y1.yh,10z.11k,14d.14m,170.17m,19w.1ah,1cv.1dd,1ft","7u,ad.ao,db.di,gg.gh,jg.js,mb.mo,p3.pn,s2.sh,v0.vo,y3.yf,113.11n,141.14k,173.17i,1a0.1aj,1d8.1d9,1fu","6w,ab.bj,el.fu,ik.in,l8.ll,o7.og,r6.rl,u8.uj,x6.xh,109.10n,135.13i,16i.16l,195.19j,1c6.1cl,1f0.1fd,1hw","7y,ac.aq,dn.dp,g7.gm,jd.jt,m6.mi,pa.pi,sd.si,v9.vr,y4.ym,10z.11o,141.14m,170.17r,1af.1ah,1cw.1d9,1g5","7p,aj.az,dm.dt,gi.gs,j6.jr,m9.mh,pc.pt,s2.sq,v6.vk,y1.yo,119.11j,143.14p,179.17n,1a0.1ac,1cv.1dd,1ft","7r,ad.ap,d9.dn,gb.gu,j5.j7,m6.ma,p4.pg,s3.sk,v1.vi,y3.ye,112.11d,14b.14c,16x.17g,1ab.1ao,1cv.1da,1fw","7t,ad.as,dd.dy,gf.gv,j8.jn,m4.mk,p5.pt,s7.sh,v1.vj,y1.yc,119.11l,13y.13z,16x.17d,19w.1al,1cz.1da,1ft","5r,88.8p,bb.bo,ea.em,hf.hm,ke.km,n1.oo,s3.td,wf.xj,109.10m,135.136,160.16k,196.19d,1c2.1ce,1fg.1fh,1i1","7g,ad.av,d8.dt,gd.gn,j8.jg,m3.mr,p3.pq,sk.so,v1.vi,xy.yf,113.11f,13x.14g,16y.17i,19z.1ae,1cp.1d8,1ft","7o,a9.ap,dm.dp,g6.gi,j5.ju,m3.mm,p3.pa,s3.sh,ux.vj,y2.yj,110.11c,13x.14a,175.177,1a0.1ae,1d0.1db,1fu","7k,ac.aj,da.do,gb.gk,j7.jk,m4.mo,p3.pe,rx.sc,v1.vn,xw.yl,111.11f,143.14a,16x.17a,19y.1ac,1cw.1dc,1fx","7p,a9.ap,d9.dn,gb.gc,ja.jr,m5.mh,ox.po,sc.sl,v6.ve,y1.yj,10z.11c,13y.14e,16x.17c,19w.1a5,1cy.1d8,1fw","7o,aa.ap,de.dl,ge.gi,j7.jj,m6.mf,p6.pl,s2.sr,v8.vn,xz.yl,114.11i,140.14i,172.17b,19y.1ab,1d5.1dc,1g1","7u,a9.av,d4.dx,g8.gi,j5.jm,m7.mj,p3.pp,s7.sq,v3.vk,y2.yi,10y.11f,13w.147,170.17d,19u.1ab,1cy.1dg,1ft","7o,aa.ap,d8.dl,g7.gr,jd.jm,m7.ml,pb.pm,sd.sk,uy.vg,y1.yi,117.11g,143.149,16y.17c,19w.1a9,1ct.1d9,1g0","7y,a9.at,db.dn,g6.gk,j8.jm,lz.mn,p6.p9,s2.se,v8.vr,yc.yd,10x.10y,13w.13x,16u.17g,19s.19v,1d1.1da,1fv","7u,a8.an,d9.dn,gg.gy,j2.jp,mc.mg,p9.pj,s3.so,vf.vg,y5.yj,115.11d,13u.14d,16x.17b,19s.1ae,1cx.1d7,1fu","7r,ag.aw,da.dh,ge.gn,j8.jt,m4.mk,pb.ph,sa.sl,v5.vk,y1.yf,112.11j,13u.146,16v.17e,19y.1a4,1cr.1df,1ft","7o,ab.au,dh.dp,g6.gm,j5.jg,lz.mk,p3.p6,sc.sk,v8.vj,y4.yh,115.11e,13y.14i,172.17d,1ac.1aj,1d9.1dj,1ft","7s,a7.aq,di.dm,g8.gl,j7.jb,m6.mb,p5.pv,sn.sr,v3.vl,y0.yj,114.11a,144.145,174.17i,1a7.1ai,1co.1di,1ft","7p,a8.b0,d9.e0,g8.gl,j7.ju,m4.m5,p3.pr,s3.sx,v3.vn,y4.ym,116.11d,13y.14l,16y.17c,19x.19y,1cv.1d2,1ft","7w,aa.as,d9.dl,ge.gr,j6.jo,m4.ml,pg.ps,s2.ss,uy.vo,y8.yd,112.11h,13y.14l,17d.17o,19y.1a8,1cy.1df,1g8","6w,ab.bj,el.fr,ia.in,l9.lr,o7.o8,r9.rv,uk.uq,x9.xq,103.10b,133.13l,163.16g,191.19c,1by.1cf,1ex.1fd,1hw","7m,a7.as,dc.dp,g7.gl,j5.jm,mf.mk,p7.pt,s3.sp,vd.vo,yh.ym,111.11c,142.14c,171.17f,19w.1ag,1cu.1dj,1g5","7s,ae.as,d7.dz,gb.gq,j5.jt,m6.mm,p6.pl,sa.si,v5.vl,y1.yf,114.11e,142.14d,16x.17o,1a3.1ai,1cy.1dg,1ft","7t,ad.ax,d8.du,gc.gp,j5.jf,m3.mj,p6.ph,s5.sm,v9.vi,y9.yh,11c.11g,143.14e,170.176,1ac.1ai,1d7.1dd,1fu","7t,aj.ap,d8.do,g8.gh,jb.jn,m5.mo,p4.p6,sd.sv,v2.vk,xx.yi,115.11f,13y.14d,16w.17c,19w.1aa,1cv.1db,1ft","7r,a9.ak,dc.dm,g8.gu,ja.jl,m5.mo,pe.ph,s2.sf,v3.vp,y3.yk,114.118,143.14f,171.17o,19x.1af,1cv.1da,1fw","7o,a8.ax,d5.dq,gd.gi,j4.jr,me.mi,p4.pl,s1.sm,v1.vr,y2.yi,113.11j,144.14d,172.17m,1a1.1ae,1d1.1dg,1fw","7o,aa.ao,d9.dn,g6.gm,j5.jj,mj.mp,p3.pq,s4.sp,v6.vb,y4.yi,10z.11h,143.14e,172.17a,19w.1ab,1cv.1d7,1ft","7v,ah.am,d8.dp,g9.go,jd.jw,m8.mm,p4.pm,se.sj,v3.vm,y2.yp,115.11e,142.14e,16x.17i,1a4.1a5,1d6.1dc,1ft","7q,aa.as,df.dt,ga.gq,jf.jg,m4.mi,p6.pm,s5.sj,v2.vi,y3.yl,115.11c,14a.14e,16w.17f,19z.1aj,1cy.1da,1fx","7s,aa.b0,d6.dn,g7.gl,j2.jo,m4.mm,p0.ph,s2.sh,uz.vu,ye.yq,114.11f,13y.14b,16x.17d,19w.1ad,1cz.1dc,1ft","5i,8a.8q,b6.bf,e8.ej,h5.hn,k4.kl,n7.nh,qc.qe,t6.t9,w3.xm,111.12a,15b.16f,18z.19f,1bz.1ce,1ex.1fc,1hw","7x,ar.as,dm.dn,gc.gk,j6.jn,m4.mo,p6.pg,s0.sl,v9.vl,y1.yg,10z.11i,146.14e,16x.17e,19w.1a5,1cp.1dc,1ga","7r,a9.am,di.du,g9.gt,jc.jg,lz.mu,p3.pn,s4.sj,v3.vz,y0.yi,10x.11g,144.14h,172.17j,1a4.1ae,1cv.1dc,1fu","7u,ab.aq,d8.dq,gb.gq,ja.jo,m4.ml,pd.pf,se.sm,v5.vf,y1.yi,113.11g,143.14b,174.17h,1ae.1ai,1cv.1de,1fw","80,ak.au,dh.dm,g2.g3,jb.jl,m3.ml,p8.pn,s3.sf,vg.vl,y5.ym,10z.11n,142.14j,173.17e,19x.1aj,1cv.1db,1ft","7s,a7.ap,de.dr,g7.gj,jc.jj,mb.mh,p0.pk,s5.sm,vl.vn,yc.yd,111.112,149.14k,16x.17o,1a9.1af,1cs.1da,1g7","7u,ab.av,de.dr,g8.gm,j7.jk,ml.mp,p3.ph,s0.sj,v1.vh,y7.yj,113.11g,13y.14k,172.17d,19r.1an,1d5.1dd,1fy","7w,am.at,dc.dd,g7.go,j5.jj,m9.mf,p7.pk,s4.si,v1.vk,y2.yj,10z.11f,13x.14h,16z.17j,1aa.1ae,1db.1dg,1fx","7z,a2.aq,d8.dk,g7.gm,jm.jx,m4.mn,p2.pu,sm.sn,v2.vi,y1.yn,113.11d,13v.14e,170.17l,1ae.1aj,1d2.1db,1fv","7m,av.ay,da.dn,g7.gm,ja.jv,ma.mc,p8.p9,s2.sk,v0.vk,y1.yg,10z.11j,13y.14d,16r.17b,19y.1a8,1d0.1d1,1ft","7t,am.ax,dh.ds,g8.go,j6.jp,m4.mo,pb.pc,s6.s7,v1.vn,y3.y4,11b.11h,14a.14g,174.17k,19w.1a7,1d5.1df,1ft","7i,a8.au,dh.dq,gb.gk,j6.jl,m6.mp,pb.pi,ry.sf,v4.vp,y1.yl,11a.11m,13y.14h,171.17d,1a2.1a7,1d0.1df,1fw","6w,ab.bj,el.fy,ia.iy,lf.ll,o7.oi,r2.ro,ua.us,xb.xg,103.10h,132.13s,161.16p,190.199,1c1.1cm,1f6.1fc,1hy","7w,ab.ao,d7.dt,g7.gl,jb.jm,m4.mo,pa.po,s3.si,v3.vj,y9.yn,112.11g,13z.14i,179.17o,1a2.1aa,1cv.1de,1g0","7q,at.au,db.di,gb.gi,j2.je,m4.mp,p9.pk,sb.sn,v4.vr,y3.y4,10z.11c,141.14f,16z.17c,19w.1ae,1da.1db,1g3","81,aj.b2,df.dn,g9.gq,jd.je,m7.mr,pc.pn,s4.sp,vd.vj,y1.yh,117.11d,149.14k,16x.17g,19x.1ap,1d7.1de,1fu","7t,ag.ap,d9.dq,g6.gm,j5.jg,m5.my,pi.pt,s5.sr,v6.vl,y1.yd,112.11q,145.14b,170.17i,1a3.1a4,1cz.1da,1ft","7w,aa.au,df.dl,gk.gn,j8.ju,m6.ml,pd.pe,s3.sk,v1.vr,y4.yf,112.11f,13z.14i,16w.17i,19w.1af,1d3.1dh,1fu","7q,ad.ao,do.dp,ga.go,j5.jo,m6.mn,pe.pl,s2.sp,v7.vc,y2.yg,10z.11n,13y.14j,16x.17a,1a3.1ac,1cw.1d9,1ft","5p,85.8x,b5.bf,e5.eh,hb.ir,m6.nf,qg.rh,u4.us,x6.xs,104.10o,135.13h,161.16i,18z.19m,1cd.1ch,1ey.1ff,1ia","7n,ac.ad,d9.dg,ga.gt,jk.jw,m4.me,p8.pj,s2.sh,v1.vv,yd.yh,10z.11h,14d.14h,173.17d,1a3.1ab,1cx.1d2,1ft","7g,a9.ai,d8.dt,g7.g8,j3.jr,lx.mk,pd.ph,s5.sp,v5.vh,y5.y7,114.115,140.14g,176.177,19w.1a7,1cv.1d5,1ft","7o,am.as,d7.dt,ga.gd,j7.jb,m9.mo,p7.pf,s2.sl,uv.vp,y1.yg,10z.115,144.14e,177.179,1a0.1ac,1cz.1d5,1g7","7q,ac.ap,db.ds,g7.go,j6.jd,mj.mp,p4.ph,s0.sk,va.vh,y2.yh,111.11i,142.14g,172.17o,19y.1al,1cx.1db,1ft","7n,ad.ap,d8.dr,g7.gm,j8.jl,m6.mr,pd.ps,s6.sl,v1.vl,y6.yg,10z.11e,141.142,16s.17d,19z.1ae,1cv.1db,1fv","7r,ah.ap,dr.dv,g6.gq,j7.ji,mj.mk,p3.pi,sc.sj,v5.vt,y9.yj,115.11q,13y.14c,16s.17a,19w.1ab,1cx.1da,1g9","7q,a3.as,db.dt,gn.gt,j8.jn,m6.m7,pc.px,s8.sj,v4.v5,yl.yn,11f.11j,141.14l,16y.17q,19w.1ab,1d0.1dd,1ft","7p,ac.au,d8.dv,g7.gh,j5.jn,m6.mh,pi.pn,s2.se,v5.vi,y0.yk,112.11p,13y.142,172.17g,1af.1ai,1cy.1dc,1fv","7u,aa.aq,dc.dp,g7.gh,j8.jk,m6.mo,pi.pl,sf.si,v1.vg,y6.yg,10z.11h,143.14c,175.17b,1a8.1af,1cw.1cx,1g1","6w,ab.bj,el.fy,ib.ip,le.li,o7.oh,r3.rp,u7.uf,x8.x9,103.10a,132.13i,166.16i,190.19d,1bx.1ca,1ez.1f1,1hw","7n,a4.an,dd.di,g9.gs,j5.jz,m4.mk,p4.pe,s7.sm,v3.vl,xx.yi,110.11k,13y.14a,16y.17g,19w.1a2,1cx.1d7,1g0","7p,ac.al,d8.dt,g7.gp,j8.jw,mc.my,p8.pd,s5.sj,uv.vj,ya.yb,10y.11g,13x.14e,16z.17f,1a1.1a4,1cy.1cz,1fx","7l,a7.ao,dp.dv,ga.gp,j9.jj,m4.mh,p8.pr,s2.ss,v6.vi,y1.yo,116.11l,145.14e,16p.17e,19x.1a9,1cw.1d2,1ft","7l,ao.av,db.dr,gn.gq,j2.jj,m9.ms,p1.pj,s2.si,v1.vf,y1.yo,115.11l,13z.14c,16x.170,19x.1ae,1cw.1d5,1ft","7p,ai.aq,d8.dn,g7.gn,j4.js,m4.mn,p3.pj,s2.sr,v1.vn,y0.yb,110.11f,140.14m,16z.17f,19z.1ad,1cz.1d7,1ft","7r,ab.ar,d2.dr,g7.gl,jc.jh,m5.mu,p4.pl,s3.si,uy.vk,y1.yk,110.11g,13v.14f,16x.16y,19u.1ac,1d2.1d3,1fw","7w,a8.an,d9.dq,ge.go,j9.jy,m4.ml,p6.pg,s2.sm,v2.vi,y7.yo,10z.11g,13y.14j,173.17k,19w.1aj,1cz.1dg,1ft","7o,ab.as,d8.dh,g7.gh,j5.ju,m1.mz,p7.pk,s3.sh,vd.vj,y2.ym,10z.11o,13y.14l,16x.17b,19w.1aj,1cv.1df,1ft","7s,a5.aw,d8.da,g7.gt,je.jj,m5.mp,p7.pl,s2.sj,v2.vh,y1.yd,110.11f,144.14d,16x.17e,19w.1ah,1cy.1cz,1fx","6w,ab.bj,el.fv,i9.im,l3.ls,o3.om,r4.rn,uo.up,x4.xk,100.10h,137.13j,163.16l,194.19g,1bz.1cg,1f2.1fe,1i2","7u,ag.as,d7.du,gc.gl,jh.ji,m8.mj,p7.pm,s3.sm,us.vp,y2.ym,10z.11i,13y.14h,170.17k,1a5.1ab,1cy.1d9,1ft","7t,ai.an,d6.do,g3.gr,jb.jq,m4.mo,oz.pn,s7.so,v2.vh,y5.yl,110.11h,140.142,16x.17f,19y.1ai,1d1.1d8,1g0","7s,ab.ap,dd.dq,g4.gk,ja.ji,m6.mj,pe.pk,s2.s3,vf.vo,y3.y4,10v.11i,13x.14l,16x.17c,19q.1a2,1cx.1de,1fz","7v,ag.ao,dm.ds,g9.gn,jb.jc,m9.mq,p5.pi,s8.sh,uz.vl,y1.ya,10y.11i,149.14i,16w.17e,19w.1ai,1db.1dc,1fx","7p,ah.ai,dd.dn,go.gw,jt.ju,mb.mh,p5.pn,s9.sg,v1.vx,y1.y2,115.11e,13y.14g,175.17l,1a2.1a6,1ct.1d7,1fv","7s,a9.at,db.ds,g7.go,j6.jv,m8.mb,p3.ph,se.sf,vf.vo,y3.ym,10x.11n,141.14f,174.17g,19y.1ac,1cv.1da,1ft","7t,aa.ao,d8.dq,g4.go,jc.jj,m1.mr,p6.pq,s5.so,v2.ve,ya.yd,11f.11g,13y.14e,16y.17b,1a9.1ab,1cu.1dh,1fw","7p,a3.ar,dk.dp,g7.gg,j5.jf,m9.mp,pc.pg,s2.ss,v1.vj,y2.yo,117.11n,14d.14h,174.17e,1a1.1a3,1cv.1cz,1ft","7o,a5.al,d4.dm,fz.gs,j4.jr,m7.mp,p3.p4,s9.sh,uu.vk,y1.yk,111.11i,14a.14s,16u.17k,19s.1ad,1ct.1d4,1ft","6w,ab.bj,el.fr,i9.it,lf.ln,o9.on,r7.rc,u6.uj,x4.xl,108.10q,132.13n,161.16k,18u.19e,1bx.1cf,1ex.1fd,1ic","7q,ad.b1,di.dj,g7.gt,ja.jb,m0.mk,pi.pk,rz.sf,v1.vf,y3.yn,10z.11m,145.14d,17c.17g,19y.1ab,1cz.1d3,1fv","7p,a7.ar,dd.dq,g7.gr,j8.jn,m5.mn,p1.pj,s1.sj,v1.vg,y1.ys,10z.11o,13y.14m,16x.17f,1a0.1ah,1cy.1de,1ft","7l,a9.ae,d2.dm,g7.gr,jc.jp,m9.mq,p4.pn,s2.st,v1.vm,y2.ya,10y.11d,13z.14g,170.17k,1a5.1ac,1cv.1dd,1g2","7w,ac.ao,da.dn,g8.gs,j6.jq,m6.mr,p6.pk,s2.sl,v6.vm,y7.yj,115.11h,14b.14e,16s.17d,1a9.1al,1cx.1da,1fv","7r,a9.at,da.e2,gd.gm,jf.jl,m4.mn,p5.pm,s4.sl,v0.vl,y1.ye,114.11f,140.14k,173.17j,19x.1ak,1cz.1da,1ft","7t,ac.ak,da.dz,g7.gx,jb.jt,ma.mm,ph.pi,s4.sk,v1.vv,yc.ye,118.11i,14f.14g,17g.17m,1a2.1a3,1cz.1dg,1g5","7y,ab.au,d8.du,gb.gx,j8.jk,lx.ml,p8.pn,s2.sk,v2.vj,y4.yh,112.11j,13y.143,174.17o,1ae.1ah,1dh.1dk,1fx","6w,ab.bj,el.fp,ib.ip,l7.lu,oe.oo,rj.rm,ub.un,x3.xk,103.10l,134.13k,16b.16l,18z.19l,1c9.1ck,1ez.1fh,1hw","7l,a9.aj,de.dr,g7.gs,j5.jf,m5.mk,p3.pm,s2.sk,uz.vr,y1.yj,10w.11i,13y.14l,16x.17f,1a9.1af,1cx.1dc,1ft","7u,ao.aq,df.dm,g3.gg,ji.jk,m8.mh,pa.ph,s2.sj,ux.vk,y4.yi,111.11k,13y.14l,171.17e,1a2.1a7,1cq.1d6,1ft","7p,aa.ao,db.do,gg.gq,j1.jr,ma.mn,p5.pj,rw.sf,uw.vb,y8.yh,113.11h,142.14b,172.177,1a1.1ae,1cz.1db,1ft","7o,a9.aw,dm.dq,g6.gq,j3.jh,m9.mm,p3.pq,s9.si,v5.vq,y1.y9,116.11f,13w.14b,16t.17i,1a1.1af,1db.1di,1g5","7t,ao.au,d8.dp,ge.go,jh.ju,m3.ml,pf.pl,sk.sm,va.vh,y3.yf,11d.11n,13y.14d,16x.17c,19r.1ai,1cy.1dg,1fw","7q,ae.au,d7.dq,gj.go,ja.jr,m9.mm,pc.pd,s2.sh,v6.vl,y3.y4,112.11h,13v.145,16x.17l,1aa.1ad,1cz.1d8,1fv","7m,aa.ar,d3.dn,gp.gu,iy.jl,m5.mk,pa.pe,s8.sk,ux.vl,y3.yh,112.11e,13x.14j,171.17b,19y.1aj,1db.1dj,1fv","7x,am.aq,da.dv,g7.gl,jg.k4,m8.ml,pk.pp,se.sk,uw.vf,xz.yi,10v.11i,13v.14d,17a.17c,19x.1aa,1cw.1dd,1fv","5w,86.8g,bk.bl,e5.eg,h4.hi,k2.kf,n0.n9,py.qe,t3.th,vu.wm,z1.10l,140.159,18a.19i,1by.1cf,1er.1fn,1i1","7q,a4.au,da.do,g7.gn,j3.jm,m4.ml,p3.pp,s3.si,v2.vn,y4.yc,10u.11h,13z.14d,16v.17o,19y.1ac,1cx.1da,1ft","7v,ad.af,da.dr,g7.gk,j3.jv,m4.my,p7.pj,rw.sh,v1.vh,xz.yo,10z.11k,13t.14n,16x.17c,19v.1ai,1ct.1dd,1fz","7j,a3.an,db.du,gd.gs,j9.jo,m9.mu,p9.pp,s7.sn,v9.vl,yb.yi,117.11k,144.14g,16x.17j,1a7.1ag,1cz.1df,1ft","7r,da.do,g7.gq,j9.jk,m4.mn,oy.p0,pl.pn,s1.sj,v1.vj,y1.y9,113.11h,13x.14d,16x.179,19r.1ae,1cv.1d7,1fv","7n,ah.ap,db.dq,g7.gx,j5.jm,m4.mk,ph.ps,s2.sl,v1.vb,y1.yo,11e.11g,14e.14l,17e.17f,19w.1ag,1cv.1di,1ft","7o,a9.aj,dh.dp,gt.gw,j7.js,m4.mp,p5.pp,s2.st,v0.vl,y1.yg,111.11j,13z.14g,170.17b,19y.1al,1cv.1da,1fy","7q,ai.an,db.dp,g6.go,j4.je,lz.mq,p7.pq,s2.sl,v7.vs,y4.ye,10z.11i,144.14d,16y.17n,19w.1ak,1d2.1dg,1ft","6w,ab.bj,el.fs,ii.in,l8.lq,oa.oo,r9.rp,u9.ui,x7.xm,10b.10l,132.13h,161.166,18z.19b,1bz.1cp,1f4.1fd,1i3","7q,a9.ay,df.dp,g7.gi,j6.jn,m3.mc,p3.pf,s8.sl,v2.vg,y1.yl,110.11o,14a.14h,172.17f,19z.1af,1d8.1dd,1fu","7u,ap.as,d8.dn,g7.go,j3.jl,m4.mo,pe.pm,s2.sd,v0.vg,y1.ye,11c.11j,142.14j,172.17n,1a9.1ai,1d1.1d8,1fv","7o,a9.ah,de.dl,g9.gl,j6.jd,m3.mn,p6.pp,s3.se,v0.vj,y1.yg,10y.11g,13y.14d,173.17n,1a3.1ac,1dc.1df,1fx","7y,ab.au,dd.dn,gq.gv,j9.jl,m4.mm,p3.pk,s7.sk,vb.vs,y7.yb,10z.11j,141.14d,173.17d,19w.1ab,1d2.1d3,1ft","7s,ah.aq,d8.do,gi.gq,ji.jm,m4.mk,p3.pn,s3.sg,v1.vi,y1.yk,11g.11l,147.14o,16x.17f,1a1.1ag,1d2.1dd,1ft","7p,a9.ag,d8.dw,gb.gn,j6.j9,me.mk,p3.pu,s5.sh,v1.vk,y1.yl,112.11h,13y.14i,16x.17d,19w.1af,1cv.1db,1fu","7t,a9.ar,d8.do,gd.gn,j5.jg,m4.mo,pa.pk,s7.sk,v5.vc,y1.yh,10z.11h,13z.14d,16x.17c,1a5.1ag,1d0.1da,1ft","7l,a9.an,d8.ds,g8.go,jk.jp,m4.md,p2.ps,s4.sk,v8.vm,y9.yp,113.11l,141.14m,172.17g,19w.1af,1cw.1dj,1ft","7t,a9.az,d8.dw,g7.gr,jl.ju,mf.mm,pa.pt,s6.sl,v5.vh,y1.y3,114.11k,14i.14k,16z.17f,19x.1ah,1cp.1d9,1ft","6w,ab.bj,el.fv,ie.iq,l7.lo,o7.ok,r6.rr,u8.uq,xb.xm,107.10n,134.13k,160.16l,18z.19n,1c5.1cq,1fa.1fm,1hy","7u,a5.aw,d8.do,g7.gp,j6.js,m7.ms,p8.pl,s9.sl,uz.vq,y4.ye,10z.11h,13z.14i,16u.17b,19x.1af,1d9.1da,1g1","7i,ab.at,d7.dt,gd.gp,jg.jo,m4.mt,p3.pl,s6.sa,v4.vl,y3.yk,113.11g,13z.14c,16x.17g,19z.1aa,1cv.1db,1fv","7u,ae.aj,di.dn,gd.gm,j8.jo,m9.mn,p7.pj,s0.s9,v5.vq,y6.yj,10y.11a,13u.14c,16z.17e,1a7.1ai,1d7.1de,1fz","7t,a9.az,dc.dp,g8.gk,j5.jl,m4.ms,p4.pl,s6.sk,v1.vp,y1.yk,10t.11j,13z.14e,16w.17e,19w.1ab,1cw.1dg,1ft","7m,a8.a9,d7.do,g8.gm,j7.jl,m6.mi,ow.pi,ry.sg,v7.vi,xt.yb,117.11i,140.14i,16q.17b,1a5.1ai,1d6.1d9,1g4","7t,a7.av,dd.dp,g5.gr,j5.jm,m4.mr,p3.pk,s2.sp,v4.vt,y5.yo,10z.11i,13y.14j,179.17p,19w.1ad,1d4.1de,1fv","7z,a9.ap,db.dw,gl.gp,jf.jn,mj.mm,p4.ps,s5.su,v1.vi,y5.yi,119.11f,13u.14n,17b.17c,19t.1am,1cw.1dd,1g7","5x,8h.8m,b8.bf,e4.ef,h4.hi,k7.km,n4.ng,q5.rn,v2.wc,ze.10p,136.13s,165.16l,18w.19h,1c6.1ce,1f1.1ff,1hx","7y,ad.ah,d8.do,g6.go,j5.jl,m4.mv,p3.pk,s2.sk,v1.vc,yg.yn,10z.11d,141.145,16t.17j,1ae.1aj,1cv.1dc,1ft","7u,ap.au,d8.e3,ga.gp,j6.jo,m9.mv,p4.pm,s2.sq,vi.vo,y5.yh,10z.11j,146.14g,171.17m,19w.1ag,1d2.1db,1fy","83,ao.av,dc.dp,g8.gh,j7.jt,mq.ms,pa.pu,s6.sh,uv.vk,y2.yf,115.117,142.14c,177.17a,19y.1ac,1cy.1dc,1ft","7q,ac.an,de.do,ga.go,jd.jf,m2.mi,p5.ph,s2.sr,vf.vp,y7.yl,111.11m,13z.14d,17a.17e,19z.1ad,1cs.1da,1fw","7s,ae.au,d8.ds,gd.gs,jh.jk,m2.mo,pa.pi,s2.sn,v5.vo,y1.yk,10z.11h,140.14e,16x.17j,19w.1ab,1cp.1d5,1ft","7s,ae.az,db.dt,gc.gw,j6.jr,m6.mn,p3.pi,s2.sl,vh.vn,y1.ya,112.11a,13y.14b,170.17e,19w.1af,1dd.1di,1ft","7p,a9.az,d8.du,g9.gj,j7.js,m7.mi,p0.po,s3.so,v1.vg,yn.yq,112.11h,13x.14i,16u.178,19w.1aa,1cs.1d9,1ft","7n,a5.a7,d8.dt,g4.gq,ja.jl,m4.mj,oy.pf,s2.sj,v1.vi,y3.yi,110.11q,13y.14g,16q.17n,1a1.1a9,1cw.1d6,1ft","7r,a9.as,d8.dt,g9.gl,jh.jk,m4.mn,oz.pj,s2.st,v5.vo,xy.ym,10z.11a,13y.146,17f.17i,1a0.1a1,1cw.1dg,1g4","7l,ab.ao,d7.dx,gh.gu,jb.jf,ma.mm,ox.pk,s2.sp,v5.vr,yd.yj,114.11f,13u.14l,17e.17k,1a3.1ah,1cy.1d9,1fv","5r,8f.8p,b9.bc,e9.eo,h6.hg,ke.ki,nb.nd,pz.rn,v2.wc,ze.10f,131.13i,162.16g,18z.19f,1c0.1cj,1fb.1fi,1i0","7s,ab.ar,dd.e2,gb.gd,j5.jj,m4.mq,p2.pi,s4.sh,v2.vi,y1.yj,110.11e,13u.14g,173.17i,19w.1ad,1cw.1d7,1ft","7q,a9.an,d3.dz,g8.ge,ja.jp,ma.mo,p2.pd,sc.sl,v2.vp,y2.ya,10w.11q,141.14d,170.17l,19w.1aa,1cv.1cw,1fy","7o,ac.at,dc.dq,gb.gn,j4.jt,m7.mf,p4.po,s7.sp,v0.vi,xy.yh,10z.11e,13x.14e,16z.17e,19y.1aa,1cv.1dg,1fx","7r,a9.ar,de.dl,g7.gl,j5.jl,m6.mj,p1.pm,s8.sr,v2.vq,y2.yj,10s.11n,13y.14c,16y.17n,19w.1ab,1cp.1df,1g2","7x,ab.at,d8.dn,g6.gr,j7.jl,m1.ml,p3.pi,s9.si,uy.vq,y1.yo,10z.11c,144.14g,171.17i,19z.1ac,1cs.1db,1fv","7n,ad.al,dd.dq,g7.gn,j2.jv,m4.mu,p3.pi,s4.sk,v3.vg,y1.ym,114.11i,13y.14i,16y.17l,1a1.1aa,1cx.1dg,1g0","7u,ac.ar,da.dv,gf.gn,j8.jk,m4.mj,p6.pr,rx.sk,v1.vh,y7.y8,11f.11o,13x.14b,172.17f,1a4.1ag,1cu.1d6,1ft","5l,84.8q,b5.bp,e8.es,h3.hl,jx.kg,n5.ne,q5.qi,t2.tg,wb.xm,111.12a,15b.16h,190.19j,1ch.1cq,1fh.1fi,1i3","7l,a9.az,dd.dp,g7.go,jl.jn,m9.mp,p2.pj,rz.sj,v0.vq,y1.yh,10y.11i,145.14f,179.17p,1a2.1ad,1cy.1dg,1ft","7s,ad.ax,dc.dt,g7.gq,jk.jp,mb.mk,pd.pj,s2.sl,uv.vs,y3.yj,10z.11l,13z.14f,172.17n,1a4.1ai,1d2.1df,1ft","7r,ae.ar,d8.dq,g6.gs,j6.jt,m4.m5,oz.pv,s0.sh,v0.ve,y8.y9,111.11h,143.14h,170.17m,1a0.1ae,1d0.1dc,1fw","7z,aa.au,di.dt,gc.gk,jc.jo,m9.mk,pd.ps,s4.so,v6.ve,y3.yc,10z.11k,147.14f,16z.17i,19y.1ag,1d0.1dc,1ft","7p,a6.as,dc.dk,gb.gi,j6.jp,m8.mn,pb.pm,s5.sk,v2.vk,y3.yi,11d.11k,147.14g,16x.17f,19z.1ai,1cq.1df,1fv","7m,ab.am,dm.dn,gj.gn,j5.jm,m5.mb,p5.pt,s7.sf,v1.vp,y4.yp,114.11g,14d.14p,172.175,19x.1al,1d9.1dc,1ft","6w,ab.bj,el.fy,ic.ir,l8.lk,oc.ov,r5.rf,uc.uu,x6.xh,10c.10l,133.13k,165.16i,18z.19f,1c2.1cg,1f3.1fe,1i5","7q,ab.ar,d8.dm,gb.gf,j7.jp,m9.mp,p8.pi,s0.sb,vj.vs,y1.yf,115.11i,13z.14a,176.17b,19x.1ag,1d3.1dc,1fx","7w,a9.aa,d9.dy,gj.gq,j5.jw,m7.mr,p3.ph,s2.sm,v6.vs,yb.yi,116.11e,13x.14i,172.17f,19y.1af,1cx.1d8,1g5","7t,an.aq,d9.dr,gb.gp,j6.jp,m9.mu,p9.pj,sd.sl,v5.vb,y3.y4,113.11g,14d.14n,16x.17h,19x.1a7,1cu.1da,1ft","6w,ab.bj,el.fx,ic.iq,lb.lo,o7.ot,ra.rp,ua.ub,xf.xr,106.10j,139.13x,164.16n,194.195,1by.1cj,1f1.1fd,1i1","7x,ae.ar,d8.dw,g6.gr,ja.jp,m5.mo,p3.pj,s1.sy,v1.vr,xu.xw,10y.11j,13y.14e,16x.17b,19w.1a8,1cp.1dd,1fu","7v,aa.ap,db.dv,gf.gt,j7.js,m7.mm,p8.ps,s2.sp,v0.vm,y2.yi,111.11g,14b.14d,16x.17i,19x.19y,1db.1dj,1fv","6w,ab.bj,el.fv,in.iq,lo.ly,o7.os,rb.rg,u8.ud,x4.xj,104.10i,135.13i,165.16i,190.193,1c2.1cf,1f1.1fe,1hx","7v,ap.as,df.ds,ge.gm,j0.ji,m3.mj,p3.po,rz.sm,vb.vg,y1.ye,10z.11i,144.14i,179.17e,19x.1ab,1cv.1dd,1ft","7v,ad.am,d8.dm,g8.gw,j9.jl,ma.mb,p3.pi,s0.sg,v5.vf,y1.ya,10t.11f,13z.147,16x.17h,19w.1ah,1cs.1d7,1ft","7u,a9.aj,dc.ds,ga.gn,j9.jo,m8.mn,pa.pq,s6.sk,v6.vf,xz.yk,118.11c,143.14o,170.17g,19w.1ah,1cy.1dh,1fv","7s,a4.as,dn.ds,g8.gp,j7.j9,mi.mn,p2.po,sa.sq,v3.vr,y4.yo,111.11q,13y.14l,16z.17i,19y.1aj,1cw.1dc,1ft","7r,aa.aw,db.dm,g7.go,j5.jg,m3.mu,pe.pk,si.sr,ve.vi,y1.y9,10y.11f,13y.14k,171.17e,19x.1ac,1cy.1dc,1fy","7r,aa.at,db.dr,gd.gp,jl.jm,md.mk,p4.pi,s6.sl,va.vb,y4.yi,10t.11h,142.14c,17b.17e,19v.1af,1cy.1df,1fz","85,al.an,df.dl,g7.gi,j7.jj,md.mj,p7.pj,sa.sl,v7.vp,y2.ym,117.11g,143.14e,176.17e,19t.1a8,1cv.1dc,1fw","7s,ag.ao,d7.dl,gb.gi,ji.jj,m4.mm,p2.po,s4.st,v1.vo,y1.yh,112.11a,13z.14d,16x.17e,1a1.1aa,1cv.1dh,1ft","7n,aa.au,dc.dp,g9.gl,jf.jk,m4.mc,p5.pe,s1.sk,v1.vh,y1.y2,10y.11l,13y.14f,16t.17g,19y.1ak,1d1.1di,1ft","6w,ab.bj,el.fr,i5.iy,ln.ls,om.op,r5.rm,uc.uq,x1.xk,10c.10n,138.13f,166.16g,19f.19h,1c3.1ce,1f3.1fi,1i5","7l,ac.ar,dc.dp,g8.gt,j7.jt,m6.ml,p8.pk,s5.sm,vg.vj,y5.yj,11d.11m,144.14l,175.17b,19w.1a5,1cv.1d8,1ft","7w,al.at,dc.dt,gh.gk,jg.jh,m6.ml,p4.pj,s2.sk,uz.vj,y7.yh,114.11o,14a.14i,172.17h,19z.1ak,1ct.1dn,1g3","7o,ar.as,dc.dn,g5.gn,jj.jk,m4.mu,pj.pk,s4.sh,v3.vl,y1.yk,10z.11n,13y.14f,16u.17g,19w.1ad,1db.1de,1ft","7s,a6.ai,de.dn,g8.gk,j2.je,m3.mm,p3.pc,sb.si,v1.vk,ya.yf,117.118,13z.14h,16x.17l,1a0.1al,1d3.1d7,1fw","7o,aj.as,d8.dl,ga.gq,j6.jm,ma.mj,p8.pl,s4.sk,v3.vm,y2.ym,10y.11i,143.14l,16z.17c,19w.1a9,1cz.1di,1g2","5s,88.8l,bc.bv,ek.el,hg.hp,k9.kp,ne.nf,q4.rn,v2.wc,ze.10f,137.13o,16e.16h,19a.19o,1c6.1ca,1f7.1fd,1hw","7s,a4.aa,d8.dr,g9.ge,j5.je,m0.ml,p7.pv,rx.sj,v4.vk,y8.y9,116.11h,145.146,171.17j,1ah.1ai,1dc.1de,1g1","7z,am.an,dr.dv,g5.gn,jb.jc,m9.ml,p4.q0,sh.sj,ux.vm,y1.yh,112.11f,13y.14a,178.17j,1a3.1a4,1d1.1d4,1ft","7u,af.am,de.dn,gm.gp,j9.jo,m6.mj,p5.pk,s8.si,v1.vf,y4.yj,110.11f,141.14l,171.17b,19u.1an,1cv.1de,1fx","7s,aa.ap,d8.dl,g2.gq,j4.jn,m5.md,p5.pj,rw.sh,v1.vj,y1.yo,111.11g,144.14f,171.17c,19s.1ah,1d2.1de,1fx","7p,aa.ao,df.dk,g7.gn,j3.jr,m7.mk,p3.pl,s6.sh,v4.vg,y1.yg,114.115,142.146,172.17c,19t.1ac,1cx.1de,1ft","5w,8c.8p,b9.bm,e4.fs,j7.kg,nh.os,r6.ru,ua.uj,x5.xl,105.10m,137.13k,162.16j,18z.19m,1cd.1cj,1f1.1ff,1i5","7v,ac.ap,da.dj,g9.gj,j5.ju,mj.mn,p3.ph,s3.sk,v8.vo,y1.yc,10z.11d,13y.14m,175.17g,1a9.1ab,1d0.1dh,1fz","7r,a7.b0,da.dj,gc.gr,j8.jm,mk.mm,ox.ps,s7.sc,vd.vi,y5.yi,119.11d,13y.13z,17a.17l,1a0.1ag,1cv.1d7,1fv","7p,aa.aq,dk.dq,gd.go,j5.ju,m9.mi,p7.pj,s2.sj,vb.vg,y1.yh,10z.11n,14e.14h,16x.17j,19w.1aj,1cv.1cw,1ft","7r,ac.as,dg.dt,g7.gl,jb.jh,m4.mk,p3.pe,s6.sk,v1.vh,y4.yg,110.11e,13y.14k,171.17d,19y.1a9,1cw.1dd,1fy","7l,a2.an,d8.dw,g8.g9,j5.jh,m4.ml,p3.pj,s2.sh,v1.vc,y1.yd,118.11e,143.14d,16x.17d,19z.1aa,1cx.1d8,1fw","6w,ab.bj,el.fv,i9.iw,lc.lt,oa.oe,rg.rj,u4.uk,x4.x7,103.10i,132.13g,161.16g,18z.19h,1c6.1ce,1ex.1fh,1i6","7t,a9.ap,db.do,ga.gb,j5.ji,m8.mk,p6.pi,s4.so,vb.vc,y1.yc,115.11o,13y.14g,177.17g,19w.1ab,1cv.1d9,1fu","7t,a9.av,d8.ds,gg.gj,j8.jk,m4.mk,pa.pi,sd.sh,v8.vi,y1.yl,112.11k,141.14f,16y.17i,19w.1ak,1d4.1dg,1fu","82,ai.ay,df.du,g8.gv,j7.jo,m8.mr,p5.pw,sg.sn,vb.vi,y4.yj,10z.11l,13y.14p,173.17p,1ac.1af,1cs.1dd,1ft","7p,a9.as,da.dv,gk.gt,j7.jr,m5.mo,p4.pt,s5.so,v5.vp,y1.yn,10z.11m,13z.14l,16z.17i,19w.1ab,1cv.1de,1fu","7s,a9.au,d9.dt,ga.gj,j5.jj,m6.mk,p7.po,s4.so,v1.vk,y2.yi,10z.11c,13y.14j,174.17a,1a0.1a8,1d0.1dc,1ft","7p,a9.an,d8.do,g7.gl,j5.jw,m4.mj,p3.pj,s2.sl,v1.vp,y1.yo,10z.11i,13y.14i,16x.17f,1a3.1am,1cy.1dj,1ft","6w,ab.bj,el.fo,ig.iu,l9.ls,o7.ol,r5.ro,u4.un,x9.xj,105.10m,138.13j,164.16m,195.19e,1c2.1cg,1ex.1fd,1i0","7p,a9.au,df.dm,g6.gp,j5.jm,mi.mo,p9.pn,sd.sl,v3.vn,y0.yf,110.11e,13y.14k,16x.17l,19z.1aa,1db.1dh,1g0","7m,a2.aq,d9.dq,g7.ge,j4.jn,ma.mp,pm.pp,s9.sq,v0.vk,y3.yd,10z.11f,14d.14l,16y.17i,1a5.1ad,1d2.1dh,1g2","7q,ad.aq,d9.dl,g8.gr,j8.jn,m4.mi,ph.pk,sa.sq,v2.vl,y1.yo,118.11k,13y.14j,175.17h,19w.1a9,1cw.1de,1ft","7q,af.aq,db.dg,g7.gt,ja.jo,m9.mh,p4.pu,s2.sq,v2.vj,y6.yb,10z.11j,143.14l,173.17g,19z.1aj,1d0.1d6,1fx","5p,87.8m,b5.bk,e5.fs,j7.kg,nh.om,r9.ri,u6.um,wz.xl,107.10q,132.13h,160.16l,18z.19f,1c3.1ch,1f3.1ff,1i3","7s,ac.ak,dc.dr,gf.gi,j6.jf,m4.mf,pb.pr,s4.so,v5.vk,xz.yi,11e.11f,143.14g,174.178,1a3.1a5,1cs.1d9,1fv","7l,a9.ar,dd.dp,gg.gk,jb.jn,m6.mu,p6.pk,ry.sk,v2.va,y3.ye,10z.11g,148.14d,16x.17g,19y.1a0,1da.1db,1fw","7w,ap.as,dj.dq,g7.gm,j4.jq,m8.mu,pa.ph,s3.si,v0.vj,y1.yi,10z.11c,147.14h,174.17o,1a5.1ae,1cy.1dh,1fv","7w,a8.am,db.dx,gc.gu,j9.jn,mc.mh,p9.pl,sb.sf,vb.vj,yc.yg,10v.11i,14a.14g,171.17c,19w.1al,1cx.1dl,1fw","7r,ah.ao,da.dr,gi.gl,ja.jm,m9.mb,p3.pp,s2.sh,ux.vr,y1.yi,110.11l,141.14h,16t.17d,19x.1ak,1cx.1dd,1ft","80,ad.ax,de.dg,gc.gl,j8.jm,m5.mi,p7.pj,s9.so,v6.vf,xw.ye,10x.11j,145.14e,16x.17a,1a2.1ac,1cv.1dh,1fx","7q,a9.ap,d8.dw,ga.go,jc.jk,m4.ms,p5.pt,s6.sl,v1.vo,y1.yh,111.119,13y.14j,171.17l,1a3.1ak,1ct.1dg,1fz","7z,ad.ae,dg.dv,gl.gp,j8.jo,m8.ml,p2.pj,ry.so,v5.vi,y6.yh,10x.11c,13y.14e,16v.17i,19v.1a9,1co.1d2,1ft","5v,8a.8s,bf.ct,g8.hh,kj.lx,of.oi,rc.rm,u4.us,x4.x5,103.10m,137.13j,162.16e,18z.19u,1bz.1ca,1eu.1fl,1hx","7m,al.an,db.dw,gf.gr,j7.jm,lx.mm,p8.pl,s9.sm,v6.vn,xz.yg,117.11d,13y.14n,17i.17k,1a5.1ag,1cz.1db,1fz","7t,ac.as,de.do,gk.go,jb.jl,ma.mn,pb.pc,s4.sl,ux.vq,yb.yf,115.11g,142.14l,175.17h,1a1.1ac,1cr.1d6,1fz","7p,ao.aq,d9.dj,gi.gs,j8.jk,mq.mt,p9.pe,rz.so,v8.vj,y7.ya,10z.11g,140.14c,177.17f,1a3.1a5,1d2.1di,1g1","81,ab.b0,d9.dk,g9.gn,jf.jj,m3.mq,pk.pm,si.sj,vg.vu,yb.yr,10z.11i,142.14l,17a.17d,19z.1a5,1d5.1df,1g0","7o,aa.at,df.dm,gi.gt,j5.jl,ma.mc,pk.pn,s2.ss,v3.vi,xw.yk,112.11f,13z.14j,16x.17c,19t.1ak,1cv.1de,1ft","7q,aa.al,di.dr,g5.go,j5.jo,m3.mk,p2.pr,s7.so,vf.vi,y4.yh,118.11i,14b.14h,16x.17h,19x.1ac,1d0.1dg,1fx","7q,a6.aq,d8.dr,g7.gp,j8.jt,mg.ms,p2.pf,s4.sk,v1.vk,y0.yt,10v.11i,13v.14j,16x.17j,19z.1ab,1cv.1d0,1fy","7t,aj.ar,db.dk,g4.go,j8.jk,m4.mj,p3.pg,s3.sp,v4.vi,y2.y3,112.11d,140.14f,173.17i,19w.1ai,1cz.1d9,1ft","81,a5.an,d6.dl,g8.gm,j5.jw,m4.ms,p4.pl,s5.sk,v0.vi,y3.yk,10z.11l,140.14i,171.17e,19t.1ac,1d0.1de,1fx","6w,ab.bj,el.fu,ii.is,le.lu,o9.oz,r7.rm,u2.uh,x8.xm,103.10o,134.13g,163.16q,18z.19d,1bv.1co,1f0.1fl,1hw","7r,ar.ax,di.dr,g7.gx,j7.jj,m6.mf,p3.p6,s5.se,v1.vj,y3.yf,10w.11i,13y.14h,16x.17d,19w.1am,1cw.1dc,1g2","7k,ac.aq,d8.dn,g4.gh,j5.jk,me.mh,pb.pr,s4.s9,v2.vp,y8.yi,10v.11d,13y.14d,171.17g,19w.1a8,1cz.1d9,1ft","7q,a9.an,db.dn,ga.gn,j8.jk,m4.mp,p3.pm,sd.se,v1.vh,y3.yf,11b.11g,13y.13z,16v.17d,1a4.1ad,1cv.1db,1fx","7r,a8.ak,d7.dl,g7.gm,j9.jg,m6.mm,p6.pi,s5.su,v8.ve,xu.y7,10v.11o,13z.14l,171.17h,1a0.1ag,1d1.1da,1fu","80,ak.al,dg.dh,gb.gr,ja.jj,m4.mt,p3.pk,s6.sk,v1.vk,y9.yk,110.11h,14a.14f,172.173,1a0.1ad,1d2.1db,1fy","6w,ab.bj,el.fx,i9.iz,lg.lt,ob.ot,r9.rj,u7.um,xa.xe,104.10s,13o.13p,164.16m,19a.19l,1c2.1cl,1f3.1f4,1i3","7q,a9.ar,d4.dx,gr.gw,jl.jo,m8.mm,p3.pl,ry.sm,v9.vj,xz.ya,117.11r,14l.14m,17g.17h,1a4.1a5,1cr.1dd,1ft","7v,a8.as,db.dl,ga.gp,jg.ji,m1.mk,p4.pg,s8.sq,v9.vs,y7.yp,11a.11j,145.14e,16x.17e,1ae.1ah,1cu.1de,1fx","7p,a5.al,d8.dp,gb.gp,jl.jt,m5.ml,p9.pl,s2.sn,v0.vk,y5.yg,116.11k,140.14o,16w.17f,19w.1ad,1d5.1dg,1ft","7t,al.au,df.dn,gb.gh,m2.mj,p7.pn,s9.sk,v1.vl,y5.yk,10z.111,11j.11o,149.14c,175.17n,19v.1ad,1d4.1dc,1fy","7s,a6.at,df.di,gb.gx,j7.jr,mc.md,pc.pm,s6.s7,ve.vi,yf.yh,112.11l,140.14c,171.17p,19w.1ac,1d5.1df,1fy","5k,8c.8u,bb.bk,e4.eh,h6.ir,m6.nf,qg.rt,u8.uf,x6.xj,10a.10j,139.13j,16c.16h,18z.19i,1bz.1cb,1f2.1fc,1hw","7p,ac.ao,dg.dq,g7.go,j8.jn,mb.mt,p7.ph,s2.sj,v8.vi,y1.yk,117.11d,147.14l,16x.177,1a7.1ad,1cx.1dl,1fv","7r,aq.b0,dl.dn,g5.gf,j6.jt,m6.mk,p6.pn,s6.ss,v6.vm,y1.yh,117.11l,142.14m,172.17k,1a1.1a2,1d0.1dn,1fy","7n,ab.as,dm.e1,gg.gu,jd.jx,mb.mw,pc.pg,sg.sm,v2.vm,y6.y9,110.11c,13y.14j,16x.17e,19w.1ah,1cy.1dh,1ft","7j,af.as,df.dy,g9.gp,j5.jo,m9.mh,p8.pd,s9.sl,v1.vi,y0.ye,10y.11o,146.14d,16x.179,19w.1aa,1d3.1dc,1fu","7x,a7.al,d8.dt,g8.gm,je.jq,m4.ml,oy.ph,s2.sh,v1.vr,y2.yh,10z.11f,13x.14g,17a.17i,19y.1a7,1d1.1dc,1ft","7y,af.aw,d8.do,g7.gk,j9.jn,mk.mm,p8.pn,s3.sr,v1.vc,y1.yg,10z.11q,13y.14d,16w.17j,1a2.1ac,1d2.1db,1g6","6w,ab.bj,el.fw,ib.ir,lj.lr,oa.oo,r8.r9,u7.us,x5.xk,10a.10e,132.13i,161.16g,190.19j,1by.1ch,1f2.1fa,1hw","7m,ac.ar,dj.dr,gc.gp,j5.jp,md.mm,p5.pt,s8.sl,v4.vr,y7.yq,10z.11f,140.14f,173.17f,1aa.1ak,1d0.1df,1g2","7x,ad.al,d8.dw,gc.gv,je.js,m5.mm,p8.pm,s6.ss,v7.vp,ye.yr,110.11v,147.14f,16x.179,19w.1aj,1cx.1dh,1ft","6w,ab.bj,el.fy,ih.iw,lf.lv,og.oq,rj.rq,ug.um,xm.xn,108.10b,137.13d,164.16j,194.19f,1c5.1cl,1ex.1fa,1hw","7s,ae.ax,d7.dq,gd.gt,j4.jp,ma.mj,oz.po,s2.sl,vg.vk,y1.yj,115.11o,13z.14d,16x.17n,19s.1ae,1cz.1da,1g0","7s,a7.ao,da.dn,g7.ge,jh.jm,m8.mg,p3.po,s2.ss,vb.vd,y5.yg,11d.11h,13x.14g,16z.17e,1a0.1an,1d1.1db,1ft","5x,8c.8m,b4.bm,e6.et,h3.hr,k3.kr,n6.oo,s3.td,wf.xw,10c.10f,137.13a,163.16j,191.19h,1cb.1ci,1ez.1fl,1hw","7v,ae.au,dc.dj,g7.go,jk.ju,m9.mg,ph.pl,sk.su,v8.vm,y3.yr,111.11h,13y.14o,175.17i,19z.1al,1cz.1d2,1fv","7k,ab.au,di.dj,g9.gl,jl.jq,m6.mq,p8.pg,s2.sa,vh.vq,y5.y6,113.11o,142.148,179.17e,19x.1af,1cs.1dd,1g0","7q,a8.an,da.dm,g7.gs,j8.jl,mg.mh,p6.pm,s3.s4,v6.vg,y6.yn,113.11l,13y.14i,171.17m,1a5.1a6,1cq.1d8,1ft","80,a5.al,d9.dl,ge.gw,j8.ju,m9.mm,pa.pr,s4.s7,v5.vs,y5.yl,116.11f,140.14e,16y.175,1a2.1ab,1cr.1d5,1ga","6w,ab.bj,el.fq,ig.iu,lb.lp,oh.on,r9.rm,u8.un,x1.xm,10a.10n,13d.13g,162.16g,192.19h,1by.1cg,1f0.1fc,1hx","7s,a5.am,d5.ds,g7.gn,j7.jo,mb.mf,p5.p7,s8.sn,v8.vs,10y.11k,13z.142,14j.14l,16x.177,19s.1aa,1cy.1df,1ft","7i,ad.ao,da.dx,g8.gs,j3.jj,m4.mh,p4.pj,s2.sh,vb.vn,xw.yi,111.11n,14d.14k,172.179,19w.1ac,1d2.1db,1g5","7y,ai.an,dc.dk,gc.gp,je.ju,m6.mk,p3.pk,s8.sr,v2.vc,xz.yg,10z.11b,141.14f,17d.17g,1a3.1ae,1d3.1db,1ft","6w,ab.bj,el.g0,ib.iy,l8.lm,ob.ot,rk.rt,u4.uq,xb.xs,105.10r,131.13q,163.16f,18z.19l,1c2.1ch,1f0.1fk,1i5","7s,ab.ap,db.dq,g7.gj,j6.jj,m5.mk,p7.pk,s4.sj,v6.vj,y7.yh,119.11i,13x.14i,16x.17b,1a6.1a7,1cx.1d8,1ft","7l,ae.ao,dc.dn,g7.gn,jm.jt,m8.m9,p3.po,s9.sm,va.vg,y9.yf,10t.11k,13w.14a,16z.17e,1a3.1aa,1cz.1d4,1fv","7s,ai.al,db.dj,ge.gi,j7.j8,m2.md,pa.pk,s2.sk,v3.vq,xx.ye,112.11h,144.14e,16z.17k,19w.1ac,1d0.1dc,1fy","5i,83.8k,b5.bm,ea.es,hf.hi,ki.km,n1.oo,s3.td,wf.xk,102.10k,137.138,16c.16f,18z.198,1c3.1cf,1ex.1ff,1hw","7p,aj.aq,da.dy,g9.gk,j9.jo,ma.mc,p7.po,s2.sl,v4.vj,y9.yf,10z.11g,140.14d,16x.17h,19t.1ae,1cy.1d2,1fy","7s,ag.aq,d8.dm,ge.gj,j6.jg,m4.mp,p5.pl,s6.sk,v1.vm,y0.ya,113.11h,13y.14k,171.175,1a3.1ac,1d1.1di,1ft","6w,ab.bj,el.ft,i9.io,l7.lt,ok.oq,ri.rw,u3.un,x8.xl,10c.10v,135.13n,168.169,195.19e,1c5.1cf,1fe.1fi,1i8","7q,ab.b0,dj.dy,gj.gk,jk.jn,m7.mw,p4.pq,s9.sl,vc.vl,y6.yq,114.11a,141.14a,177.17m,1a6.1aj,1d9.1df,1g3","5s,89.8z,b9.bm,ej.eo,h5.hq,kh.kp,ng.ni,qh.qk,t6.tf,w0.wb,yw.zh,122.13k,16z.187,1b9.1cm,1f1.1fh,1i7","7u,ae.ao,d9.dt,gc.gn,ji.js,m4.mq,p7.pl,s4.sl,v9.vr,y2.yn,113.11j,14c.14j,17a.17b,19x.1ae,1cv.1di,1fu","7m,ac.au,dh.dv,gb.gu,j7.jp,m7.mo,pa.pp,sd.sl,v1.vm,y6.yn,11d.11o,147.14k,16x.17o,1a2.1aa,1cv.1df,1g4","5p,8f.8o,b8.bp,e5.e6,h7.hi,k5.kj,n3.nj,pz.rn,v2.wc,ze.10n,13e.13s,16f.16q,19d.19k,1c4.1cp,1f9.1fn,1hz","7p,a9.ad,d8.dw,gf.gq,j5.jl,m4.mm,pd.pn,s9.sm,v2.vi,y1.ye,10y.11i,13z.14p,16y.17f,19x.1ah,1cx.1di,1fu","7m,ae.af,db.ds,g8.gj,j5.jo,mf.mt,p9.pe,sa.sm,vc.vi,y1.yn,116.11j,147.14m,174.17i,19u.1ae,1d6.1dd,1fx","6w,ab.bj,el.g0,id.is,la.lo,oa.oq,ra.ri,u4.ur,x4.xq,10e.10j,132.13f,161.16k,19d.19j,1c2.1cf,1f2.1fb,1hz","7r,aa.ap,dg.do,gb.go,j5.jq,m9.mi,p8.pk,s8.sg,v2.v3,xz.yj,114.11m,142.14d,173.17c,1a2.1ah,1cx.1da,1ft","5n,87.8m,b5.bn,e4.ee,ha.hm,k3.kh,n1.nk,py.qk,sy.tn,vx.xm,111.12a,15b.16o,191.19i,1ce.1ck,1f1.1fg,1i5","7w,a9.at,dg.du,gh.gr,j7.js,m4.mn,p9.pn,s2.sq,vc.vo,y3.yh,11b.11r,141.14i,16z.17e,1ab.1ah,1cz.1da,1ft","7k,ab.au,dh.ds,gc.gr,je.jk,me.mp,p7.pk,s2.sp,v1.vm,y4.yn,111.11b,149.14g,17e.17f,19x.1al,1cz.1dg,1fx","5o,8m.8q,bf.bm,ef.ew,hf.ir,m6.nf,qg.ru,u4.uv,x7.xu,10d.10m,132.13p,166.16h,192.19p,1c3.1ch,1f1.1ff,1i0","7o,ak.aq,dh.dv,g9.gr,ja.jq,mb.mj,p4.pn,sg.ss,v8.vh,y0.yj,112.11i,142.14p,16y.17b,19z.1ah,1cy.1dj,1fx","7x,ag.as,dd.dt,g8.gr,j7.jn,m8.mn,p7.pn,sc.sn,v4.vk,y1.yo,113.11f,145.14h,16z.17i,19y.1ac,1cx.1dc,1fv","5t,8a.8n,b5.bo,e4.eu,h7.hq,k9.kp,n4.oo,s3.td,wf.xm,103.10p,132.13h,161.16e,18y.19m,1bz.1ck,1f0.1fn,1hw","7r,af.ao,d8.dy,gf.go,ja.jo,m4.mp,pf.pk,s2.sl,v1.vl,y1.yk,111.11m,143.14o,16x.17f,19y.1af,1cw.1de,1fw","7l,ak.ay,db.dt,gb.gq,j5.jo,m4.mg,p3.pl,s2.sk,v3.vi,y1.yi,10z.118,143.14c,16x.17h,19v.1aj,1d8.1dd,1fu","5p,89.8n,b7.bn,e4.em,h7.hi,k2.kh,n3.ni,q9.qh,t1.tl,vx.wo,zb.10l,140.159,18a.19n,1c8.1cl,1f2.1fh,1i0","7t,ac.av,di.dr,gh.go,j5.jr,mh.ml,p3.pi,s5.sk,v6.vl,y1.yj,115.11e,146.14i,179.17a,19w.1ai,1cw.1d9,1fy","81,ab.as,dc.dq,g7.gm,j8.jp,mi.ml,p4.pm,rz.sl,v1.vg,xw.yg,11d.11h,143.14f,16s.17e,1a2.1ai,1cv.1da,1fv","7n,aa.ar,da.dh,gb.gr,ja.jn,mf.mm,p7.pk,sg.sl,v3.vd,y1.yf,114.11g,13y.14d,172.17g,19w.1ad,1d0.1dd,1fy","7r,a9.aq,d7.dx,g2.gt,ja.jq,m7.mt,p7.pl,s7.si,v2.vr,y4.ye,111.11g,13y.14h,16z.17i,19x.1ab,1d3.1dg,1g0","6w,ab.bj,el.fs,in.is,lb.lc,o9.om,qz.rp,u5.ul,x7.xo,107.10k,13h.13j,161.16d,194.19h,1c2.1cn,1f0.1fe,1i0","7y,ab.al,d6.dh,gj.gn,ja.ju,m9.mv,p6.pm,s4.sj,v2.vt,y5.yk,112.11j,140.14i,173.17c,1a7.1aa,1cv.1cx,1fu","7u,a9.ar,db.dq,ga.gn,j3.jh,m5.mq,p0.pj,s2.sh,v8.vn,y4.yc,10z.11l,13v.14j,170.17b,1a6.1aa,1cw.1dd,1g2","5v,8c.8v,b7.bh,e7.ep,hb.hc,k2.kf,n1.oo,s3.td,wf.xt,10b.10c,13a.13b,168.16e,18v.19j,1c6.1ce,1f4.1ff,1hz","7o,ab.as,d9.dp,ga.gy,j8.jv,mc.mq,p6.pt,s8.sl,uz.vg,y4.yc,113.11o,13w.14b,16y.17q,1a2.1a8,1cx.1di,1g5","7t,a4.as,di.dn,g7.gp,j9.jl,mb.mc,p5.pr,sh.sm,v2.vn,y5.yj,111.11f,13u.13z,173.17e,1a5.1ae,1d1.1dc,1fu","7s,a7.ao,d8.dw,g9.gp,j5.ji,m4.me,p7.pw,s5.sh,v4.vl,y6.yd,115.11f,145.14n,16w.17l,19z.1a9,1db.1di,1g0","6w,ab.bj,el.fo,id.iq,lh.lq,og.ol,rh.rr,ub.ul,x4.xd,102.10d,132.13p,163.16i,18z.19f,1bx.1cg,1ez.1f8,1hx","7j,ac.as,dk.dl,g7.gl,jb.jo,m5.mk,p9.pa,s0.se,v1.vg,y5.yg,10y.119,143.14e,170.174,19w.1ag,1cu.1da,1ft","5q,8g.8r,b2.bm,e8.eu,h8.hk,jz.kn,n7.oo,s3.td,wf.xp,10n.10o,132.13k,161.16e,192.19u,1by.1ce,1ey.1fj,1i8","81,ab.ap,da.dt,gc.gu,jc.jr,mb.mr,pe.pf,s9.sj,v9.vi,y9.yk,116.11f,144.14k,17b.17e,1a5.1ae,1d9.1db,1fv","6w,ab.bj,el.fw,in.is,l9.lw,o1.on,ri.rv,u4.un,x9.xp,10a.10l,132.13i,162.16p,192.19g,1cl.1co,1ey.1fb,1hx","5s,86.8n,bk.br,e7.ei,h9.hl,k4.ko,n5.oo,s3.td,wf.xl,102.10o,134.13i,166.16m,19b.19j,1by.1cg,1f0.1f1,1hx","7u,a3.au,d9.dp,g8.gs,j6.jn,mb.mo,p3.pq,s2.sm,uw.vt,y1.yk,10w.117,141.14g,16z.17c,1a2.1ae,1d7.1d9,1fu","6w,ab.bj,el.fo,ij.io,ld.lw,o7.or,r5.rv,u8.um,x9.xk,10c.10l,133.13k,160.16b,196.19i,1ca.1cl,1ey.1fc,1hy","7k,ad.ao,d9.dl,g9.gk,jb.jg,mk.mo,pa.pl,s2.sn,v0.vq,y3.yd,10w.11d,13x.14d,176.17p,1a3.1ak,1cr.1dg,1fz","6w,ab.bj,el.fl,im.ix,lf.ln,o9.ot,r6.rl,u5.um,xa.xn,10a.10s,130.13g,165.166,191.195,1bv.1cg,1f4.1fa,1hz","7r,aa.al,de.dj,g9.gt,jk.jn,m4.mr,p7.po,s8.sl,v7.vg,y3.ym,11a.11g,144.14o,172.17e,19w.19y,1cv.1dc,1fy","6w,ab.bj,el.fm,ib.ic,l8.ls,oi.oq,rb.rl,u4.uk,x6.xr,10g.10q,137.13s,166.16i,190.19o,1bs.1cg,1ew.1fg,1hw","7r,ac.as,df.do,gj.gm,jb.jj,md.mq,pe.pg,s8.si,vd.vm,y7.yq,117.11j,13z.14l,171.17o,1a3.1ac,1cy.1de,1ft","6w,ab.bj,el.fu,ig.io,li.ll,oh.oq,rm.ru,u4.uq,xf.xm,10i.10s,134.13d,16f.16h,190.19g,1cg.1cl,1f2.1ff,1i0","7q,ad.ax,db.ds,ga.gn,j6.jn,m4.mj,p5.pf,s2.sj,v5.vo,y9.yk,11e.11f,146.14b,178.17g,19x.1ad,1cx.1db,1fu","5u,8a.8r,bd.bp,ej.ek,hf.ho,ki.lq,p5.qf,tg.uo,x7.xs,10d.10o,137.13n,16c.16w,19l.19o,1c8.1cs,1f9.1fc,1hw","7t,ah.at,d8.ds,g8.gq,j5.jp,m4.mg,p3.pn,s6.so,v5.vr,y5.ym,111.11i,13y.14n,170.17f,1a3.1af,1cz.1dk,1fz","5t,84.8u,b6.bi,e4.eo,ha.hp,k8.kk,n4.np,pz.qd,t3.tf,w3.xm,111.12a,15b.16m,18z.198,1c9.1cj,1fc.1fd,1i8","81,a9.aq,dc.di,gk.gn,jb.ju,m5.mh,p3.pg,s6.sp,v9.vj,y1.ym,10z.118,141.14j,16x.17c,19z.1ah,1d1.1do,1fz","5f,8d.8s,ba.bi,e7.er,h3.hn,k4.ko,n1.nk,q1.qm,t6.um,y1.zb,12d.13o,16h.16m,19d.19j,1c2.1cn,1f4.1fc,1i3","80,ac.as,dh.dk,g9.gr,ji.jm,m4.mw,p9.pk,s7.sw,v7.vk,y5.ya,116.11r,143.14f,171.17e,1a1.1a8,1df.1dh,1fx","5n,87.8o,b5.bl,e4.em,h3.ir,m6.nf,qg.rl,ub.un,x6.xl,109.10m,139.13v,165.16g,18z.19h,1c0.1ch,1f6.1fn,1hx","7o,ah.as,d9.dn,gm.gx,j6.jo,md.mn,p8.pl,se.sj,v1.vl,xw.y8,10z.116,141.14f,175.179,19w.1ar,1d2.1di,1fz","6w,ab.bj,el.fl,ie.if,lc.lo,o8.ol,r5.ro,uh.ui,x9.xo,103.10l,13d.13f,168.169,191.19f,1by.1cg,1ex.1fo,1i2","7k,a4.aq,d8.dn,gb.go,j9.jp,m4.me,pb.pi,s2.sf,v0.vr,y2.yi,10z.11f,143.14f,174.17e,1a3.1ad,1cv.1d8,1fw","6w,ab.bj,el.fv,ic.ix,la.lq,oa.oo,r7.rh,u8.un,x4.xg,106.10l,132.13p,165.16j,18z.19e,1c2.1cm,1f4.1f6,1i0","5r,8e.8o,b2.bj,e2.et,h8.hg,ka.kj,nd.nf,pz.rn,v2.wc,ze.10j,133.13r,167.16p,19a.19p,1c2.1cf,1fl.1fm,1hw","7u,a9.an,dc.di,g7.gw,jg.jh,m8.mk,p0.pk,s8.sk,uz.vc,y2.yi,118.11j,144.14f,172.17f,1a3.1am,1d6.1d9,1fv","5w,89.8m,bc.bi,ea.ef,h3.hi,k2.lq,p5.qf,tg.uc,xe.xl,10h.10o,139.13r,16d.16k,193.19i,1c4.1ck,1ez.1fh,1ia","5x,89.8p,b7.bm,e7.er,h4.hl,k2.kl,n1.nj,q2.q7,sy.td,vy.xm,111.12a,15b.16j,197.19i,1c3.1ci,1f3.1fh,1hz","82,ac.az,d9.dw,gg.gu,ja.ju,m4.mq,p7.po,sb.sp,vc.vl,y1.yf,10z.11k,141.143,16y.17g,19x.1ai,1d4.1d9,1fy","5w,8d.8r,b5.bn,e9.eb,h5.hg,k3.kh,n1.oo,s3.td,wf.xs,103.10k,137.13s,16i.16j,18z.19q,1c6.1cg,1f1.1fo,1i1","7k,aj.az,dd.dn,gc.gm,ja.jk,m9.mc,ph.pp,sa.sp,v4.vp,y6.yl,111.11p,145.14a,174.17m,1a4.1am,1d0.1da,1fw","6w,ab.bj,el.ft,ig.iq,lb.lq,o7.oq,r5.rm,u4.uu,xf.xt,10c.10j,133.13j,161.16b,18z.19f,1by.1cj,1ex.1fd,1i2","5l,87.8t,b6.bl,e5.ec,hr.hs,k2.kl,n6.np,q1.rn,v2.wc,ze.10s,137.13m,161.16k,192.19e,1by.1ch,1ex.1fg,1hw","7p,a9.ar,d8.dr,g7.gk,j5.jk,m4.mm,pg.pk,sc.sl,v1.va,y3.yh,111.11a,13y.14j,16z.17b,19y.1ae,1cw.1d5,1ft","6w,ab.bj,el.ft,ic.iw,lg.ln,o7.oq,r5.rp,u4.un,x8.xj,103.10t,137.13j,161.16h,18z.19e,1c4.1cr,1f4.1fq,1hx","5w,87.9u,d9.ei,hk.it,ld.lu,o7.ov,rc.rq,u4.ut,x4.xc,104.10k,138.13k,169.16i,19a.19q,1c8.1c9,1ez.1fb,1hw","4t,88.9h,cj.ds,g7.gq,j5.jm,mc.me,p5.pm,s4.sj,v8.vq,y7.yf,112.11k,143.15m,191.1aa,1db.1ee,1gz.1h9,1k0","7r,al.as,dg.dn,g8.gj,j9.jg,md.ml,p9.pm,s7.su,v1.vt,y9.yp,113.11k,142.14f,16y.17f,1a0.1af,1cy.1cz,1fu","5n,88.8p,b6.ct,g8.hh,kj.lu,o7.on,r5.ri,ua.uu,x4.xf,10a.10l,132.13c,162.16g,194.19k,1c7.1cd,1ey.1fd,1i3","5o,87.9u,d9.ei,hk.iz,la.lo,o7.ow,r5.rl,ua.ul,x7.xq,101.10l,136.13q,169.16r,191.19k,1c4.1cl,1f7.1fg,1i5","4t,88.9h,cj.dq,g7.gk,ja.jv,mh.mu,p3.pt,se.sm,v7.vh,y5.zo,133.14c,17e.18j,1be.1bk,1e6.1eh,1h5.1hj,1jy","5r,87.8k,bf.bp,e8.ei,h3.ir,m6.nf,qg.rm,u5.uv,xa.xu,10d.10p,13h.13l,161.16m,195.19l,1c1.1ci,1ex.1fb,1i6","5o,87.8y,b5.ct,g8.hh,kj.lv,oq.os,rf.rm,ua.uq,x4.xp,107.10n,137.13n,169.16b,198.19n,1c2.1c9,1ex.1ff,1hw","5k,8c.8r,bb.bl,e4.et,h4.hu,k7.lq,p5.qf,tg.ui,x5.xl,106.109,132.13l,163.16k,192.19l,1c6.1cf,1ex.1f6,1hx","3m,65.7s,b7.cg,fh.gq,jc.jl,m5.mu,p4.pi,sg.sl,v1.vq,y1.yp,111.12n,162.17b,1ad.1bi,1e8.1en,1h1.1hi,1jy","3u,64.6j,93.9j,c2.cd,f4.fi,i5.jn,n2.ob,rd.sr,v3.ve,y1.yo,110.11k,13z.14f,16z.18l,1c0.1d9,1ga.1ho,1k6","3m,6b.6t,9c.ar,e6.ff,ig.jt,ma.mo,pa.pl,s6.sh,v1.wq,105.11d,14f.15g,18a.18l,1b7.1bo,1e6.1ea,1h0.1hd,1k0","3n,66.6q,98.9o,c7.dq,h5.id,lf.mn,p3.pj,s7.sq,vg.wq,105.11d,14f.15k,189.18j,1b5.1bd,1e2.1e7,1h2.1hi,1k0","3j,69.6d,96.9q,c6.cq,f5.f9,hz.jn,n2.ob,rd.sk,v5.vk,y5.yg,111.11s,13y.15m,191.1aa,1db.1en,1h5.1hs,1jy","3t,69.6n,99.9q,c7.dq,h5.id,lf.ml,p3.pl,s9.sn,v6.vn,y1.yg,10z.12n,162.17b,1ad.1bl,1e1.1eq,1h1.1hg,1k3","2q,65.7f,ag.bn,ej.eu,h7.ir,m6.nf,qg.rb,uj.uk,x4.xj,10e.10o,13a.14q,185.19d,1cf.1dl,1ga.1gk,1j8.1jb,1md","2q,65.7f,ag.bt,ec.eh,h2.i5,kf.lq,p5.qf,tg.ui,xe.xp,106.10t,133.13p,161.17o,1b3.1cc,1fe.1gp,1jf.1jp,1m0","2q,65.7f,ag.bn,e4.ee,h6.hk,k6.lq,p5.qf,tg.uk,xj.xm,10g.10t,132.14q,185.19d,1cf.1di,1g5.1gl,1j3.1js,1m1","2q,65.7f,ag.bo,e6.el,h3.ir,m6.nf,qg.rq,u8.ur,xe.y5,108.11r,156.16f,19g.1as,1da.1dn,1ga.1gs,1j6.1k0,1m1"];
+var QVB=["1,3,1,3","1,4,1,5","1,6,1,7","1,7,1,7","1,8,1,9","1,9,1,b","1,b,1,f","2,4,2,5","2,5,2,7","2,7,2,9","2,9,2,b","2,c,2,f","3,1,3,2","3,2,3,3","3,3,3,4","3,5,3,6","3,6,3,7","3,7,3,8","3,8,3,9","3,9,3,b","3,b,3,d","3,d,3,e","3,e,3,f","4,1,4,2","4,2,4,3","4,3,4,5","4,5,4,8","4,8,4,9","4,9,4,c","4,c,4,e","4,e,4,f","5,1,5,4","5,4,5,9","5,9,5,b","5,b,5,d","5,d,5,f","6,1,6,3","6,3,6,5","6,5,6,6","6,6,6,9","6,9,6,a","6,a,6,c","6,c,6,e","6,e,6,f","7,1,7,2","7,2,7,3","7,4,7,5","7,5,7,7","7,7,7,8","7,8,7,9","7,9,7,a","7,b,7,b","7,c,7,c","7,d,7,e","7,e,7,f","8,1,8,3","8,3,8,4","8,4,8,5","8,6,8,6","8,7,8,7","8,8,8,b","8,b,8,c","8,c,8,d","8,d,8,f","9,1,9,3","9,3,9,5","9,5,9,8","9,9,9,f","a,1,a,3","a,3,a,5","a,5,a,7","a,7,a,8","a,8,a,9","a,9,a,b","a,c,a,e","a,e,a,f","b,1,b,2","b,2,b,4","b,4,b,5","b,6,b,7","b,7,b,a","b,b,b,d","b,d,b,f","c,1,c,1","c,2,c,3","c,3,c,5","c,6,c,8","c,8,c,a","c,a,c,b","c,b,c,f","d,1,d,2","d,3,d,9","d,9,d,a","d,b,d,e","d,e,d,f","e,1,e,3","e,4,e,6","e,7,e,a","e,a,e,b","e,b,e,f","f,1,f,2","f,2,f,3","f,4,f,6","f,6,f,8","f,9,f,a","f,a,f,b","f,c,f,d","f,d,f,f","g,1,g,9","g,9,g,a","g,b,g,c","g,c,g,f","h,1,h,2","h,2,h,4","h,4,h,6","h,6,h,a","h,a,h,c","h,c,h,e","h,e,h,f","i,1,i,4","i,4,i,7","i,7,i,8","i,9,i,a","i,a,i,b","i,b,i,e","i,e,i,f","j,1,j,3","j,3,j,5","j,5,j,6","j,6,j,8","j,8,j,a","j,a,j,c","j,d,j,f","k,1,k,2","k,2,k,4","k,4,k,6","k,6,k,8","k,8,k,9","k,9,k,b","k,b,k,e","k,e,k,f","l,1,l,2","l,2,l,5","l,6,l,7","l,8,l,9","l,9,l,a","l,b,l,e","l,e,l,f","m,1,m,3","m,3,m,8","m,8,m,c","m,c,m,f","n,1,n,2","n,2,n,3","n,3,n,5","n,5,n,7","n,7,n,b","n,b,n,d","n,d,n,e","n,e,n,f","o,1,o,2","o,2,o,3","o,4,o,4","o,5,o,6","o,6,o,8","o,8,o,a","o,b,o,c","o,c,o,d","o,e,o,e","o,f,o,f","p,1,p,5","p,5,p,8","p,9,p,a","p,a,p,c","p,d,p,e","p,e,p,f","q,1,q,3","q,3,q,4","q,5,q,6","q,6,q,9","q,9,q,c","q,c,q,e","q,e,q,f","r,1,r,7","r,7,r,b","r,b,r,c","r,c,r,e","r,e,r,f","s,1,s,2","s,2,s,4","s,4,s,7","s,8,s,d","s,d,s,f","t,1,t,8","t,8,t,a","t,b,t,e","t,e,t,f","u,1,u,3","u,3,u,4","u,4,u,5","u,5,u,8","u,8,u,9","u,9,u,f","v,1,v,4","v,4,v,8","v,8,v,9","v,a,v,c","v,d,v,e","v,e,v,f","w,1,w,3","w,4,w,5","w,6,w,7","w,7,w,9","w,9,w,a","w,a,w,c","w,c,w,d","w,e,w,f","x,1,x,2","x,2,x,4","x,5,x,a","x,a,x,d","x,d,x,f","y,1,y,3","y,3,y,a","y,a,y,c","y,c,z,3","z,4,z,8","z,9,z,b","z,c,z,e","z,e,z,f","10,1,10,2","10,2,10,3","10,3,10,4","10,4,10,8","10,8,10,d","10,d,10,f","11,1,11,5","11,5,11,9","11,9,11,f","12,1,12,3","12,4,12,9","12,9,12,c","12,c,12,f","13,1,13,2","13,2,13,3","13,4,13,7","13,7,13,8","13,8,13,9","13,9,13,c","13,d,13,d","13,d,13,f","14,1,14,6","14,6,14,b","14,c,14,f","15,1,15,8","15,8,15,a","15,a,15,e","15,e,15,f","16,1,16,6","16,6,16,8","16,8,16,d","16,d,16,f","17,1,17,4","17,4,17,8","17,8,17,f","18,1,18,4","18,5,18,7","18,7,18,a","18,a,18,b","18,b,18,f","19,1,19,4","19,4,19,8","19,8,19,c","19,c,19,d","19,e,19,f","1a,1,1a,2","1a,2,1a,5","1a,5,1a,9","1a,9,1a,d","1a,d,1a,f","1b,1,1b,5","1b,5,1b,6","1b,7,1b,9","1b,9,1b,a","1b,a,1b,c","1b,c,1b,e","1b,e,1b,f","1c,1,1c,f","1d,1,1d,4","1d,4,1d,7","1d,7,1d,a","1d,a,1d,d","1d,d,1d,f","1e,3,1e,3","1e,3,1e,3","1e,3,1e,4","1e,4,1e,6","1e,6,1e,7","1e,7,1e,8","1e,8,1e,d","1e,d,1e,e","1e,e,1e,f","1f,1,1f,2","1f,2,1f,4","1f,4,1f,5","1f,6,1f,9","1f,9,1f,c","1f,c,1f,f","1g,1,1g,2","1g,2,1g,3","1g,3,1g,5","1g,5,1g,8","1g,8,1g,b","1g,c,1g,e","1g,e,1g,f","1h,1,1h,2","1h,3,1h,4","1h,4,1h,6","1h,6,1h,8","1h,8,1h,a","1h,b,1h,d","1h,d,1h,f","1i,1,1i,3","1i,3,1i,5","1i,5,1i,6","1i,6,1i,7","1i,7,1i,8","1i,8,1i,9","1i,a,1i,c","1i,c,1i,f","1j,1,1j,2","1j,2,1j,4","1j,4,1j,6","1j,6,1j,8","1j,8,1j,a","1j,a,1j,b","1j,b,1j,d","1j,d,1j,f","1k,1,1k,1","1k,2,1k,3","1k,4,1k,4","1k,5,1k,9","1k,a,1k,c","1k,c,1k,d","1k,d,1k,f","1l,1,1l,2","1l,2,1l,2","1l,3,1l,6","1l,6,1l,8","1l,8,1l,9","1l,9,1l,a","1l,a,1l,c","1l,c,1l,c","1l,d,1l,f","1m,1,1m,2","1m,2,1m,2","1m,3,1m,6","1m,6,1m,7","1m,8,1m,a","1m,a,1m,b","1m,c,1m,d","1m,d,1m,e","1m,e,1m,f","1n,1,1n,2","1n,2,1n,4","1n,4,1n,7","1n,7,1n,8","1n,8,1n,b","1n,c,1n,c","1n,d,1n,f","1o,1,1o,4","1o,4,1o,7","1o,7,1o,9","1o,9,1o,d","1o,d,1o,e","1o,e,1o,f","1p,1,1p,4","1p,4,1p,5","1p,5,1p,8","1p,8,1p,9","1p,9,1p,a","1p,a,1p,b","1p,b,1p,d","1p,d,1p,f","1q,1,1q,2","1q,2,1q,4","1q,5,1q,6","1q,6,1q,7","1q,7,1q,8","1q,8,1q,a","1q,b,1q,c","1q,c,1q,e","1q,e,1q,f","1r,1,1r,2","1r,3,1r,4","1r,4,1r,8","1r,8,1r,9","1r,a,1r,b","1r,b,1r,d","1r,d,1r,e","1r,e,1r,f","1s,1,1s,1","1s,2,1s,5","1s,5,1s,6","1s,6,1s,a","1s,a,1s,c","1s,c,1s,e","1s,e,1s,f","1t,1,1t,2","1t,3,1t,5","1t,5,1t,8","1t,9,1t,c","1t,c,1t,e","1t,e,1t,f","1u,1,1u,2","1u,2,1u,3","1u,3,1u,5","1u,5,1u,6","1u,7,1u,8","1u,8,1u,9","1u,a,1u,b","1u,b,1u,c","1u,c,1u,e","1u,e,1u,f","1u,f,1u,f","1v,1,1v,2","1v,2,1v,4","1v,4,1v,7","1v,7,1v,9","1v,9,1v,a","1v,b,1v,b","1v,c,1v,c","1v,d,1v,f","1w,1,1w,1","1w,1,1w,3","1w,3,1w,4","1w,4,1w,7","1w,7,1w,a","1w,a,1w,c","1w,c,1w,e","1w,e,1w,f","1x,1,1x,2","1x,3,1x,3","1x,3,1x,6","1x,6,1x,b","1x,c,1x,f","1y,1,1y,8","1y,8,1y,a","1y,a,1y,e","1y,e,1y,f","1z,1,1z,1","1z,1,1z,4","1z,4,1z,6","1z,6,1z,8","1z,8,1z,9","1z,a,1z,a","1z,a,1z,d","1z,d,1z,f","20,1,20,1","20,2,20,5","20,5,20,7","20,7,20,8","20,8,20,a","20,a,20,c","20,c,20,d","20,e,20,f","21,1,21,2","21,2,21,3","21,4,21,6","21,6,21,7","21,7,21,9","21,9,21,c","21,c,21,f","22,1,22,3","22,3,22,4","22,4,22,7","22,8,22,9","22,9,22,c","22,c,22,f","23,1,23,3","23,3,23,5","23,5,23,6","23,6,23,8","23,8,23,a","23,b,23,c","23,c,23,e","23,e,23,f","24,1,24,6","24,6,24,7","24,7,24,7","24,8,24,a","24,a,24,e","24,e,24,f","25,3,25,5","25,5,25,6","25,7,25,9","25,9,25,a","25,a,25,c","25,c,25,f","26,1,26,3","26,3,26,4","26,5,26,6","26,6,26,8","26,8,26,f","27,1,27,b","27,b,27,d","27,e,27,f","28,1,28,3","28,4,28,5","28,6,28,8","28,8,28,b","28,b,28,f","29,1,29,4","29,4,29,5","29,6,29,7","29,7,29,f","2a,1,2a,6","2a,6,2a,d","2a,e,2a,f","2b,1,2b,2","2b,2,2b,3","2b,3,2b,6","2b,6,2b,8","2b,8,2b,9","2b,a,2b,d","2b,d,2b,f","2c,1,2c,6","2c,6,2c,9","2c,9,2c,d","2c,d,2c,f","2d,1,2d,3","2d,3,2d,4","2d,4,2d,6","2d,6,2d,7","2d,7,2d,9","2d,9,2d,e","2d,e,2d,f","2e,1,2e,1","2e,2,2e,6","2e,6,2e,9","2e,9,2e,a","2e,b,2e,c","2e,c,2e,d","2e,d,2e,f","2f,1,2f,1","2f,2,2f,2","2f,2,2f,4","2f,5,2f,5","2f,6,2f,8","2f,8,2f,a","2f,a,2f,d","2f,d,2f,f","2g,1,2g,4","2g,4,2g,6","2g,6,2g,8","2g,8,2g,a","2g,a,2g,d","2g,d,2g,f","2h,1,2h,3","2h,3,2h,4","2h,4,2h,4","2h,5,2h,7","2h,7,2h,8","2h,8,2h,9","2h,9,2h,b","2h,b,2h,d","2h,d,2h,f","2i,1,2i,3","2i,4,2i,6","2i,6,2i,a","2i,a,2i,e","2i,e,2i,f","2j,1,2j,2","2j,2,2j,4","2j,5,2j,6","2j,6,2j,9","2j,a,2j,c","2j,c,2j,e","2j,e,2j,f","2k,1,2k,2","2k,2,2k,4","2k,4,2k,7","2k,7,2k,b","2k,c,2k,f","2l,1,2l,8","2l,8,2l,a","2l,a,2l,f","2m,1,2m,4","2m,4,2m,5","2m,5,2m,8","2m,8,2m,9","2m,a,2m,a","2m,a,2m,d","2m,d,2m,f","2n,1,2n,8","2n,9,2n,b","2n,b,2n,e","2n,e,2n,f","2o,1,2o,1","2o,1,2o,3","2o,3,2o,5","2o,5,2o,7","2o,7,2o,9","2o,9,2o,a","2o,a,2o,b","2o,c,2o,f","2p,1,2p,3","2p,3,2p,6","2p,6,2p,8","2p,8,2p,9","2p,9,2p,a","2p,a,2p,d","2p,d,2p,e","2p,e,2p,f","2q,1,2q,3","2q,3,2q,5","2q,5,2q,7","2q,7,2q,9","2q,9,2q,b","2q,b,2q,f","2r,1,2r,3","2r,3,2r,7","2r,7,2r,8","2r,8,2r,b","2r,c,2r,c","2r,d,2r,e","2r,e,2r,f","2s,1,2s,4","2s,4,2s,8","2s,8,2s,a","2s,a,2s,a","2s,a,2s,c","2s,c,2s,f","2t,1,2t,5","2t,5,2t,7","2t,7,2t,8","2t,8,2t,a","2t,a,2t,b","2t,c,2t,e","2t,e,2t,f","2u,1,2u,2","2u,2,2u,3","2u,3,2u,6","2u,6,2u,7","2u,7,2u,9","2u,9,2u,d","2u,d,2u,f","2v,1,2v,3","2v,3,2v,4","2v,4,2v,7","2v,7,2v,7","2v,8,2v,9","2v,9,2v,b","2v,b,2v,c","2v,c,2v,f","2w,1,2w,4","2w,4,2w,6","2w,6,2w,7","2w,8,2w,9","2w,9,2w,a","2w,a,2w,c","2w,c,2w,d","2w,d,2w,f","2x,1,2x,6","2x,6,2x,9","2x,9,2x,c","2x,c,2x,d","2x,e,2x,f","2y,1,2y,5","2y,8,2y,a","2y,a,2y,f","2z,1,2z,7","2z,7,2z,a","2z,b,2z,f","30,1,30,8","30,9,30,b","30,b,30,e","30,e,30,f","31,1,31,2","31,2,31,5","31,5,31,b","31,b,31,f","32,1,32,4","32,4,32,7","32,8,32,a","32,a,32,f","33,1,33,4","33,4,33,7","33,7,33,9","33,9,33,b","33,b,33,d","33,d,33,f","34,1,34,2","34,2,34,4","34,4,34,5","34,6,34,8","34,8,34,a","34,a,34,b","34,b,34,c","34,d,34,f","35,1,35,5","35,5,35,9","35,a,35,b","35,b,35,d","35,d,35,f","36,1,36,2","36,2,36,4","36,4,36,5","36,5,36,7","36,7,36,f","37,1,37,4","37,4,37,6","37,6,37,b","37,b,37,f","38,1,38,3","38,4,38,5","38,5,38,b","38,b,38,e","38,e,38,f","39,1,39,3","39,3,39,5","39,5,39,7","39,7,39,b","39,b,39,c","39,c,39,d","39,d,39,f","3a,1,3a,2","3a,2,3a,3","3a,4,3a,6","3a,6,3a,7","3a,8,3a,9","3a,9,3a,b","3a,b,3a,f","3b,1,3b,2","3b,2,3b,5","3b,5,3b,8","3b,8,3b,b","3b,b,3b,d","3b,d,3b,f","3c,1,3c,2","3c,3,3c,6","3c,6,3c,8","3c,9,3c,9","3c,a,3c,c","3c,c,3c,d","3c,d,3c,f","3d,1,3d,3","3d,3,3d,4","3d,4,3d,7","3d,7,3d,9","3d,9,3d,d","3d,d,3d,f","3e,1,3e,2","3e,2,3e,4","3e,4,3e,5","3e,5,3e,7","3e,7,3e,8","3e,8,3e,d","3e,e,3e,f","3f,1,3f,3","3f,3,3f,5","3f,5,3f,8","3f,8,3f,a","3f,a,3f,f","3g,1,3g,3","3g,3,3g,6","3g,6,3g,7","3g,7,3g,8","3g,8,3g,a","3g,a,3g,c","3g,d,3g,d","3g,d,3g,f","3h,1,3h,3","3h,3,3h,5","3h,5,3h,a","3h,a,3h,d","3h,d,3h,f","3i,1,3i,2","3i,2,3i,a","3i,a,3i,b","3i,c,3i,e","3i,e,3i,f","3j,1,3j,3","3j,3,3j,4","3j,5,3j,8","3j,8,3j,b","3j,b,3j,c","3j,c,3j,e","3j,e,3j,f","3k,3,3k,4","3k,4,3k,6","3k,6,3k,7","3k,7,3k,8","3k,8,3k,9","3k,a,3k,d","3k,d,3k,e","3k,e,3k,f","3l,1,3l,2","3l,2,3l,3","3l,3,3l,4","3l,5,3l,7","3l,7,3l,8","3l,8,3l,b","3l,b,3l,c","3l,c,3l,d","3l,d,3l,e","3l,f,3l,f","3m,1,3m,4","3m,4,3m,5","3m,5,3m,6","3m,6,3m,7","3m,8,3m,8","3m,9,3m,9","3m,a,3m,d","3m,d,3m,e","3m,e,3m,f","3n,1,3n,2","3n,2,3n,3","3n,3,3n,4","3n,5,3n,7","3n,7,3n,8","3n,9,3n,a","3n,a,3n,c","3n,d,3n,f","3o,1,3o,2","3o,2,3o,3","3o,3,3o,5","3o,6,3o,7","3o,7,3o,9","3o,9,3o,a","3o,a,3o,c","3o,c,3o,d","3o,d,3o,f","3p,1,3p,1","3p,2,3p,4","3p,4,3p,5","3p,5,3p,7","3p,7,3p,8","3p,8,3p,b","3p,b,3p,c","3p,d,3p,f","3q,1,3q,2","3q,2,3q,5","3q,6,3q,6","3q,7,3q,8","3q,9,3q,b","3q,b,3q,c","3q,c,3q,f","3r,1,3r,3","3r,3,3r,5","3r,5,3r,6","3r,6,3r,8","3r,8,3r,9","3r,9,3r,b","3r,b,3r,c","3r,c,3r,d","3r,d,3r,f","3s,1,3s,2","3s,2,3s,7","3s,7,3s,b","3s,b,3s,c","3s,c,3s,f","3t,1,3t,2","3t,2,3t,3","3t,4,3t,5","3t,5,3t,7","3t,7,3t,8","3t,9,3t,a","3t,a,3t,d","3t,d,3t,f","3u,1,3u,2","3u,2,3u,3","3u,4,3u,6","3u,7,3u,7","3u,8,3u,9","3u,9,3u,a","3u,a,3u,c","3u,c,3u,e","3u,e,3u,f","3v,1,3v,5","3v,5,3v,7","3v,7,3v,c","3v,c,3v,f","3w,1,3w,2","3w,2,3w,4","3w,4,3w,5","3w,6,3w,7","3w,7,3w,c","3w,c,3w,d","3w,e,3w,f","3x,1,3x,2","3x,2,3x,3","3x,3,3x,5","3x,5,3x,6","3x,6,3x,7","3x,8,3x,9","3x,9,3x,b","3x,c,3x,e","3x,e,3x,f","3y,1,3y,3","3y,3,3y,6","3y,6,3y,7","3y,7,3y,a","3y,a,3y,b","3y,c,3y,d","3y,d,3y,e","3y,e,3y,f","3z,1,3z,3","3z,4,3z,5","3z,5,3z,7","3z,8,3z,a","3z,a,3z,c","3z,c,3z,f","40,1,40,4","40,4,40,5","40,5,40,6","40,6,40,a","40,a,40,b","40,c,40,f","41,1,41,2","41,2,41,3","41,3,41,5","41,6,41,6","41,6,41,8","41,9,41,c","41,c,41,f","42,1,42,4","42,4,42,7","42,7,42,9","42,9,42,d","42,d,42,f","43,1,43,3","43,4,43,8","43,8,43,c","43,c,43,f","44,1,44,2","44,2,44,6","44,6,44,7","44,7,44,a","44,a,44,f","45,1,45,4","45,5,45,7","45,7,45,9","45,9,45,a","45,a,45,b","45,c,45,f","46,1,46,4","46,4,46,5","46,6,46,7","46,7,46,9","46,9,46,a","46,a,46,a","46,b,46,d","46,d,46,f","47,3,47,3","47,3,47,4","47,4,47,5","47,6,47,7","47,7,47,8","47,8,47,9","47,9,47,9","47,a,47,b","47,b,47,c","47,c,47,d","47,e,47,f","48,1,48,2","48,2,48,3","48,3,48,3","48,4,48,4","48,4,48,5","48,5,48,6","48,6,48,8","48,8,48,9","48,9,48,c","48,c,48,c","48,d,48,f","49,1,49,2","49,2,49,3","49,3,49,4","49,4,49,6","49,6,49,9","49,a,49,b","49,c,49,d","49,e,49,f","4a,1,4a,2","4a,2,4a,5","4a,5,4a,7","4a,7,4a,8","4a,9,4a,a","4a,a,4a,c","4a,c,4a,f","4b,1,4b,4","4b,5,4b,6","4b,6,4b,9","4b,9,4b,a","4b,a,4b,c","4b,c,4b,f","4c,1,4c,3","4c,3,4c,4","4c,4,4c,6","4c,7,4c,8","4c,8,4c,9","4c,a,4c,b","4c,b,4c,d","4c,d,4c,f","4d,1,4d,2","4d,2,4d,6","4d,6,4d,9","4d,a,4d,a","4d,b,4d,c","4d,c,4d,f","4e,1,4e,2","4e,3,4e,4","4e,5,4e,5","4e,5,4e,6","4e,7,4e,8","4e,8,4e,9","4e,a,4e,b","4e,b,4e,d","4e,d,4e,e","4e,f,4e,f","4f,1,4f,1","4f,1,4f,4","4f,5,4f,6","4f,7,4f,a","4f,a,4f,b","4f,c,4f,f","4g,1,4g,4","4g,4,4g,7","4g,7,4g,8","4g,8,4g,a","4g,a,4g,b","4g,b,4g,c","4g,d,4g,e","4g,e,4g,f","4h,1,4h,2","4h,2,4h,3","4h,3,4h,4","4h,5,4h,9","4h,9,4h,d","4h,d,4h,f","4i,1,4i,3","4i,3,4i,6","4i,6,4i,7","4i,8,4i,8","4i,8,4i,a","4i,a,4i,c","4i,c,4i,d","4i,d,4i,f","4j,1,4j,3","4j,3,4j,4","4j,4,4j,5","4j,5,4j,6","4j,6,4j,8","4j,9,4j,b","4j,b,4j,c","4j,d,4j,e","4j,f,4j,f","4k,1,4k,2","4k,2,4k,3","4k,3,4k,4","4k,4,4k,5","4k,5,4k,6","4k,6,4k,6","4k,7,4k,7","4k,7,4k,8","4k,8,4k,9","4k,9,4k,a","4k,a,4k,b","4k,b,4k,c","4k,d,4k,d","4k,e,4k,e","4k,e,4k,f","4k,f,4k,f","4l,1,4l,1","4l,1,4l,1","4l,1,4l,3","4l,4,4l,5","4l,5,4l,5","4l,5,4l,7","4l,7,4l,9","4l,a,4l,b","4l,c,4l,e","4l,e,4l,f","4m,1,4m,3","4m,3,4m,4","4m,4,4m,6","4m,7,4m,9","4m,9,4m,a","4m,a,4m,c","4m,c,4m,f","4n,1,4n,3","4n,3,4n,4","4n,4,4n,5","4n,5,4n,8","4n,8,4n,b","4n,b,4n,f","4o,1,4o,2","4o,2,4o,5","4o,5,4o,9","4o,9,4o,b","4o,b,4o,d","4o,e,4o,f","4p,1,4p,5","4p,5,4p,6","4p,6,4p,8","4p,8,4p,9","4p,a,4p,b","4p,b,4p,f","4q,1,4q,4","4q,4,4q,a","4q,b,4q,e","4q,e,4q,f","4r,1,4r,6","4r,7,4r,9","4r,a,4r,c","4r,c,4r,f","4s,1,4s,2","4s,3,4s,4","4s,5,4s,5","4s,6,4s,7","4s,8,4s,a","4s,a,4s,e","4s,e,4s,f","4t,1,4t,2","4t,3,4t,5","4t,5,4t,7","4t,7,4t,8","4t,8,4t,9","4t,9,4t,d","4t,d,4t,e","4t,e,4t,f","4u,1,4u,3","4u,3,4u,5","4u,5,4u,6","4u,6,4u,7","4u,7,4u,7","4u,7,4u,8","4u,9,4u,b","4u,b,4u,c","4u,c,4u,f","4v,1,4v,3","4v,3,4v,6","4v,7,4v,8","4v,8,4v,8","4v,9,4v,9","4v,a,4v,b","4v,b,4v,d","4v,d,4v,f","4w,1,4w,1","4w,2,4w,3","4w,3,4w,4","4w,4,4w,5","4w,5,4w,6","4w,6,4w,8","4w,8,4w,9","4w,9,4w,b","4w,b,4w,c","4w,c,4w,e","4w,e,4w,f","4x,3,4x,5","4x,5,4x,7","4x,7,4x,8","4x,8,4x,9","4x,9,4x,a","4x,b,4x,c","4x,c,4x,e","4x,f,4x,f","4y,1,4y,2","4y,2,4y,4","4y,4,4y,6","4y,7,4y,9","4y,9,4y,b","4y,b,4y,c","4y,c,4y,d","4y,d,4y,f","4z,1,4z,3","4z,3,4z,4","4z,4,4z,6","4z,7,4z,8","4z,8,4z,9","4z,9,4z,a","4z,a,4z,b","4z,b,4z,e","4z,e,4z,f","50,1,50,3","50,3,50,4","50,5,50,6","50,6,50,8","50,8,50,a","50,a,50,c","50,c,50,e","50,e,50,f","51,1,51,3","51,3,51,5","51,5,51,8","51,8,51,a","51,a,51,c","51,c,51,e","51,e,51,f","52,1,52,4","52,4,52,9","52,9,52,b","52,b,52,e","52,e,52,f","53,1,53,2","53,2,53,4","53,4,53,8","53,8,53,a","53,a,53,c","53,c,53,d","53,e,53,f","54,1,54,2","54,2,54,4","54,5,54,5","54,6,54,7","54,7,54,8","54,8,54,9","54,a,54,a","54,b,54,e","54,e,54,f","55,1,55,2","55,2,55,4","55,4,55,5","55,5,55,8","55,8,55,b","55,b,55,d","55,d,55,e","55,e,55,f","56,1,56,3","56,3,56,4","56,4,56,9","56,9,56,b","56,b,56,d","56,d,56,f","57,2,57,2","57,3,57,4","57,4,57,7","57,8,57,a","57,a,57,d","57,d,57,f","58,1,58,3","58,4,58,6","58,6,58,7","58,7,58,8","58,8,58,a","58,a,58,d","58,d,58,f","59,1,59,2","59,2,59,3","59,4,59,6","59,6,59,8","59,8,59,b","59,b,59,d","59,e,59,f","5a,1,5a,2","5a,2,5a,3","5a,3,5a,5","5a,5,5a,a","5a,a,5a,d","5a,d,5a,f","5b,1,5b,2","5b,2,5b,5","5b,5,5b,9","5b,9,5b,c","5b,c,5b,f","5c,1,5c,2","5c,2,5c,4","5c,4,5c,8","5c,8,5c,b","5c,b,5c,f","5d,1,5d,4","5d,5,5d,8","5d,8,5d,a","5d,a,5d,f","5e,1,5e,2","5e,3,5e,6","5e,6,5e,7","5e,8,5e,9","5e,a,5e,b","5e,b,5e,d","5e,d,5e,f","5f,1,5f,2","5f,2,5f,4","5f,4,5f,6","5f,6,5f,8","5f,8,5f,b","5f,b,5f,c","5f,c,5f,f","5g,1,5g,2","5g,3,5g,4","5g,4,5g,5","5g,5,5g,7","5g,7,5g,9","5g,9,5g,c","5g,c,5g,f","5h,1,5h,2","5h,2,5h,4","5h,4,5h,6","5h,6,5h,8","5h,8,5h,a","5h,a,5h,d","5h,d,5h,f","5i,1,5i,5","5i,5,5i,9","5i,9,5i,c","5i,d,5i,f","5j,1,5j,2","5j,2,5j,7","5j,7,5j,8","5j,9,5j,a","5j,a,5j,b","5j,c,5j,d","5j,d,5j,f","5k,1,5k,3","5k,3,5k,6","5k,6,5k,7","5k,7,5k,a","5k,a,5k,b","5k,c,5k,d","5k,d,5k,f","5l,1,5l,2","5l,2,5l,4","5l,4,5l,5","5l,6,5l,8","5l,8,5l,a","5l,b,5l,d","5l,d,5l,f","5m,1,5m,4","5m,4,5m,7","5m,7,5m,8","5m,9,5m,a","5m,a,5m,c","5m,c,5m,f","5n,1,5n,4","5n,4,5n,7","5n,7,5n,8","5n,9,5n,a","5n,a,5n,c","5n,c,5n,e","5n,e,5n,f","5o,1,5o,4","5o,4,5o,6","5o,6,5o,9","5o,9,5o,a","5o,b,5o,f","5p,1,5p,4","5p,4,5p,6","5p,6,5p,9","5p,9,5p,b","5p,b,5p,c","5p,d,5p,f","5q,1,5q,4","5q,4,5q,5","5q,5,5q,a","5q,b,5q,d","5q,d,5q,f","5r,1,5r,3","5r,3,5r,5","5r,6,5r,7","5r,7,5r,9","5r,9,5r,c","5r,c,5r,e","5r,e,5r,f","5s,3,5s,3","5s,3,5s,6","5s,6,5s,8","5s,9,5s,b","5s,c,5s,e","5s,e,5s,f","5t,1,5t,2","5t,2,5t,3","5t,3,5t,5","5t,5,5t,7","5t,7,5t,9","5t,9,5t,c","5t,c,5t,e","5t,e,5t,f","5u,1,5u,4","5u,4,5u,6","5u,7,5u,8","5u,8,5u,b","5u,b,5u,d","5u,e,5u,f","5v,1,5v,2","5v,3,5v,7","5v,7,5v,9","5v,a,5v,e","5v,e,5v,f","5w,1,5w,2","5w,2,5w,5","5w,5,5w,7","5w,7,5w,8","5w,9,5w,a","5w,a,5w,d","5w,d,5w,e","5w,e,5w,f","5x,1,5x,2","5x,2,5x,4","5x,5,5x,6","5x,6,5x,8","5x,8,5x,9","5x,a,5x,b","5x,c,5x,d","5x,d,5x,e","5x,e,5x,f","5y,1,5y,1","5y,2,5y,3","5y,3,5y,5","5y,5,5y,6","5y,6,5y,8","5y,8,5y,8","5y,9,5y,a","5y,b,5y,c","5y,c,5y,d","5y,d,5y,e","5y,e,5y,f","5z,1,5z,3","5z,3,5z,4","5z,4,5z,5","5z,5,5z,6","5z,7,5z,8","5z,8,5z,a","5z,a,5z,c","5z,c,5z,f","60,1,60,1","60,2,60,2","60,2,60,4","60,4,60,5","60,5,60,8","60,8,60,a","60,a,60,d","60,d,60,e","60,e,60,f","61,1,61,4","61,4,61,5","61,6,61,7","61,8,61,a","61,a,61,b","61,c,61,c","61,d,61,e","61,e,61,f","62,1,62,1","62,1,62,2","62,2,62,4","62,4,62,5","62,5,62,7","62,7,62,8","62,9,62,9","62,a,62,a","62,a,62,c","62,c,62,f","63,1,63,2","63,2,63,5","63,5,63,6","63,6,63,7","63,8,63,a","63,a,63,c","63,d,63,d","63,e,63,e","63,f,63,f","64,1,64,3","64,3,64,4","64,5,64,6","64,6,64,7","64,8,64,9","64,9,64,a","64,b,64,d","64,d,64,e","64,e,64,f","65,1,65,3","65,3,65,5","65,5,65,6","65,9,65,9","65,a,65,a","65,a,65,d","65,d,65,d","65,d,65,f","66,1,66,2","66,2,66,6","66,6,66,8","66,9,66,a","66,a,66,b","66,c,66,d","66,d,66,f","67,1,67,2","67,3,67,4","67,4,67,6","67,6,67,7","67,8,67,b","67,b,67,e","67,e,67,f","68,1,68,3","68,3,68,4","68,4,68,5","68,5,68,7","68,7,68,8","68,9,68,9","68,a,68,a","68,b,68,d","68,e,68,f","69,1,69,3","69,3,69,4","69,4,69,7","69,7,69,8","69,8,69,9","69,9,69,a","69,a,69,c","69,d,69,e","69,e,69,f","6a,1,6a,2","6a,3,6a,4","6a,4,6a,6","6a,6,6a,7","6a,8,6a,9","6a,a,6a,c","6a,c,6a,e","6a,e,6a,f","6b,1,6b,2","6b,3,6b,4","6b,4,6b,6","6b,6,6b,8","6b,9,6b,a","6b,a,6b,b","6b,c,6b,e","6b,e,6b,f","6c,1,6c,2","6c,2,6c,3","6c,3,6c,4","6c,5,6c,6","6c,7,6c,8","6c,8,6c,9","6c,9,6c,b","6c,b,6c,d","6c,e,6c,f","6d,1,6d,3","6d,3,6d,5","6d,5,6d,6","6d,6,6d,8","6d,8,6d,9","6d,a,6d,b","6d,b,6d,c","6d,c,6d,e","6d,e,6d,f","6e,1,6e,2","6e,2,6e,3","6e,3,6e,4","6e,5,6e,5","6e,5,6e,6","6e,6,6e,8","6e,8,6e,a","6e,b,6e,b","6e,c,6e,c","6e,c,6e,f","6f,1,6f,2","6f,2,6f,3","6f,3,6f,6","6f,6,6f,8","6f,8,6f,a","6f,a,6f,c","6f,c,6f,e","6f,f,6g,3","6g,3,6g,4","6g,4,6g,6","6g,6,6g,8","6g,8,6g,a","6g,a,6g,c","6g,d,6g,d","6g,e,6g,e","6g,e,6g,f","6h,1,6h,2","6h,2,6h,3","6h,3,6h,4","6h,4,6h,6","6h,7,6h,8","6h,8,6h,9","6h,a,6h,a","6h,a,6h,b","6h,b,6h,c","6h,c,6h,d","6h,e,6h,f","6i,1,6i,2","6i,3,6i,4","6i,5,6i,6","6i,6,6i,7","6i,7,6i,9","6i,9,6i,b","6i,b,6i,b","6i,c,6i,e","6i,e,6i,f","6j,1,6j,1","6j,2,6j,3","6j,3,6j,5","6j,5,6j,6","6j,6,6j,6","6j,7,6j,8","6j,b,6j,b","6j,b,6j,c","6j,c,6j,e","6j,e,6j,f","6k,1,6k,2","6k,2,6k,5","6k,5,6k,6","6k,6,6k,7","6k,8,6k,9","6k,9,6k,b","6k,b,6k,c","6k,c,6k,d","6k,d,6k,e","6k,e,6k,f","6l,1,6l,2","6l,2,6l,3","6l,3,6l,5","6l,5,6l,7","6l,7,6l,9","6l,9,6l,a","6l,a,6l,e","6l,e,6l,f","6m,1,6m,3","6m,3,6m,5","6m,5,6m,8","6m,8,6m,a","6m,a,6m,b","6m,b,6m,c","6m,c,6m,d","6m,e,6m,f","6n,1,6n,4","6n,4,6n,6","6n,6,6n,7","6n,8,6n,9","6n,9,6n,a","6n,a,6n,d","6n,d,6n,f","6o,1,6o,3","6o,3,6o,4","6o,5,6o,8","6o,8,6o,a","6o,a,6o,c","6o,d,6o,f","6p,1,6p,1","6p,2,6p,3","6p,3,6p,4","6p,4,6p,6","6p,6,6p,8","6p,8,6p,9","6p,9,6p,b","6p,c,6p,e","6p,e,6p,f","6q,1,6q,2","6q,2,6q,3","6q,4,6q,4","6q,4,6q,6","6q,6,6q,7","6q,7,6q,8","6q,9,6q,a","6q,a,6q,b","6q,b,6q,c","6q,c,6q,d","6q,e,6q,f","6r,1,6r,2","6r,2,6r,5","6r,5,6r,8","6r,8,6r,b","6r,b,6r,e","6r,e,6r,f","6s,1,6s,2","6s,2,6s,3","6s,3,6s,4","6s,4,6s,5","6s,6,6s,6","6s,6,6s,7","6s,8,6s,b","6s,b,6s,e","6s,e,6s,f","6t,1,6t,2","6t,2,6t,5","6t,6,6t,7","6t,8,6t,9","6t,9,6t,b","6t,b,6t,c","6t,d,6t,e","6t,e,6t,f","6u,1,6u,3","6u,3,6u,5","6u,6,6u,7","6u,7,6u,9","6u,9,6u,a","6u,a,6u,b","6u,c,6u,d","6u,d,6u,f","6u,f,6u,f","6v,1,6v,2","6v,2,6v,3","6v,3,6v,4","6v,4,6v,6","6v,6,6v,a","6v,a,6v,d","6v,d,6v,f","6v,f,6v,f","6w,1,6w,1","6w,2,6w,3","6w,3,6w,4","6w,4,6w,5","6w,5,6w,7","6w,7,6w,a","6w,b,6w,d","6w,d,6w,f","6x,3,6x,4","6x,4,6x,7","6x,7,6x,9","6x,9,6x,c","6x,c,6x,f","6y,1,6y,3","6y,3,6y,5","6y,5,6y,6","6y,6,6y,7","6y,7,6y,9","6y,9,6y,c","6y,c,6y,d","6y,d,6y,f","6z,1,6z,3","6z,3,6z,4","6z,4,6z,8","6z,8,6z,d","6z,d,6z,f","70,1,70,2","70,2,70,2","70,3,70,4","70,4,70,6","70,6,70,8","70,8,70,8","70,9,70,b","70,b,70,d","70,d,70,e","70,e,70,f","71,1,71,1","71,2,71,4","71,4,71,9","71,9,71,b","71,b,71,e","71,e,71,f","72,1,72,3","72,3,72,5","72,6,72,7","72,7,72,9","72,a,72,a","72,a,72,c","72,c,72,e","72,e,72,f","73,1,73,2","73,5,73,6","73,7,73,8","73,8,73,a","73,a,73,d","73,d,73,f","74,1,74,4","74,4,74,6","74,6,74,7","74,7,74,b","74,c,74,f","75,1,75,3","75,4,75,5","75,6,75,8","75,8,75,9","75,9,75,a","75,a,75,b","75,b,75,d","75,d,75,f","76,1,76,2","76,2,76,2","76,3,76,6","76,6,76,c","76,c,76,e","76,e,76,f","77,1,77,2","77,2,77,4","77,4,77,6","77,6,77,7","77,7,77,8","77,8,77,9","77,9,77,b","77,b,77,e","77,e,77,f","78,1,78,2","78,2,78,4","78,4,78,5","78,5,78,8","78,9,78,a","78,a,78,c","78,c,78,d","78,d,78,e","78,e,78,f","79,1,79,2","79,2,79,5","79,5,79,7","79,7,79,8","79,8,79,a","79,a,79,b","79,b,79,c","79,c,79,d","79,d,79,e","79,e,79,f","7a,3,7a,3","7a,3,7a,4","7a,4,7a,5","7a,5,7a,6","7a,6,7a,7","7a,7,7a,8","7a,8,7a,9","7a,9,7a,a","7a,a,7a,a","7a,b,7a,b","7a,b,7a,c","7a,c,7a,d","7a,d,7a,d","7a,e,7a,e","7a,f,7a,f","7b,1,7b,1","7b,2,7b,2","7b,2,7b,3","7b,3,7b,4","7b,4,7b,5","7b,5,7b,6","7b,6,7b,8","7b,8,7b,8","7b,9,7b,9","7b,a,7b,a","7b,a,7b,b","7b,b,7b,c","7b,c,7b,d","7b,d,7b,e","7b,e,7b,f","7b,f,7b,f","7c,1,7c,1","7c,1,7c,2","7c,3,7c,3","7c,3,7c,4","7c,4,7c,4","7c,4,7c,5","7c,5,7c,5","7c,5,7c,6","7c,7,7c,7","7c,7,7c,8","7c,8,7c,9","7c,9,7c,9","7c,a,7c,a","7c,a,7c,b","7c,b,7c,b","7c,c,7c,c","7c,d,7c,d","7c,e,7c,e","7c,e,7c,f","7c,f,7c,f","7d,1,7d,1","7d,1,7d,2","7d,2,7d,3","7d,3,7d,4","7d,4,7d,5","7d,5,7d,5","7d,6,7d,6","7d,6,7d,7","7d,7,7d,8","7d,8,7d,8","7d,8,7d,9","7d,9,7d,a","7d,a,7d,a","7d,a,7d,c","7d,c,7d,d","7d,d,7d,e","7d,e,7d,e","7d,f,7d,f","7d,f,7d,f","7e,1,7e,1","7e,1,7e,2","7e,2,7e,2","7e,2,7e,3","7e,3,7e,4","7e,4,7e,4","7e,4,7e,5","7e,5,7e,5","7e,6,7e,6","7e,6,7e,7","7e,7,7e,7","7e,8,7e,8","7e,8,7e,9","7e,9,7e,9","7e,a,7e,b","7e,b,7e,c","7e,c,7e,d","7e,d,7e,e","7e,e,7e,f","7e,f,7e,f","7f,1,7f,1","7f,1,7f,2","7f,2,7f,2","7f,2,7f,3","7f,3,7f,3","7f,3,7f,4","7f,4,7f,5","7f,5,7f,6","7f,6,7f,6","7f,9,7f,9","7f,a,7f,b","7f,b,7f,c","7f,c,7f,d","7f,d,7f,e","7f,f,7f,f","7g,1,7g,2","7g,2,7g,3","7g,4,7g,5","7g,5,7g,6","7g,6,7g,8","7g,9,7g,b","7g,b,7g,c","7g,d,7g,f","7h,1,7h,2","7h,2,7h,2","7h,3,7h,3","7h,3,7h,4","7h,5,7h,5","7h,5,7h,6","7h,6,7h,7","7h,7,7h,9","7h,9,7h,a","7h,a,7h,b","7h,b,7h,d","7h,d,7h,f","7i,1,7i,3","7i,3,7i,5","7i,5,7i,6","7i,6,7i,8","7i,9,7i,a","7i,b,7i,c","7i,c,7i,e","7i,f,7i,f","7j,1,7j,3","7j,4,7j,7","7j,7,7j,8","7j,9,7j,a","7j,b,7j,c","7j,c,7j,d","7j,d,7j,f","7j,f,7j,f","7k,1,7k,2","7k,2,7k,3","7k,4,7k,5","7k,5,7k,6","7k,6,7k,7","7k,7,7k,8","7k,9,7k,a","7k,a,7k,b","7k,b,7k,c","7k,c,7k,d","7k,d,7k,e","7k,e,7k,f","7l,1,7l,1","7l,1,7l,3","7l,3,7l,3","7l,4,7l,4","7l,5,7l,6","7l,6,7l,7","7l,8,7l,a","7l,a,7l,c","7l,c,7l,e","7l,e,7l,f","7m,1,7m,2","7m,2,7m,3","7m,4,7m,5","7m,5,7m,6","7m,6,7m,9","7m,9,7m,a","7m,b,7m,d","7m,d,7m,f","7n,1,7n,2","7n,2,7n,3","7n,3,7n,6","7n,6,7n,9","7n,9,7n,b","7n,c,7n,e","7n,e,7n,f","7o,1,7o,3","7o,4,7o,7","7o,7,7o,8","7o,8,7o,9","7o,9,7o,a","7o,b,7o,c","7o,c,7o,e","7o,e,7o,f","7p,1,7p,2","7p,2,7p,5","7p,5,7p,7","7p,8,7p,a","7p,a,7p,d","7p,e,7p,f","7q,1,7q,3","7q,3,7q,4","7q,4,7q,6","7q,6,7q,8","7q,9,7q,9","7q,a,7q,b","7q,b,7q,c","7q,c,7q,e","7q,e,7q,f","7r,1,7r,2","7r,3,7r,4","7r,4,7r,5","7r,6,7r,8","7r,9,7r,a","7r,b,7r,c","7r,c,7r,d","7r,d,7r,f","7s,1,7s,2","7s,2,7s,5","7s,5,7s,6","7s,7,7s,8","7s,8,7s,b","7s,b,7s,d","7s,d,7s,e","7s,e,7s,f","7t,1,7t,2","7t,2,7t,3","7t,4,7t,4","7t,5,7t,5","7t,6,7t,7","7t,7,7t,9","7t,9,7t,b","7t,c,7t,d","7t,d,7t,e","7t,f,7t,f","7u,3,7u,5","7u,5,7u,6","7u,7,7u,7","7u,8,7u,9","7u,9,7u,b","7u,b,7u,c","7u,d,7u,f","7v,1,7v,2","7v,2,7v,3","7v,4,7v,4","7v,5,7v,5","7v,6,7v,8","7v,8,7v,a","7v,a,7v,a","7v,b,7v,d","7v,d,7v,e","7v,e,7v,f","7w,1,7w,2","7w,2,7w,4","7w,4,7w,5","7w,5,7w,7","7w,7,7w,8","7w,8,7w,a","7w,a,7w,c","7w,c,7w,d","7w,d,7w,e","7w,e,7w,f","7x,1,7x,2","7x,2,7x,3","7x,3,7x,4","7x,4,7x,6","7x,6,7x,7","7x,7,7x,9","7x,9,7x,b","7x,b,7x,c","7x,c,7x,d","7x,e,7x,f","7x,f,7x,f","7y,1,7y,2","7y,2,7y,3","7y,4,7y,4","7y,5,7y,5","7y,6,7y,6","7y,6,7y,8","7y,8,7y,a","7y,a,7y,b","7y,c,7y,d","7y,d,7y,e","7y,f,7y,f","7z,1,7z,1","7z,1,7z,4","7z,4,7z,5","7z,5,7z,7","7z,7,7z,8","7z,8,7z,a","7z,a,7z,b","7z,b,7z,e","7z,e,7z,f","80,1,80,3","80,3,80,5","80,6,80,7","80,7,80,9","80,9,80,a","80,a,80,d","80,d,80,e","80,e,80,f","81,1,81,2","81,2,81,4","81,4,81,6","81,6,81,8","81,8,81,a","81,a,81,b","81,b,81,d","81,d,81,e","81,e,81,f","82,1,82,2","82,2,82,3","82,3,82,5","82,5,82,6","82,7,82,8","82,8,82,9","82,9,82,a","82,b,82,c","82,c,82,d","82,d,82,e","82,e,82,f","83,1,83,1","83,1,83,3","83,4,83,5","83,5,83,6","83,6,83,7","83,7,83,9","83,9,83,b","83,b,83,d","83,d,83,e","83,e,83,f","84,1,84,3","84,4,84,5","84,5,84,7","84,8,84,9","84,9,84,b","84,b,84,d","84,d,84,e","84,e,84,f","85,1,85,1","85,2,85,2","85,3,85,4","85,4,85,5","85,5,85,6","85,6,85,8","85,8,85,9","85,c,85,c","85,d,85,e","85,f,85,f","85,f,85,f","86,1,86,1","86,1,86,3","86,3,86,4","86,5,86,5","86,5,86,6","86,7,86,8","86,8,86,9","86,9,86,a","86,a,86,b","86,c,86,d","86,e,86,f","87,1,87,2","87,3,87,6","87,6,87,9","87,9,87,e","87,e,87,f","88,1,88,4","88,4,88,8","88,8,88,9","88,9,88,a","88,b,88,b","88,c,88,e","88,e,88,f","89,1,89,4","89,4,89,7","89,7,89,8","89,8,89,b","89,b,89,d","89,d,89,e","89,e,89,f","8a,1,8a,2","8a,2,8a,3","8a,3,8a,4","8a,5,8a,5","8a,5,8a,7","8a,7,8a,8","8a,8,8a,9","8a,9,8a,b","8a,b,8a,c","8a,c,8a,d","8a,d,8a,f","8b,1,8b,2","8b,2,8b,3","8b,3,8b,5","8b,5,8b,8","8b,8,8b,b","8b,b,8b,c","8b,d,8b,e","8b,e,8b,f","8c,1,8c,2","8c,2,8c,4","8c,4,8c,6","8c,7,8c,a","8c,a,8c,c","8c,c,8c,d","8c,d,8c,e","8c,e,8c,f","8d,1,8d,2","8d,2,8d,4","8d,4,8d,5","8d,5,8d,6","8d,6,8d,7","8d,7,8d,8","8d,8,8d,8","8d,8,8d,9","8d,9,8d,a","8d,b,8d,c","8d,c,8d,d","8d,d,8d,e","8d,e,8d,f","8e,1,8e,1","8e,1,8e,3","8e,3,8e,5","8e,5,8e,6","8e,6,8e,8","8e,8,8e,a","8e,a,8e,b","8e,b,8e,e","8e,f,8e,f","8f,1,8f,1","8f,1,8f,2","8f,2,8f,4","8f,4,8f,5","8f,5,8f,6","8f,6,8f,6","8f,6,8f,7","8f,7,8f,7","8f,7,8f,9","8f,9,8f,a","8f,a,8f,c","8f,c,8f,d","8f,d,8f,f","8f,f,8f,f","8g,1,8g,2","8g,2,8g,3","8g,3,8g,3","8g,3,8g,4","8g,5,8g,6","8g,6,8g,6","8g,7,8g,8","8g,8,8g,9","8g,9,8g,a","8g,a,8g,b","8g,b,8g,c","8g,c,8g,d","8g,d,8g,f","8h,3,8h,3","8h,3,8h,3","8h,3,8h,4","8h,4,8h,5","8h,6,8h,7","8h,7,8h,8","8h,8,8h,9","8h,a,8h,b","8h,b,8h,d","8h,d,8h,e","8h,e,8h,f","8i,1,8i,1","8i,2,8i,2","8i,2,8i,3","8i,3,8i,4","8i,4,8i,5","8i,5,8i,6","8i,6,8i,7","8i,7,8i,8","8i,8,8i,9","8i,9,8i,b","8i,b,8i,c","8i,c,8i,d","8i,e,8i,e","8i,f,8i,f","8j,1,8j,2","8j,2,8j,3","8j,4,8j,5","8j,5,8j,6","8j,6,8j,7","8j,7,8j,8","8j,8,8j,9","8j,9,8j,a","8j,a,8j,b","8j,b,8j,c","8j,c,8j,d","8j,d,8j,e","8j,e,8j,f","8k,1,8k,2","8k,2,8k,2","8k,3,8k,3","8k,3,8k,4","8k,5,8k,6","8k,6,8k,7","8k,7,8k,8","8k,8,8k,9","8k,9,8k,a","8k,b,8k,c","8k,c,8k,d","8k,e,8k,e","8k,f,8k,f","8l,1,8l,1","8l,1,8l,2","8l,2,8l,3","8l,3,8l,4","8l,4,8l,5","8l,5,8l,5","8l,5,8l,8","8l,8,8l,9","8l,a,8l,b","8l,b,8l,c","8l,c,8l,d","8l,d,8l,e","8l,e,8l,f","8m,1,8m,2","8m,2,8m,3","8m,3,8m,4","8m,4,8m,5","8m,5,8m,6","8m,6,8m,7","8m,7,8m,8","8m,8,8m,9","8m,9,8m,a","8m,b,8m,b","8m,c,8m,e","8m,e,8m,f","8n,1,8n,1","8n,2,8n,2","8n,2,8n,3","8n,3,8n,4","8n,4,8n,5","8n,5,8n,6","8n,6,8n,7","8n,7,8n,7","8n,8,8n,8","8n,8,8n,9","8n,9,8n,a","8n,a,8n,a","8n,a,8n,b","8n,b,8n,c","8n,c,8n,c","8n,d,8n,d","8n,d,8n,e","8n,e,8n,f","8n,f,8n,f","8o,1,8o,2","8o,2,8o,3","8o,3,8o,4","8o,7,8o,7","8o,7,8o,7","8o,7,8o,8","8o,8,8o,8","8o,9,8o,9","8o,9,8o,a","8o,a,8o,b","8o,b,8o,c","8o,c,8o,c","8o,c,8o,e","8o,e,8o,e","8o,e,8o,f","8p,1,8p,1","8p,1,8p,2","8p,2,8p,3","8p,3,8p,4","8p,4,8p,5","8p,5,8p,6","8p,6,8p,7","8p,7,8p,7","8p,7,8p,8","8p,8,8p,9","8p,9,8p,a","8p,a,8p,a","8p,a,8p,b","8p,b,8p,b","8p,b,8p,c","8p,c,8p,c","8p,c,8p,c","8p,c,8p,d","8p,d,8p,d","8p,d,8p,d","8p,d,8p,e","8p,e,8p,e","8p,e,8p,e","8p,e,8p,f","8p,f,8p,f","8q,1,8q,1","8q,1,8q,3","8q,3,8q,6","8q,7,8q,7","8q,7,8q,8","8q,8,8q,8","8q,8,8q,9","8q,9,8q,a","8q,a,8q,a","8q,b,8q,d","8q,d,8q,e","8q,e,8q,e","8q,e,8q,f","8q,f,8q,f","8r,1,8r,1","8r,1,8r,3","8r,3,8r,4","8r,4,8r,5","8r,5,8r,6","8r,6,8r,7","8r,7,8r,9","8r,9,8r,9","8r,a,8r,a","8r,a,8r,c","8r,c,8r,d","8r,d,8r,e","8r,f,8r,f","8s,1,8s,1","8s,1,8s,3","8s,3,8s,3","8s,3,8s,4","8s,4,8s,5","8s,5,8s,6","8s,6,8s,9","8s,9,8s,b","8s,b,8s,c","8s,c,8s,d","8s,d,8s,e","8s,e,8s,f","8t,1,8t,2","8t,2,8t,3","8t,3,8t,4","8t,4,8t,5","8t,5,8t,7","8t,7,8t,8","8t,8,8t,9","8t,9,8t,a","8t,a,8t,b","8t,b,8t,e","8t,e,8t,f","8u,1,8u,2","8u,2,8u,3","8u,3,8u,5","8u,5,8u,6","8u,6,8u,6","8u,7,8u,7","8u,7,8u,9","8u,9,8u,9","8u,9,8u,b","8u,b,8u,e","8u,e,8u,f","8v,1,8v,2","8v,2,8v,2","8v,3,8v,3","8v,3,8v,4","8v,4,8v,5","8v,5,8v,6","8v,6,8v,7","8v,7,8v,7","8v,8,8v,8","8v,8,8v,9","8v,a,8v,b","8v,b,8v,c","8v,c,8v,d","8v,d,8v,e","8v,e,8v,f","8w,1,8w,2","8w,2,8w,3","8w,3,8w,4","8w,5,8w,6","8w,6,8w,6","8w,7,8w,7","8w,7,8w,9","8w,9,8w,a","8w,b,8w,b","8w,b,8w,d","8w,d,8w,f","8w,f,8w,f","8x,1,8x,1","8x,2,8x,3","8x,3,8x,4","8x,5,8x,5","8x,6,8x,8","8x,8,8x,9","8x,9,8x,b","8x,b,8x,c","8x,c,8x,e","8x,e,8x,f","8y,3,8y,3","8y,4,8y,5","8y,5,8y,7","8y,7,8y,8","8y,8,8y,9","8y,a,8y,a","8y,b,8y,c","8y,c,8y,d","8y,d,8y,e","8y,f,8y,f","8z,1,8z,2","8z,2,8z,2","8z,3,8z,4","8z,4,8z,4","8z,4,8z,5","8z,5,8z,6","8z,6,8z,7","8z,7,8z,8","8z,9,8z,a","8z,a,8z,b","8z,b,8z,b","8z,c,8z,d","8z,d,8z,d","8z,d,8z,f","90,1,90,2","90,2,90,3","90,3,90,4","90,4,90,5","90,6,90,7","90,7,90,9","90,9,90,b","90,b,90,c","90,c,90,d","90,d,90,e","90,e,90,f","91,1,91,3","91,3,91,4","91,4,91,5","91,5,91,7","91,7,91,8","91,8,91,a","91,a,91,b","91,c,91,d","91,d,91,f","92,1,92,2","92,2,92,3","92,3,92,5","92,6,92,7","92,7,92,8","92,8,92,9","92,9,92,a","92,a,92,b","92,b,92,b","92,b,92,c","92,c,92,d","92,d,92,e","92,f,92,f","93,1,93,1","93,2,93,2","93,3,93,3","93,3,93,4","93,4,93,5","93,5,93,6","93,6,93,7","93,7,93,8","93,8,93,a","93,a,93,b","93,b,93,c","93,c,93,c","93,d,93,d","93,d,93,e","93,e,93,f","94,1,94,3","94,3,94,5","94,5,94,5","94,6,94,7","94,7,94,9","94,9,94,a","94,b,94,c","94,d,94,e","94,e,94,f","95,1,95,2","95,2,95,3","95,4,95,5","95,6,95,6","95,7,95,7","95,8,95,a","95,a,95,b","95,b,95,c","95,d,95,f","96,1,96,2","96,2,96,3","96,4,96,4","96,5,96,6","96,6,96,7","96,7,96,8","96,9,96,b","96,b,96,c","96,c,96,d","96,e,96,e","96,e,96,f","97,1,97,2","97,2,97,3","97,4,97,6","97,6,97,7","97,8,97,8","97,8,97,9","97,9,97,a","97,b,97,c","97,c,97,d","97,d,97,e","97,e,97,f","98,3,98,3","98,4,98,6","98,6,98,7","98,7,98,8","98,9,98,f","99,1,99,2","99,2,99,3","99,3,99,4","99,4,99,5","99,5,99,6","99,6,99,9","99,9,99,a","99,a,99,b","99,c,99,d","99,d,99,f","9a,1,9a,1","9a,2,9a,4","9a,4,9a,8","9a,8,9a,a","9a,a,9a,b","9a,b,9a,b","9a,b,9a,d","9a,d,9a,f","9b,1,9b,1","9b,2,9b,4","9b,5,9b,7","9b,7,9b,8","9b,8,9b,b","9b,b,9b,c","9b,d,9b,f","9c,1,9c,2","9c,3,9c,3","9c,4,9c,5","9c,5,9c,7","9c,7,9c,9","9c,9,9c,c","9c,c,9c,e","9c,e,9c,f","9d,1,9d,2","9d,2,9d,6","9d,6,9d,8","9d,8,9d,9","9d,9,9d,a","9d,a,9d,b","9d,b,9d,d","9d,d,9d,f","9e,1,9e,2","9e,2,9e,3","9e,4,9e,4","9e,4,9e,5","9e,6,9e,7","9e,7,9e,9","9e,9,9e,b","9e,b,9e,e","9e,e,9e,f","9f,1,9f,2","9f,2,9f,4","9f,4,9f,6","9f,6,9f,7","9f,7,9f,9","9f,9,9f,b","9f,b,9f,c","9f,d,9f,e","9f,e,9f,f","9g,1,9g,3","9g,3,9g,4","9g,5,9g,6","9g,7,9g,7","9g,7,9g,8","9g,9,9g,a","9g,a,9g,c","9g,c,9g,f","9h,1,9h,4","9h,4,9h,5","9h,5,9h,6","9h,6,9h,7","9h,8,9h,9","9h,a,9h,f","9i,3,9i,3","9i,3,9i,3","9i,4,9i,4","9i,4,9i,5","9i,5,9i,5","9i,5,9i,6","9i,6,9i,7","9i,7,9i,8","9i,8,9i,8","9i,8,9i,9","9i,9,9i,9","9i,a,9i,a","9i,a,9i,b","9i,b,9i,d","9i,d,9i,e","9i,e,9i,e","9i,f,9i,f","9j,1,9j,2","9j,2,9j,3","9j,3,9j,4","9j,5,9j,6","9j,6,9j,6","9j,7,9j,8","9j,8,9j,b","9j,b,9j,b","9j,c,9j,c","9j,c,9j,f","9k,1,9k,2","9k,2,9k,3","9k,3,9k,3","9k,3,9k,4","9k,4,9k,5","9k,5,9k,8","9k,8,9k,8","9k,9,9k,9","9k,a,9k,a","9k,a,9k,b","9k,b,9k,c","9k,c,9k,d","9k,d,9k,d","9k,e,9k,f","9k,f,9k,f","9l,1,9l,1","9l,1,9l,3","9l,3,9l,4","9l,4,9l,5","9l,5,9l,6","9l,6,9l,6","9l,7,9l,7","9l,7,9l,8","9l,9,9l,a","9l,a,9l,b","9l,b,9l,c","9l,c,9l,c","9l,c,9l,d","9l,d,9l,d","9l,e,9l,e","9l,e,9l,f","9l,f,9l,f","9m,1,9m,1","9m,2,9m,2","9m,2,9m,3","9m,4,9m,5","9m,5,9m,6","9m,6,9m,6","9m,6,9m,7","9m,8,9m,8","9m,8,9m,9","9m,9,9m,a","9m,a,9m,b","9m,b,9m,d","9m,d,9m,e","9m,e,9m,e","9m,f,9m,f","9n,1,9n,2","9n,2,9n,3","9n,3,9n,4","9n,4,9n,5","9n,5,9n,6","9n,6,9n,7","9n,7,9n,8","9n,8,9n,9","9n,9,9n,a","9n,a,9n,b","9n,b,9n,c","9n,c,9n,d","9n,d,9n,d","9n,d,9n,f","9n,f,9n,f","9o,1,9o,1","9o,1,9o,3","9o,4,9o,4","9o,4,9o,5","9o,5,9o,5","9o,6,9o,6","9o,6,9o,7","9o,7,9o,8","9o,8,9o,9","9o,9,9o,a","9o,a,9o,b","9o,c,9o,c","9o,d,9o,d","9o,d,9o,f","9o,f,9o,f","9p,1,9p,1","9p,2,9p,2","9p,3,9p,3","9p,4,9p,4","9p,4,9p,6","9p,6,9p,7","9p,7,9p,8","9p,8,9p,9","9p,9,9p,9","9p,a,9p,a","9p,b,9p,b","9p,c,9p,c","9p,d,9p,e","9p,f,9p,f","9q,3,9q,3","9q,4,9q,6","9q,6,9q,7","9q,7,9q,9","9q,9,9q,a","9q,a,9q,c","9q,c,9q,d","9q,d,9q,e","9q,e,9q,f","9q,f,9q,f","9r,1,9r,3","9r,3,9r,4","9r,4,9r,6","9r,6,9r,7","9r,8,9r,9","9r,9,9r,b","9r,b,9r,c","9r,c,9r,c","9r,c,9r,e","9r,e,9r,f","9s,1,9s,4","9s,4,9s,7","9s,7,9s,9","9s,9,9s,a","9s,a,9s,b","9s,b,9s,d","9s,d,9s,f","9t,1,9t,3","9t,3,9t,5","9t,5,9t,6","9t,7,9t,f","9u,1,9u,2","9u,3,9u,7","9u,8,9u,9","9u,9,9u,e","9u,e,9u,f","9v,1,9v,2","9v,3,9v,4","9v,4,9v,6","9v,7,9v,9","9v,9,9v,b","9v,b,9v,c","9v,c,9v,f","9w,1,9w,1","9w,2,9w,4","9w,4,9w,5","9w,5,9w,7","9w,7,9w,8","9w,8,9w,9","9w,9,9w,a","9w,a,9w,c","9w,c,9w,d","9w,e,9w,f","9x,1,9x,3","9x,3,9x,7","9x,8,9x,9","9x,9,9x,a","9x,a,9x,f","9y,1,9y,3","9y,3,9y,6","9y,6,9y,f","9z,1,9z,5","9z,5,9z,8","9z,8,9z,a","9z,d,9z,d","9z,e,9z,f","a0,1,a0,3","a0,3,a0,5","a0,5,a0,6","a0,6,a0,7","a0,8,a0,9","a0,a,a0,b","a0,b,a0,d","a0,d,a0,e","a0,e,a0,f","a1,1,a1,1","a1,2,a1,2","a1,3,a1,3","a1,4,a1,5","a1,5,a1,6","a1,6,a1,8","a1,8,a1,a","a1,b,a1,c","a1,d,a1,f","a2,1,a2,2","a2,3,a2,4","a2,4,a2,5","a2,5,a2,6","a2,6,a2,7","a2,7,a2,8","a2,8,a2,9","a2,9,a2,a","a2,a,a2,b","a2,b,a2,c","a2,c,a2,e","a2,e,a2,f","a3,1,a3,1","a3,2,a3,2","a3,2,a3,3","a3,3,a3,4","a3,5,a3,7","a3,7,a3,8","a3,8,a3,9","a3,9,a3,b","a3,b,a3,c","a3,c,a3,e","a3,e,a3,f","a4,1,a4,2","a4,2,a4,3","a4,4,a4,4","a4,4,a4,5","a4,5,a4,7","a4,7,a4,8","a4,8,a4,9","a4,9,a4,a","a4,a,a4,b","a4,b,a4,d","a4,d,a4,e","a4,e,a4,f","a5,1,a5,1","a5,1,a5,2","a5,2,a5,4","a5,4,a5,6","a5,6,a5,7","a5,7,a5,9","a5,9,a5,a","a5,a,a5,b","a5,c,a5,c","a5,c,a5,e","a5,e,a5,e","a5,e,a5,f","a6,1,a6,3","a6,3,a6,4","a6,4,a6,6","a6,7,a6,7","a6,8,a6,8","a6,9,a6,a","a6,a,a6,c","a6,c,a6,d","a6,d,a6,e","a6,e,a6,f","a7,3,a7,3","a7,3,a7,3","a7,3,a7,4","a7,4,a7,5","a7,5,a7,6","a7,6,a7,7","a7,7,a7,7","a7,8,a7,8","a7,8,a7,9","a7,9,a7,9","a7,9,a7,a","a7,a,a7,a","a7,a,a7,b","a7,b,a7,c","a7,c,a7,c","a7,d,a7,d","a7,d,a7,e","a7,e,a7,f","a7,f,a7,f","a8,1,a8,1","a8,1,a8,2","a8,2,a8,3","a8,3,a8,3","a8,4,a8,4","a8,5,a8,5","a8,5,a8,6","a8,6,a8,6","a8,7,a8,7","a8,8,a8,8","a8,9,a8,9","a8,9,a8,a","a8,a,a8,a","a8,b,a8,b","a8,b,a8,c","a8,c,a8,d","a8,d,a8,e","a8,e,a8,e","a8,e,a8,f","a8,f,a8,f","a9,1,a9,1","a9,1,a9,2","a9,2,a9,3","a9,3,a9,3","a9,4,a9,5","a9,5,a9,5","a9,6,a9,6","a9,6,a9,6","a9,7,a9,7","a9,7,a9,9","a9,9,a9,a","a9,a,a9,b","a9,b,a9,c","a9,c,a9,c","a9,c,a9,d","a9,d,a9,d","a9,d,a9,d","a9,e,a9,e","a9,e,a9,e","a9,f,a9,f","a9,f,a9,f","aa,1,aa,1","aa,2,aa,2","aa,2,aa,3","aa,4,aa,4","aa,4,aa,4","aa,5,aa,5","aa,5,aa,6","aa,6,aa,6","aa,7,aa,7","aa,7,aa,7","aa,8,aa,8","aa,8,aa,9","aa,9,aa,9","aa,9,aa,a","aa,a,aa,b","aa,b,aa,b","aa,b,aa,c","aa,c,aa,c","aa,c,aa,d","aa,d,aa,d","aa,d,aa,e","aa,e,aa,f","aa,f,aa,f","ab,1,ab,1","ab,1,ab,2","ab,2,ab,2","ab,2,ab,3","ab,3,ab,3","ab,3,ab,4","ab,4,ab,4","ab,4,ab,5","ab,5,ab,5","ab,5,ab,6","ab,6,ab,6","ab,6,ab,7","ab,7,ab,7","ab,7,ab,8","ab,8,ab,8","ab,8,ab,9","ab,9,ab,9","ab,9,ab,9","ab,9,ab,a","ab,a,ab,b","ab,b,ab,b","ab,b,ab,c","ab,c,ab,c","ab,d,ab,d","ab,d,ab,d","ab,d,ab,e","ab,e,ab,f","ab,f,ab,f","ac,1,ac,1","ac,1,ac,2","ac,2,ac,2","ac,2,ac,3","ac,3,ac,3","ac,3,ac,4","ac,4,ac,5","ac,5,ac,5","ac,6,ac,6","ac,6,ac,7","ac,7,ac,7","ac,7,ac,8","ac,8,ac,8","ac,8,ac,9","ac,9,ac,9","ac,9,ac,a","ac,a,ac,b","ac,b,ac,b","ac,c,ac,c","ac,c,ac,c","ac,d,ac,d","ac,d,ac,d","ac,e,ac,e","ac,e,ac,e","ac,f,ac,f","ad,1,ad,1","ad,1,ad,1","ad,1,ad,2","ad,3,ad,3","ad,3,ad,3","ad,3,ad,4","ad,4,ad,4","ad,5,ad,5","ad,5,ad,6","ad,6,ad,6","ad,7,ad,7","ad,7,ad,7","ad,8,ad,8","ad,8,ad,8","ad,9,ad,9","ad,9,ad,a","ad,a,ad,a","ad,a,ad,b","ad,b,ad,c","ad,c,ad,d","ad,d,ad,e","ad,e,ad,f","ad,f,ad,f","ae,1,ae,1","ae,1,ae,2","ae,2,ae,2","ae,2,ae,2","ae,2,ae,3","ae,4,ae,4","ae,4,ae,5","ae,5,ae,6","ae,6,ae,6","ae,7,ae,7","ae,7,ae,7","ae,8,ae,8","ae,8,ae,8","ae,8,ae,9","ae,9,ae,a","ae,a,ae,a","ae,a,ae,b","ae,b,ae,b","ae,b,ae,c","ae,c,ae,c","ae,c,ae,d","ae,d,ae,e","ae,e,ae,e","ae,f,ae,f","af,1,af,1","af,1,af,2","af,2,af,3","af,3,af,4","af,4,af,4","af,4,af,5","af,6,af,6","af,6,af,7","af,7,af,7","af,7,af,8","af,8,af,8","af,8,af,9","af,9,af,9","af,9,af,a","af,a,af,b","af,b,af,b","af,b,af,c","af,c,af,d","af,d,af,d","af,d,af,e","af,e,af,e","af,e,af,f","af,f,af,f","ag,1,ag,1","ag,1,ag,2","ag,2,ag,3","ag,3,ag,3","ag,3,ag,4","ag,4,ag,4","ag,5,ag,5","ag,6,ag,6","ag,6,ag,7","ag,7,ag,7","ag,8,ag,8","ag,8,ag,8","ag,9,ag,9","ag,9,ag,9","ag,a,ag,a","ag,a,ag,b","ag,b,ag,b","ag,c,ag,c","ag,c,ag,d","ag,d,ag,d","ag,d,ag,f","ah,3,ah,3","ah,3,ah,4","ah,4,ah,5","ah,5,ah,6","ah,6,ah,7","ah,7,ah,7","ah,7,ah,9","ah,9,ah,a","ah,a,ah,a","ah,b,ah,c","ah,c,ah,d","ah,d,ah,f","ah,f,ah,f","ai,1,ai,2","ai,2,ai,3","ai,4,ai,5","ai,6,ai,7","ai,7,ai,9","ai,9,ai,b","ai,c,ai,d","ai,d,ai,e","ai,e,ai,f","aj,1,aj,2","aj,2,aj,4","aj,4,aj,5","aj,5,aj,6","aj,6,aj,7","aj,7,aj,8","aj,8,aj,9","aj,9,aj,a","aj,a,aj,a","aj,b,aj,c","aj,c,aj,d","aj,d,aj,e","aj,f,aj,f","ak,1,ak,2","ak,2,ak,3","ak,4,ak,4","ak,5,ak,6","ak,6,ak,9","ak,9,ak,a","ak,a,ak,c","ak,c,ak,d","ak,d,ak,f","al,1,al,2","al,2,al,4","al,4,al,5","al,5,al,6","al,7,al,8","al,8,al,9","al,9,al,b","al,b,al,c","al,c,al,d","al,d,al,e","al,e,al,f","am,1,am,2","am,2,am,3","am,3,am,4","am,4,am,5","am,6,am,8","am,9,am,b","am,b,am,d","am,d,am,f","an,1,an,2","an,2,an,4","an,4,an,5","an,5,an,6","an,6,an,7","an,8,an,8","an,9,an,9","an,a,an,a","an,a,an,b","an,b,an,c","an,c,an,d","an,d,an,e","an,e,an,f","ao,1,ao,1","ao,1,ao,2","ao,2,ao,3","ao,3,ao,4","ao,4,ao,5","ao,5,ao,7","ao,7,ao,8","ao,8,ao,9","ao,a,ao,a","ao,a,ao,c","ao,c,ao,e","ao,e,ao,f","ap,1,ap,1","ap,2,ap,3","ap,3,ap,4","ap,5,ap,6","ap,6,ap,7","ap,a,ap,a","ap,a,ap,a","ap,a,ap,b","ap,b,ap,e","ap,e,ap,f","aq,1,aq,2","aq,2,aq,4","aq,5,aq,6","aq,7,aq,8","aq,9,aq,a","aq,a,aq,b","aq,c,aq,d","aq,e,aq,f","ar,1,ar,2","ar,2,ar,6","ar,6,ar,7","ar,7,ar,8","ar,8,ar,a","ar,a,ar,d","ar,d,ar,e","ar,f,ar,f","as,1,as,2","as,2,as,5","as,5,as,6","as,6,as,9","as,9,as,a","as,b,as,e","as,e,as,f","at,1,at,3","at,4,at,6","at,6,at,8","at,8,at,b","at,b,at,c","at,c,at,d","at,e,at,f","au,1,au,2","au,3,au,4","au,5,au,7","au,8,au,9","au,9,au,a","au,b,au,c","au,c,au,d","au,d,au,f","av,1,av,2","av,2,av,4","av,4,av,6","av,7,av,9","av,9,av,b","av,c,av,d","av,d,av,f","aw,1,aw,1","aw,1,aw,2","aw,2,aw,4","aw,4,aw,5","aw,5,aw,7","aw,7,aw,8","aw,9,aw,b","aw,b,aw,d","aw,d,aw,f","ax,1,ax,2","ax,2,ax,4","ax,4,ax,5","ax,5,ax,7","ax,7,ax,8","ax,9,ax,9","ax,9,ax,a","ax,a,ax,b","ax,c,ax,d","ax,d,ax,e","ax,e,ax,f","ay,1,ay,2","ay,3,ay,5","ay,5,ay,7","ay,7,ay,8","ay,8,ay,a","ay,a,ay,d","ay,d,ay,f","az,1,az,3","az,3,az,5","az,5,az,7","az,7,az,9","az,9,az,c","az,c,az,d","az,e,az,f","b0,1,b0,2","b0,2,b0,4","b0,4,b0,6","b0,6,b0,7","b0,a,b0,a","b0,a,b0,b","b0,b,b0,c","b0,c,b0,d","b0,d,b0,e","b0,e,b0,f","b1,1,b1,2","b1,2,b1,4","b1,5,b1,5","b1,6,b1,8","b1,9,b1,9","b1,a,b1,c","b1,c,b1,d","b1,e,b1,f","b2,1,b2,1","b2,2,b2,3","b2,3,b2,6","b2,6,b2,8","b2,8,b2,9","b2,9,b2,b","b2,b,b2,c","b2,c,b2,e","b2,e,b2,f","b3,1,b3,2","b3,3,b3,6","b3,6,b3,7","b3,8,b3,a","b3,a,b3,c","b3,c,b3,f","b3,f,b3,f","b4,1,b4,2","b4,3,b4,4","b4,4,b4,7","b4,7,b4,8","b4,9,b4,9","b4,a,b4,b","b4,c,b4,d","b4,d,b4,f","b5,1,b5,2","b5,3,b5,6","b5,6,b5,9","b5,9,b5,a","b5,a,b5,b","b5,c,b5,d","b5,d,b5,f","b6,1,b6,3","b6,4,b6,6","b6,6,b6,8","b6,8,b6,9","b6,9,b6,b","b6,b,b6,d","b6,d,b6,f","b7,1,b7,2","b7,2,b7,3","b7,3,b7,4","b7,5,b7,5","b7,6,b7,6","b7,6,b7,8","b7,8,b7,9","b7,9,b7,a","b7,a,b7,c","b7,c,b7,d","b7,d,b7,f","b8,1,b8,2","b8,2,b8,3","b8,4,b8,4","b8,5,b8,6","b8,7,b8,8","b8,8,b8,9","b8,c,b8,c","b8,c,b8,c","b8,c,b8,d","b8,d,b8,e","b8,f,b8,f","b9,1,b9,1","b9,2,b9,3","b9,3,b9,5","b9,5,b9,9","b9,9,b9,b","b9,b,b9,b","b9,c,b9,c","b9,c,b9,d","b9,e,b9,e","b9,e,b9,f","ba,1,ba,2","ba,2,ba,3","ba,3,ba,4","ba,4,ba,5","ba,6,ba,7","ba,7,ba,9","ba,9,ba,b","ba,b,ba,d","ba,d,ba,f","bb,1,bb,2","bb,2,bb,3","bb,3,bb,5","bb,5,bb,9","bb,9,bb,a","bb,a,bb,d","bb,d,bb,e","bb,e,bb,f","bc,1,bc,2","bc,2,bc,3","bc,3,bc,4","bc,4,bc,6","bc,6,bc,7","bc,7,bc,9","bc,9,bc,b","bc,c,bc,e","bc,e,bc,f","bd,1,bd,2","bd,2,bd,3","bd,3,bd,4","bd,5,bd,6","bd,6,bd,8","bd,8,bd,a","bd,a,bd,c","bd,d,bd,d","bd,e,bd,f","be,1,be,1","be,2,be,3","be,3,be,4","be,4,be,6","be,7,be,8","be,8,be,a","be,a,be,b","be,c,be,e","be,e,be,e","be,f,be,f","bf,3,bf,3","bf,3,bf,3","bf,3,bf,4","bf,4,bf,5","bf,5,bf,6","bf,6,bf,8","bf,8,bf,9","bf,a,bf,a","bf,b,bf,b","bf,b,bf,e","bf,e,bf,f","bg,1,bg,2","bg,2,bg,4","bg,4,bg,6","bg,6,bg,9","bg,9,bg,b","bg,b,bg,d","bg,d,bg,e","bg,e,bg,f","bh,1,bh,3","bh,3,bh,5","bh,5,bh,7","bh,7,bh,8","bh,9,bh,9","bh,a,bh,b","bh,b,bh,c","bh,c,bh,e","bh,e,bh,f","bi,1,bi,3","bi,4,bi,5","bi,5,bi,7","bi,7,bi,9","bi,a,bi,d","bi,d,bi,f","bj,3,bj,3","bj,3,bj,3","bj,4,bj,5","bj,5,bj,7","bj,8,bj,9","bj,9,bj,a","bj,a,bj,b","bj,b,bj,b","bj,c,bj,d","bj,d,bj,e","bj,e,bj,f","bk,1,bk,2","bk,3,bk,4","bk,5,bk,6","bk,6,bk,8","bk,8,bk,a","bk,a,bk,b","bk,b,bk,c","bk,c,bk,d","bk,d,bk,f","bl,1,bl,2","bl,2,bl,3","bl,4,bl,5","bl,6,bl,7","bl,7,bl,8","bl,8,bl,a","bl,b,bl,c","bl,d,bl,d","bl,e,bl,f","bl,f,bl,f","bm,3,bm,4","bm,4,bm,5","bm,5,bm,6","bm,6,bm,9","bm,9,bm,c","bm,c,bm,f","bn,1,bn,2","bn,3,bn,3","bn,4,bn,6","bn,6,bn,8","bn,8,bn,9","bn,9,bn,a","bn,a,bn,d","bn,d,bn,e","bn,e,bn,f","bo,1,bo,2","bo,2,bo,4","bo,4,bo,5","bo,5,bo,9","bo,9,bo,c","bo,c,bo,d","bo,e,bo,f","bp,1,bp,2","bp,2,bp,4","bp,4,bp,6","bp,6,bp,8","bp,8,bp,a","bp,a,bp,c","bp,c,bp,d","bp,e,bp,f","bq,1,bq,2","bq,2,bq,4","bq,4,bq,8","bq,8,bq,9","bq,a,bq,f","br,1,br,3","br,3,br,7","br,8,br,9","br,9,br,b","br,b,br,c","br,d,br,d","br,d,br,e","br,e,br,f","bs,1,bs,1","bs,1,bs,2","bs,2,bs,3","bs,3,bs,4","bs,4,bs,5","bs,6,bs,8","bs,8,bs,f","bt,1,bt,4","bt,4,bt,7","bt,7,bt,e","bt,f,bt,f","bu,1,bu,3","bu,4,bu,5","bu,5,bu,7","bu,7,bu,8","bu,9,bu,b","bu,b,bu,d","bu,d,bu,e","bu,e,bu,f","bv,1,bv,2","bv,2,bv,3","bv,3,bv,3","bv,4,bv,5","bv,5,bv,6","bv,6,bv,7","bv,7,bv,8","bv,9,bv,9","bv,9,bv,b","bv,b,bv,d","bv,d,bv,f","bw,3,bw,4","bw,4,bw,6","bw,6,bw,9","bw,9,bw,b","bw,b,bw,c","bw,c,bw,e","bw,e,bw,f","bx,1,bx,2","bx,2,bx,5","bx,5,bx,6","bx,6,bx,8","bx,8,bx,a","bx,b,bx,d","bx,d,bx,f","by,1,by,2","by,3,by,4","by,5,by,5","by,6,by,7","by,8,by,a","by,a,by,b","by,b,by,d","by,d,by,f","bz,1,bz,2","bz,3,bz,4","bz,4,bz,5","bz,5,bz,6","bz,7,bz,8","bz,8,bz,9","bz,a,bz,a","bz,b,bz,b","bz,c,bz,f","c0,1,c0,2","c0,2,c0,6","c0,6,c0,7","c0,8,c0,8","c0,9,c0,a","c0,a,c0,c","c0,c,c0,d","c0,e,c0,f","c1,1,c1,2","c1,2,c1,3","c1,3,c1,5","c1,5,c1,8","c1,8,c1,9","c1,9,c1,b","c1,b,c1,d","c1,d,c1,f","c1,f,c1,f","c2,1,c2,1","c2,1,c2,3","c2,3,c2,4","c2,4,c2,5","c2,5,c2,6","c2,6,c2,7","c2,a,c2,c","c2,c,c2,d","c2,e,c2,f","c3,1,c3,2","c3,2,c3,3","c3,3,c3,4","c3,4,c3,6","c3,6,c3,8","c3,8,c3,a","c3,a,c3,c","c3,d,c3,f","c4,1,c4,4","c4,4,c4,7","c4,7,c4,9","c4,a,c4,b","c4,b,c4,b","c4,c,c4,c","c4,c,c4,f","c5,1,c5,1","c5,1,c5,1","c5,2,c5,2","c5,2,c5,4","c5,4,c5,4","c5,4,c5,5","c5,5,c5,7","c5,7,c5,8","c5,8,c5,a","c5,b,c5,c","c5,d,c5,e","c5,e,c5,f","c6,1,c6,2","c6,2,c6,5","c6,5,c6,6","c6,7,c6,8","c6,8,c6,9","c6,9,c6,b","c6,b,c6,e","c6,e,c6,f","c7,1,c7,3","c7,3,c7,6","c7,6,c7,8","c7,8,c7,a","c7,a,c7,c","c7,d,c7,f","c8,1,c8,3","c8,6,c8,6","c8,6,c8,6","c8,6,c8,6","c8,6,c8,7","c8,7,c8,7","c8,7,c8,8","c8,8,c8,9","c8,9,c8,a","c8,a,c8,b","c8,b,c8,c","c8,c,c8,e","c8,e,c8,f","c9,1,c9,1","c9,2,c9,3","c9,3,c9,4","c9,4,c9,5","c9,5,c9,6","c9,6,c9,7","c9,7,c9,8","c9,8,c9,9","c9,9,c9,a","c9,a,c9,b","c9,b,c9,d","c9,d,c9,d","c9,d,c9,e","c9,e,c9,f","c9,f,c9,f","ca,1,ca,2","ca,2,ca,2","ca,3,ca,4","ca,4,ca,5","ca,5,ca,5","ca,6,ca,7","ca,7,ca,8","ca,8,ca,9","ca,9,ca,b","ca,b,ca,c","ca,c,ca,d","ca,d,ca,e","ca,e,ca,f","cb,1,cb,1","cb,1,cb,2","cb,2,cb,3","cb,3,cb,3","cb,3,cb,4","cb,5,cb,6","cb,6,cb,8","cb,8,cb,9","cb,9,cb,a","cb,a,cb,b","cb,b,cb,c","cb,c,cb,d","cb,d,cb,e","cb,e,cb,f","cc,1,cc,1","cc,1,cc,2","cc,2,cc,3","cc,3,cc,3","cc,3,cc,4","cc,4,cc,5","cc,5,cc,6","cc,6,cc,7","cc,7,cc,8","cc,8,cc,8","cc,9,cc,a","cc,a,cc,b","cc,b,cc,c","cc,d,cc,d","cc,d,cc,e","cc,f,cc,f","cd,1,cd,2","cd,2,cd,3","cd,3,cd,4","cd,4,cd,5","cd,5,cd,6","cd,6,cd,7","cd,7,cd,8","cd,8,cd,9","cd,a,cd,a","cd,b,cd,c","cd,c,cd,d","cd,e,cd,e","cd,f,cd,f","ce,3,ce,3","ce,3,ce,3","ce,3,ce,3","ce,3,ce,4","ce,4,ce,4","ce,4,ce,5","ce,5,ce,5","ce,6,ce,6","ce,6,ce,7","ce,7,ce,7","ce,8,ce,8","ce,9,ce,9","ce,9,ce,9","ce,9,ce,a","ce,a,ce,a","ce,a,ce,b","ce,b,ce,b","ce,b,ce,c","ce,c,ce,c","ce,c,ce,d","ce,d,ce,d","ce,e,ce,e","ce,e,ce,f","ce,f,ce,f","cf,1,cf,1","cf,1,cf,1","cf,1,cf,2","cf,2,cf,2","cf,3,cf,3","cf,3,cf,4","cf,4,cf,4","cf,5,cf,5","cf,5,cf,6","cf,6,cf,6","cf,6,cf,7","cf,7,cf,8","cf,8,cf,8","cf,8,cf,9","cf,9,cf,9","cf,a,cf,a","cf,a,cf,a","cf,a,cf,b","cf,b,cf,b","cf,b,cf,b","cf,c,cf,c","cf,c,cf,c","cf,d,cf,d","cf,d,cf,e","cf,e,cf,e","cf,e,cf,f","cf,f,cf,f","cg,1,cg,1","cg,1,cg,2","cg,2,cg,2","cg,2,cg,3","cg,3,cg,3","cg,3,cg,4","cg,4,cg,4","cg,4,cg,5","cg,5,cg,5","cg,6,cg,6","cg,6,cg,7","cg,7,cg,7","cg,7,cg,8","cg,8,cg,8","cg,9,cg,9","cg,9,cg,a","cg,a,cg,a","cg,b,cg,b","cg,b,cg,b","cg,c,cg,c","cg,c,cg,d","cg,d,cg,d","cg,e,cg,e","cg,e,cg,f","cg,f,cg,f","ch,1,ch,1","ch,1,ch,1","ch,1,ch,2","ch,2,ch,2","ch,2,ch,3","ch,3,ch,3","ch,3,ch,4","ch,4,ch,4","ch,4,ch,5","ch,5,ch,5","ch,6,ch,6","ch,6,ch,6","ch,7,ch,7","ch,7,ch,7","ch,7,ch,8","ch,8,ch,8","ch,8,ch,9","ch,9,ch,9","ch,9,ch,9","ch,a,ch,a","ch,a,ch,b","ch,b,ch,b","ch,c,ch,c","ch,c,ch,c","ch,d,ch,d","ch,d,ch,f","ci,1,ci,1","ci,1,ci,1","ci,2,ci,2","ci,2,ci,3","ci,3,ci,3","ci,3,ci,4","ci,4,ci,4","ci,4,ci,5","ci,5,ci,5","ci,5,ci,6","ci,6,ci,7","ci,7,ci,8","ci,8,ci,9","ci,9,ci,9","ci,9,ci,a","ci,a,ci,a","ci,b,ci,b","ci,b,ci,c","ci,c,ci,c","ci,c,ci,d","ci,d,ci,d","ci,e,ci,e","ci,e,ci,f","ci,f,ci,f","cj,1,cj,1","cj,1,cj,1","cj,2,cj,2","cj,2,cj,2","cj,2,cj,3","cj,3,cj,3","cj,4,cj,4","cj,4,cj,4","cj,5,cj,5","cj,5,cj,5","cj,5,cj,6","cj,6,cj,6","cj,6,cj,7","cj,7,cj,7","cj,8,cj,8","cj,8,cj,8","cj,9,cj,9","cj,9,cj,a","cj,a,cj,a","cj,a,cj,b","cj,b,cj,c","cj,c,cj,c","cj,c,cj,d","cj,d,cj,e","cj,e,cj,e","cj,e,cj,f","cj,f,cj,f","ck,1,ck,1","ck,1,ck,1","ck,1,ck,2","ck,2,ck,2","ck,2,ck,3","ck,4,ck,4","ck,4,ck,4","ck,5,ck,5","ck,5,ck,5","ck,6,ck,6","ck,6,ck,6","ck,7,ck,7","ck,7,ck,7","ck,8,ck,8","ck,8,ck,8","ck,9,ck,9","ck,9,ck,9","ck,9,ck,a","ck,a,ck,a","ck,b,ck,b","ck,b,ck,b","ck,b,ck,c","ck,c,ck,c","ck,c,ck,d","ck,d,ck,d","ck,d,ck,e","ck,e,ck,e","ck,f,ck,f","ck,f,ck,f","cl,3,cl,3","cl,3,cl,3","cl,4,cl,4","cl,4,cl,5","cl,5,cl,6","cl,6,cl,7","cl,7,cl,8","cl,8,cl,9","cl,9,cl,a","cl,a,cl,b","cl,b,cl,c","cl,c,cl,c","cl,d,cl,d","cl,d,cl,e","cl,e,cl,f","cl,f,cl,f","cm,1,cm,1","cm,1,cm,2","cm,2,cm,3","cm,3,cm,4","cm,4,cm,5","cm,5,cm,7","cm,7,cm,8","cm,8,cm,b","cm,c,cm,c","cm,d,cm,f","cn,1,cn,2","cn,2,cn,3","cn,4,cn,5","cn,5,cn,5","cn,6,cn,6","cn,6,cn,7","cn,7,cn,8","cn,8,cn,9","cn,9,cn,a","cn,b,cn,b","cn,b,cn,c","cn,c,cn,c","cn,c,cn,d","cn,d,cn,e","cn,e,cn,f","cn,f,cn,f","co,1,co,1","co,2,co,3","co,3,co,4","co,4,co,4","co,5,co,5","co,5,co,6","co,6,co,7","co,7,co,7","co,7,co,8","co,8,co,9","co,9,co,9","co,9,co,a","co,a,co,a","co,b,co,b","co,b,co,c","co,c,co,c","co,c,co,d","co,d,co,e","co,f,co,f","cp,1,cp,1","cp,1,cp,2","cp,2,cp,3","cp,3,cp,3","cp,4,cp,4","cp,4,cp,5","cp,5,cp,5","cp,5,cp,6","cp,6,cp,6","cp,6,cp,7","cp,7,cp,8","cp,8,cp,9","cp,9,cp,9","cp,9,cp,b","cp,b,cp,c","cp,c,cp,c","cp,c,cp,d","cp,d,cp,d","cp,d,cp,e","cp,e,cp,e","cp,e,cp,f","cp,f,cp,f","cq,1,cq,1","cq,1,cq,2","cq,2,cq,2","cq,3,cq,3","cq,3,cq,3","cq,6,cq,6","cq,6,cq,7","cq,7,cq,b","cq,b,cq,c","cq,d,cq,f","cr,1,cr,4","cr,4,cr,7","cr,8,cr,a","cr,b,cr,d","cr,d,cr,f","cs,1,cs,1","cs,1,cs,2","cs,2,cs,3","cs,3,cs,3","cs,3,cs,5","cs,5,cs,6","cs,7,cs,8","cs,8,cs,9","cs,a,cs,a","cs,b,cs,c","cs,c,cs,f","ct,1,ct,2","ct,3,ct,6","ct,6,ct,7","ct,8,ct,9","ct,9,ct,a","ct,a,ct,b","ct,b,ct,c","ct,c,ct,e","ct,e,ct,f","ct,f,ct,f","cu,1,cu,2","cu,2,cu,3","cu,4,cu,4","cu,5,cu,6","cu,6,cu,8","cu,8,cu,9","cu,9,cu,d","cu,d,cu,e","cu,f,cu,f","cv,1,cv,3","cv,3,cv,6","cv,6,cv,7","cv,7,cv,9","cv,9,cv,b","cv,b,cv,d","cv,d,cv,f","cw,1,cw,2","cw,2,cw,4","cw,4,cw,5","cw,5,cw,7","cw,7,cw,8","cw,9,cw,b","cw,b,cw,c","cw,c,cw,e","cw,e,cw,f","cx,1,cx,1","cx,1,cx,2","cx,3,cx,4","cx,4,cx,5","cx,6,cx,7","cx,7,cx,8","cx,8,cx,9","cx,9,cx,a","cx,a,cx,c","cx,c,cx,d","cx,d,cx,f","cy,1,cy,2","cy,3,cy,4","cy,5,cy,5","cy,6,cy,9","cy,a,cy,b","cy,b,cy,d","cy,d,cy,f","cz,1,cz,2","cz,5,cz,5","cz,5,cz,5","cz,5,cz,7","cz,7,cz,8","cz,8,cz,b","cz,b,cz,c","cz,c,cz,f","d0,1,d0,3","d0,3,d0,4","d0,4,d0,6","d0,6,d0,8","d0,8,d0,a","d0,a,d0,b","d0,b,d0,c","d0,c,d0,e","d0,e,d0,f","d1,1,d1,2","d1,2,d1,4","d1,4,d1,4","d1,4,d1,6","d1,6,d1,9","d1,9,d1,b","d1,b,d1,c","d1,c,d1,d","d1,d,d1,f","d2,1,d2,2","d2,3,d2,4","d2,4,d2,8","d2,8,d2,b","d2,b,d2,c","d2,c,d2,d","d2,e,d2,e","d2,e,d2,f","d3,1,d3,4","d3,4,d3,6","d3,6,d3,7","d3,7,d3,a","d3,a,d3,b","d3,b,d3,d","d3,d,d3,f","d4,1,d4,1","d4,2,d4,3","d4,3,d4,5","d4,6,d4,7","d4,7,d4,8","d4,8,d4,a","d4,a,d4,c","d4,c,d4,e","d4,e,d4,f","d5,1,d5,2","d5,3,d5,4","d5,4,d5,5","d5,5,d5,6","d5,6,d5,7","d5,7,d5,9","d5,9,d5,c","d5,c,d5,d","d5,e,d5,f","d6,1,d6,2","d6,2,d6,4","d6,4,d6,6","d6,6,d6,7","d6,8,d6,8","d6,9,d6,c","d6,c,d6,d","d6,d,d6,f","d7,1,d7,4","d7,4,d7,5","d7,5,d7,6","d7,6,d7,7","d7,7,d7,8","d7,8,d7,9","d7,9,d7,a","d7,a,d7,b","d7,c,d7,d","d7,d,d7,e","d7,e,d7,f","d8,1,d8,4","d8,4,d8,5","d8,5,d8,7","d8,7,d8,8","d8,8,d8,a","d8,b,d8,c","d8,c,d8,e","d8,e,d8,f","d9,3,d9,3","d9,3,d9,3","d9,3,d9,4","d9,4,d9,5","d9,5,d9,6","d9,7,d9,8","d9,8,d9,9","d9,9,d9,a","d9,a,d9,c","d9,c,d9,e","d9,e,d9,f","da,1,da,3","da,3,da,4","da,4,da,6","da,6,da,8","da,9,da,b","da,b,da,c","da,d,da,d","da,d,da,e","da,e,da,f","db,1,db,2","db,3,db,4","db,5,db,6","db,6,db,7","db,7,db,9","db,a,db,b","db,b,db,c","db,c,db,d","db,e,db,f","dc,1,dc,3","dc,3,dc,5","dc,5,dc,5","dc,5,dc,7","dc,7,dc,9","dc,9,dc,a","dc,a,dc,b","dc,b,dc,e","dc,e,dc,f","dd,1,dd,3","dd,3,dd,5","dd,5,dd,6","dd,6,dd,7","dd,7,dd,8","dd,9,dd,c","dd,c,dd,e","dd,e,dd,f","de,1,de,2","de,2,de,4","de,5,de,6","de,6,de,9","de,9,de,b","de,b,de,c","de,c,de,e","de,e,de,f","df,3,df,3","df,3,df,3","df,3,df,4","df,4,df,5","df,5,df,7","df,7,df,8","df,9,df,b","df,b,df,c","df,c,df,e","df,e,df,f","dg,1,dg,3","dg,3,dg,4","dg,4,dg,8","dg,8,dg,b","dg,b,dg,f","dh,1,dh,2","dh,3,dh,4","dh,4,dh,6","dh,7,dh,7","dh,8,dh,a","dh,a,dh,c","dh,c,dh,f","di,1,di,3","di,3,di,5","di,6,di,7","di,7,di,9","di,9,di,a","di,a,di,b","di,c,di,d","di,d,di,e","di,e,di,f","dj,1,dj,1","dj,1,dj,2","dj,3,dj,3","dj,3,dj,4","dj,4,dj,5","dj,5,dj,6","dj,6,dj,7","dj,7,dj,8","dj,8,dj,9","dj,9,dj,b","dj,b,dj,d","dj,d,dj,e","dj,e,dj,f","dk,1,dk,4","dk,4,dk,5","dk,5,dk,7","dk,7,dk,a","dk,a,dk,c","dk,c,dk,d","dk,d,dk,f","dl,1,dl,3","dl,3,dl,4","dl,7,dl,7","dl,7,dl,7","dl,7,dl,8","dl,8,dl,9","dl,9,dl,a","dl,a,dl,b","dl,b,dl,b","dl,c,dl,c","dl,d,dl,e","dl,e,dl,f","dm,1,dm,2","dm,2,dm,3","dm,3,dm,5","dm,5,dm,6","dm,6,dm,7","dm,7,dm,8","dm,8,dm,9","dm,9,dm,a","dm,a,dm,c","dm,c,dm,d","dm,d,dm,e","dm,e,dm,f","dn,1,dn,2","dn,3,dn,4","dn,4,dn,5","dn,5,dn,6","dn,6,dn,6","dn,7,dn,7","dn,7,dn,8","dn,9,dn,9","dn,9,dn,a","dn,a,dn,d","dn,d,dn,f","do,1,do,1","do,1,do,3","do,3,do,4","do,4,do,5","do,5,do,6","do,6,do,7","do,7,do,8","do,8,do,9","do,9,do,a","do,a,do,b","do,b,do,c","do,c,do,d","do,d,do,f","do,f,do,f","dp,1,dp,2","dp,2,dp,3","dp,3,dp,4","dp,4,dp,6","dp,6,dp,7","dp,7,dp,8","dp,8,dp,9","dp,9,dp,a","dp,a,dp,b","dp,b,dp,c","dp,c,dp,d","dp,d,dp,e","dp,f,dp,f","dq,1,dq,2","dq,2,dq,2","dq,3,dq,4","dq,5,dq,5","dq,6,dq,7","dq,7,dq,8","dq,8,dq,9","dq,9,dq,a","dq,a,dq,b","dq,b,dq,c","dq,c,dq,e","dq,e,dq,f","dq,f,dq,f","dr,1,dr,1","dr,1,dr,2","dr,2,dr,2","dr,3,dr,3","dr,3,dr,4","dr,4,dr,5","dr,5,dr,6","dr,6,dr,7","dr,7,dr,8","dr,8,dr,9","dr,9,dr,a","dr,a,dr,b","dr,c,dr,d","dr,d,dr,e","dr,e,dr,f","dr,f,dr,f","ds,3,ds,3","ds,3,ds,3","ds,3,ds,4","ds,4,ds,4","ds,4,ds,5","ds,5,ds,6","ds,6,ds,7","ds,7,ds,8","ds,8,ds,8","ds,9,ds,9","ds,9,ds,a","ds,a,ds,a","ds,b,ds,b","ds,b,ds,c","ds,c,ds,d","ds,d,ds,d","ds,e,ds,e","ds,f,ds,f","dt,1,dt,1","dt,1,dt,2","dt,2,dt,2","dt,3,dt,3","dt,3,dt,4","dt,4,dt,4","dt,4,dt,5","dt,5,dt,5","dt,5,dt,6","dt,6,dt,6","dt,6,dt,7","dt,7,dt,8","dt,8,dt,9","dt,9,dt,a","dt,a,dt,a","dt,b,dt,b","dt,b,dt,c","dt,c,dt,c","dt,c,dt,e","dt,e,dt,e","dt,f,dt,f","du,1,du,1","du,1,du,2","du,2,du,3","du,3,du,3","du,4,du,4","du,4,du,4","du,5,du,5","du,5,du,6","du,6,du,7","du,7,du,7","du,8,du,8","du,8,du,9","du,9,du,9","du,9,du,a","du,a,du,b","du,b,du,c","du,c,du,d","du,d,du,e","du,e,du,f","du,f,du,f","dv,3,dv,3","dv,3,dv,3","dv,3,dv,4","dv,4,dv,5","dv,5,dv,6","dv,7,dv,8","dv,8,dv,8","dv,8,dv,9","dv,9,dv,a","dv,a,dv,c","dv,c,dv,d","dv,d,dv,e","dv,e,dv,f","dw,1,dw,2","dw,2,dw,3","dw,3,dw,5","dw,5,dw,7","dw,8,dw,9","dw,9,dw,a","dw,b,dw,b","dw,c,dw,e","dw,e,dw,f","dx,1,dx,3","dx,3,dx,4","dx,4,dx,6","dx,6,dx,7","dx,7,dx,8","dx,9,dx,a","dx,a,dx,b","dx,b,dx,c","dx,c,dx,e","dx,e,dx,f","dy,1,dy,1","dy,2,dy,3","dy,3,dy,4","dy,5,dy,5","dy,6,dy,6","dy,9,dy,9","dy,9,dy,9","dy,9,dy,b","dy,b,dy,e","dy,e,dy,f","dz,1,dz,1","dz,1,dz,3","dz,3,dz,5","dz,5,dz,7","dz,7,dz,9","dz,9,dz,b","dz,b,dz,d","dz,d,dz,e","dz,f,dz,f","e0,1,e0,5","e0,5,e0,7","e0,7,e0,a","e0,a,e0,c","e0,c,e0,d","e0,d,e0,f","e1,1,e1,3","e1,3,e1,4","e1,4,e1,5","e1,5,e1,7","e1,7,e1,9","e1,9,e1,c","e1,c,e1,d","e1,e,e1,f","e2,1,e2,3","e2,3,e2,5","e2,5,e2,6","e2,7,e2,8","e2,8,e2,a","e2,b,e2,c","e2,d,e2,f","e3,3,e3,3","e3,3,e3,5","e3,5,e3,6","e3,7,e3,a","e3,a,e3,a","e3,a,e3,a","e3,b,e3,b","e3,c,e3,c","e3,c,e3,d","e3,d,e3,e","e3,f,e3,f","e4,1,e4,3","e4,3,e4,4","e4,4,e4,5","e4,5,e4,9","e4,9,e4,a","e4,a,e4,c","e4,c,e4,e","e4,e,e4,f","e5,1,e5,3","e5,4,e5,5","e5,5,e5,6","e5,6,e5,7","e5,7,e5,8","e5,8,e5,a","e5,a,e5,b","e5,c,e5,d","e5,d,e5,e","e5,e,e5,f","e6,1,e6,2","e6,2,e6,3","e6,3,e6,6","e6,6,e6,7","e6,7,e6,8","e6,8,e6,a","e6,a,e6,b","e6,b,e6,c","e6,c,e6,f","e7,3,e7,3","e7,3,e7,4","e7,5,e7,5","e7,5,e7,7","e7,7,e7,9","e7,9,e7,c","e7,c,e7,d","e7,d,e7,e","e7,e,e7,f","e8,1,e8,3","e8,3,e8,7","e8,7,e8,9","e8,9,e8,a","e8,a,e8,c","e8,c,e8,f","e9,1,e9,3","e9,3,e9,6","e9,6,e9,8","e9,8,e9,9","e9,9,e9,c","e9,c,e9,d","e9,d,e9,e","e9,e,e9,f","ea,1,ea,2","ea,3,ea,7","ea,7,ea,a","ea,b,ea,e","ea,e,ea,f","eb,1,eb,6","eb,9,eb,a","eb,a,eb,c","eb,c,eb,e","eb,e,eb,f","ec,1,ec,2","ec,2,ec,3","ec,4,ec,6","ec,7,ec,7","ec,7,ec,a","ec,b,ec,c","ec,c,ec,f","ed,1,ed,4","ed,4,ed,6","ed,6,ed,8","ed,9,ed,b","ed,b,ed,c","ed,c,ed,e","ed,e,ed,f","ee,3,ee,3","ee,3,ee,4","ee,4,ee,5","ee,5,ee,6","ee,6,ee,6","ee,7,ee,8","ee,8,ee,9","ee,9,ee,a","ee,a,ee,b","ee,b,ee,b","ee,b,ee,c","ee,c,ee,d","ee,d,ee,d","ee,e,ee,e","ee,f,ee,f","ef,1,ef,2","ef,2,ef,3","ef,3,ef,3","ef,3,ef,4","ef,4,ef,5","ef,5,ef,5","ef,5,ef,6","ef,7,ef,7","ef,7,ef,7","ef,8,ef,8","ef,8,ef,9","ef,9,ef,a","ef,a,ef,b","ef,b,ef,b","ef,b,ef,c","ef,c,ef,d","ef,d,ef,d","ef,e,ef,e","ef,e,ef,f","ef,f,ef,f","eg,1,eg,2","eg,2,eg,3","eg,3,eg,5","eg,5,eg,6","eg,6,eg,7","eg,7,eg,7","eg,8,eg,8","eg,8,eg,9","eg,9,eg,a","eg,a,eg,b","eg,e,eg,e","eg,e,eg,e","eg,e,eg,e","eg,f,eg,f","eg,f,eg,f","eg,f,eg,f","eh,1,eh,1","eh,1,eh,1","eh,1,eh,2","eh,2,eh,2","eh,2,eh,2","eh,2,eh,3","eh,3,eh,3","eh,3,eh,4","eh,4,eh,4","eh,5,eh,5","eh,6,eh,6","eh,6,eh,6","eh,7,eh,7","eh,7,eh,8","eh,8,eh,8","eh,8,eh,9","eh,9,eh,a","eh,a,eh,a","eh,a,eh,b","eh,b,eh,c","eh,c,eh,c","eh,d,eh,d","eh,e,eh,e","eh,f,eh,f","ei,1,ei,1","ei,1,ei,2","ei,2,ei,2","ei,2,ei,3","ei,3,ei,3","ei,3,ei,4","ei,4,ei,5","ei,5,ei,6","ei,6,ei,6","ei,6,ei,7","ei,7,ei,8","ei,8,ei,8","ei,9,ei,9","ei,9,ei,a","ei,a,ei,b","ei,b,ei,c","ei,c,ei,c","ei,c,ei,d","ei,d,ei,e","ei,e,ei,e","ei,f,ei,f","ej,1,ej,2","ej,2,ej,2","ej,2,ej,3","ej,3,ej,3","ej,3,ej,4","ej,4,ej,5","ej,5,ej,5","ej,6,ej,7","ej,7,ej,7","ej,a,ej,a","ej,a,ej,a","ej,a,ej,a","ej,a,ej,b","ej,b,ej,b","ej,b,ej,b","ej,b,ej,c","ej,c,ej,c","ej,c,ej,d","ej,d,ej,d","ej,d,ej,d","ej,e,ej,e","ej,e,ej,f","ej,f,ej,f","ek,1,ek,1","ek,1,ek,2","ek,3,ek,3","ek,3,ek,4","ek,4,ek,5","ek,5,ek,6","ek,6,ek,8","ek,8,ek,8","ek,9,ek,9","ek,9,ek,a","ek,a,ek,b","ek,b,ek,b","ek,c,ek,c","ek,c,ek,d","ek,d,ek,e","ek,e,ek,f","ek,f,ek,f","el,1,el,1","el,1,el,2","el,2,el,3","el,3,el,3","el,4,el,4","el,4,el,5","el,5,el,6","el,7,el,7","el,7,el,8","el,8,el,8","el,8,el,9","el,9,el,a","el,a,el,b","el,b,el,c","el,c,el,c","el,d,el,e","el,e,el,f","el,f,el,f","em,3,em,3","em,3,em,3","em,3,em,4","em,4,em,4","em,4,em,4","em,4,em,5","em,5,em,5","em,5,em,5","em,5,em,6","em,6,em,6","em,6,em,7","em,7,em,7","em,7,em,7","em,8,em,8","em,8,em,8","em,8,em,9","em,9,em,9","em,9,em,a","em,a,em,a","em,a,em,a","em,b,em,b","em,b,em,b","em,b,em,d","em,d,em,e","em,e,em,e","em,e,em,f","en,1,en,1","en,2,en,3","en,3,en,4","en,4,en,5","en,5,en,7","en,7,en,a","en,a,en,a","en,a,en,a","en,b,en,b","en,b,en,c","en,c,en,c","en,c,en,c","en,d,en,d","en,d,en,d","en,e,en,e","en,e,en,e","en,f,en,f","en,f,en,f","eo,1,eo,1","eo,1,eo,1","eo,2,eo,2","eo,2,eo,2","eo,2,eo,3","eo,3,eo,3","eo,3,eo,4","eo,4,eo,4","eo,5,eo,5","eo,5,eo,5","eo,5,eo,6","eo,6,eo,6","eo,6,eo,6","eo,7,eo,7","eo,7,eo,8","eo,8,eo,8","eo,8,eo,8","eo,9,eo,9","eo,c,eo,c","eo,c,eo,d","eo,d,eo,d","eo,e,eo,e","eo,e,eo,f","eo,f,eo,f","ep,1,ep,1","ep,2,ep,2","ep,2,ep,3","ep,3,ep,4","ep,4,ep,4","ep,5,ep,5","ep,6,ep,6","ep,6,ep,7","ep,7,ep,7","ep,7,ep,8","ep,8,ep,8","ep,9,ep,9","ep,9,ep,a","ep,a,ep,b","ep,b,ep,b","ep,b,ep,c","ep,c,ep,c","ep,c,ep,d","ep,d,ep,e","ep,e,ep,e","ep,f,ep,f","eq,1,eq,1","eq,1,eq,2","eq,2,eq,2","eq,2,eq,3","eq,3,eq,4","eq,4,eq,4","eq,4,eq,5","eq,5,eq,6","eq,6,eq,7","eq,7,eq,8","eq,8,eq,8","eq,8,eq,9","eq,9,eq,9","eq,a,eq,a","eq,a,eq,b","eq,b,eq,c","eq,c,eq,c","eq,c,eq,d","eq,d,eq,d","eq,e,eq,e","eq,e,eq,f","eq,f,eq,f","er,1,er,1","er,1,er,2","er,2,er,2","er,3,er,3","er,3,er,4","er,4,er,4","er,7,er,7","er,7,er,7","er,7,er,7","er,7,er,7","er,8,er,8","er,8,er,8","er,9,er,9","er,9,er,9","er,a,er,a","er,a,er,b","er,b,er,b","er,c,er,c","er,c,er,c","er,d,er,d","er,d,er,e","er,e,er,e","er,e,er,f","er,f,er,f","es,1,es,1","es,1,es,1","es,1,es,2","es,2,es,2","es,2,es,3","es,3,es,3","es,4,es,4","es,4,es,4","es,4,es,5","es,5,es,5","es,6,es,6","es,6,es,7","es,7,es,7","es,7,es,8","es,8,es,a","es,a,es,a","es,a,es,b","es,b,es,c","es,c,es,c","es,d,es,d","es,d,es,e","es,e,es,e","es,f,es,f","et,1,et,1","et,1,et,2","et,2,et,2","et,2,et,3","et,3,et,3","et,3,et,4","et,4,et,4","et,4,et,4","et,5,et,5","et,5,et,5","et,5,et,6","et,6,et,6","et,6,et,7","et,7,et,8","et,8,et,9","et,9,et,9","et,9,et,a","et,a,et,a","et,b,et,b","et,b,et,c","et,c,et,c","et,c,et,d","et,d,et,d","et,d,et,d","et,e,et,e","et,e,et,e","et,f,et,f","et,f,et,f","eu,1,eu,1","eu,1,eu,1","eu,2,eu,2","eu,2,eu,3","eu,3,eu,3","eu,3,eu,4","eu,4,eu,5","eu,5,eu,5","eu,6,eu,6","eu,9,eu,9","eu,9,eu,9","eu,9,eu,9","eu,a,eu,a","eu,a,eu,a","eu,a,eu,b","eu,b,eu,b","eu,b,eu,c","eu,c,eu,d","eu,d,eu,d","eu,d,eu,d","eu,e,eu,e","eu,e,eu,e","eu,e,eu,e","eu,f,eu,f","eu,f,eu,f","ev,1,ev,1","ev,1,ev,2","ev,2,ev,2","ev,2,ev,3","ev,3,ev,3","ev,3,ev,3","ev,3,ev,4","ev,4,ev,4","ev,4,ev,5","ev,5,ev,5","ev,5,ev,6","ev,6,ev,6","ev,6,ev,6","ev,6,ev,7","ev,7,ev,7","ev,7,ev,7","ev,7,ev,8","ev,8,ev,8","ev,8,ev,8","ev,9,ev,9","ev,9,ev,9","ev,9,ev,9","ev,9,ev,a","ev,a,ev,a","ev,a,ev,b","ev,b,ev,b","ev,b,ev,b","ev,c,ev,c","ev,c,ev,c","ev,c,ev,d","ev,d,ev,e","ev,e,ev,e","ev,e,ev,f","ev,f,ev,f","ew,1,ew,1","ew,1,ew,1","ew,2,ew,2","ew,2,ew,2","ew,2,ew,3","ew,3,ew,3","ew,3,ew,4","ew,4,ew,4","ew,4,ew,5","ew,5,ew,5","ew,6,ew,6","ew,6,ew,7","ew,7,ew,8","ew,8,ew,8","ew,8,ew,9","ew,9,ew,9","ew,9,ew,a","ew,a,ew,a","ew,a,ew,b","ew,b,ew,c","ew,c,ew,c","ew,c,ew,d","ew,d,ew,e","ew,e,ew,e","ew,e,ew,f","ew,f,ew,f","ex,1,ex,1","ex,1,ex,1","ex,1,ex,2","ex,2,ex,2","ex,2,ex,3","ex,3,ex,3","ex,3,ex,4","ex,4,ex,4","ex,4,ex,5","ex,5,ex,5","ex,6,ex,6","ex,6,ex,6","ex,7,ex,7","ex,7,ex,8","ex,8,ex,8","ex,8,ex,9","ex,9,ex,9","ex,9,ex,9","ex,a,ex,a","ex,a,ex,a","ex,d,ex,d","ex,d,ex,e","ex,e,ex,f","ey,1,ey,4","ey,4,ey,4","ey,5,ey,6","ey,6,ey,7","ey,8,ey,9","ey,9,ey,b","ey,b,ey,e","ey,e,ey,f","ez,1,ez,3","ez,3,ez,6","ez,6,ez,8","ez,8,ez,a","ez,a,ez,d","ez,d,ez,e","ez,e,ez,f","f0,1,f0,3","f0,3,f0,7","f0,8,f0,a","f0,a,f0,c","f0,c,f0,e","f0,e,f0,f","f1,1,f1,4","f1,4,f1,6","f1,6,f1,b","f1,b,f1,d","f1,d,f1,f","f2,3,f2,4","f2,4,f2,7","f2,7,f2,9","f2,9,f2,c","f2,c,f2,e","f2,e,f2,f","f3,1,f3,4","f3,4,f3,8","f3,8,f3,a","f3,a,f3,c","f3,c,f3,f","f4,1,f4,3","f4,3,f4,5","f4,5,f4,7","f4,7,f4,8","f4,8,f4,9","f4,9,f4,a","f4,a,f4,c","f4,c,f4,e","f4,e,f4,f","f4,f,f4,f","f5,1,f5,6","f5,9,f5,a","f5,a,f5,e","f5,e,f5,f","f6,1,f6,2","f6,2,f6,3","f6,3,f6,6","f6,6,f6,9","f6,a,f6,c","f6,c,f6,f","f7,1,f7,3","f7,3,f7,6","f7,7,f7,8","f7,8,f7,a","f7,a,f7,c","f7,c,f7,e","f7,e,f7,f","f8,1,f8,2","f8,2,f8,4","f8,4,f8,5","f8,6,f8,7","f8,7,f8,9","f8,a,f8,b","f8,b,f8,d","f8,d,f8,f","f9,3,f9,7","f9,7,f9,8","f9,9,f9,a","f9,a,f9,e","f9,e,f9,f","fa,1,fa,2","fa,2,fa,3","fa,4,fa,5","fa,6,fa,8","fa,8,fa,d","fa,d,fa,f","fb,1,fb,4","fb,5,fb,6","fb,9,fb,9","fb,a,fb,a","fb,b,fb,b","fb,b,fb,d","fb,d,fb,f","fc,1,fc,3","fc,3,fc,4","fc,5,fc,6","fc,6,fc,7","fc,7,fc,8","fc,8,fc,9","fc,a,fc,b","fc,b,fc,c","fc,c,fc,f","fd,3,fd,4","fd,4,fd,6","fd,6,fd,7","fd,7,fd,8","fd,8,fd,a","fd,b,fd,c","fd,c,fd,d","fd,d,fd,f","fe,1,fe,2","fe,3,fe,4","fe,5,fe,6","fe,9,fe,a","fe,a,fe,c","fe,c,fe,d","fe,d,fe,f","ff,1,ff,2","ff,3,ff,4","ff,5,ff,7","ff,7,ff,9","ff,a,ff,c","ff,c,ff,e","ff,e,ff,f","fg,3,fg,4","fg,4,fg,5","fg,5,fg,6","fg,6,fg,7","fg,8,fg,9","fg,9,fg,a","fg,a,fg,c","fg,c,fg,d","fg,d,fg,f","fh,1,fh,2","fh,3,fh,4","fh,4,fh,6","fh,6,fh,7","fh,7,fh,9","fh,9,fh,b","fh,b,fh,d","fh,d,fh,f","fh,f,fh,f","fi,3,fi,6","fi,7,fi,9","fi,a,fi,b","fi,b,fi,e","fi,e,fi,f","fj,1,fj,4","fj,4,fj,6","fj,6,fj,8","fj,8,fj,8","fj,8,fj,a","fj,a,fj,d","fj,d,fj,f","fk,3,fk,4","fk,4,fk,5","fk,5,fk,7","fk,7,fk,a","fk,a,fk,c","fk,c,fk,e","fk,e,fk,f","fl,1,fl,5","fl,6,fl,7","fl,7,fl,a","fl,b,fl,d","fl,d,fl,f","fm,3,fm,3","fm,3,fm,4","fm,5,fm,6","fm,6,fm,7","fm,7,fm,9","fm,9,fm,9","fm,a,fm,a","fm,a,fm,b","fm,c,fm,d","fm,d,fm,e","fm,e,fm,e","fm,e,fm,f","fn,1,fn,1","fn,1,fn,2","fn,2,fn,3","fn,4,fn,4","fn,5,fn,6","fn,6,fn,6","fn,7,fn,8","fn,8,fn,9","fn,9,fn,a","fn,a,fn,c","fn,c,fn,d","fn,d,fn,e","fn,e,fn,f","fn,f,fn,f","fo,1,fo,2","fo,2,fo,3","fo,3,fo,4","fo,5,fo,5","fo,8,fo,8","fo,8,fo,8","fo,8,fo,9","fo,9,fo,9","fo,9,fo,a","fo,a,fo,a","fo,a,fo,b","fo,b,fo,b","fo,c,fo,c","fo,c,fo,c","fo,d,fo,d","fo,d,fo,d","fo,e,fo,e","fo,e,fo,e","fo,e,fo,f","fo,f,fo,f","fp,1,fp,1","fp,1,fp,2","fp,2,fp,2","fp,2,fp,3","fp,3,fp,3","fp,3,fp,4","fp,4,fp,4","fp,4,fp,5","fp,5,fp,5","fp,5,fp,6","fp,6,fp,6","fp,6,fp,7","fp,7,fp,7","fp,7,fp,8","fp,8,fp,8","fp,8,fp,9","fp,9,fp,a","fp,a,fp,a","fp,b,fp,b","fp,b,fp,b","fp,b,fp,c","fp,c,fp,c","fp,c,fp,d","fp,d,fp,e","fp,e,fp,e","fp,e,fp,f","fq,1,fq,2","fq,2,fq,3","fq,3,fq,3","fq,3,fq,4","fq,4,fq,4","fq,5,fq,6","fq,6,fq,7","fq,7,fq,7","fq,8,fq,9","fq,9,fq,9","fq,c,fq,c","fq,c,fq,c","fq,c,fq,c","fq,c,fq,d","fq,d,fq,d","fq,d,fq,e","fq,e,fq,f","fq,f,fq,f","fr,1,fr,1","fr,1,fr,2","fr,2,fr,3","fr,3,fr,3","fr,3,fr,4","fr,4,fr,5","fr,5,fr,5","fr,5,fr,6","fr,6,fr,7","fr,7,fr,7","fr,7,fr,8","fr,8,fr,9","fr,9,fr,9","fr,9,fr,9","fr,9,fr,a","fr,a,fr,a","fr,b,fr,b","fr,b,fr,c","fr,c,fr,c","fr,c,fr,c","fr,c,fr,d","fr,d,fr,d","fr,d,fr,d","fr,d,fr,e","fr,e,fr,e","fr,f,fr,f","fr,f,fr,f","fs,1,fs,1","fs,1,fs,1","fs,1,fs,2","fs,2,fs,2","fs,2,fs,2","fs,2,fs,3","fs,3,fs,3","fs,4,fs,4","fs,4,fs,4","fs,5,fs,5","fs,5,fs,5","fs,5,fs,6","fs,6,fs,6","fs,6,fs,7","fs,7,fs,7","fs,8,fs,8","fs,8,fs,8","fs,b,fs,b","fs,b,fs,b","fs,c,fs,c","fs,c,fs,d","fs,d,fs,d","fs,e,fs,e","fs,e,fs,e","fs,e,fs,f","fs,f,fs,f","fs,f,fs,f","ft,1,ft,1","ft,2,ft,2","ft,2,ft,2","ft,2,ft,3","ft,3,ft,3","ft,3,ft,3","ft,3,ft,4","ft,4,ft,4","ft,4,ft,4","ft,4,ft,5","ft,5,ft,5","ft,5,ft,5","ft,5,ft,6","ft,6,ft,6","ft,6,ft,7","ft,7,ft,7","ft,7,ft,8","ft,8,ft,8","ft,8,ft,9","ft,9,ft,a","ft,a,ft,a","ft,a,ft,b","ft,b,ft,b","ft,c,ft,c","ft,c,ft,c","ft,d,ft,d","ft,d,ft,e","ft,e,ft,e","ft,e,ft,f","ft,f,ft,f","fu,1,fu,1","fu,1,fu,2","fu,2,fu,3","fu,4,fu,4","fu,7,fu,8","fu,8,fu,8","fu,8,fu,9","fu,9,fu,a","fu,b,fu,b","fu,b,fu,c","fu,c,fu,d","fu,e,fu,e","fu,e,fu,f","fu,f,fu,f","fv,1,fv,1","fv,1,fv,2","fv,2,fv,2","fv,3,fv,3","fv,3,fv,4","fv,4,fv,4","fv,5,fv,5","fv,5,fv,6","fv,6,fv,6","fv,6,fv,7","fv,7,fv,8","fv,8,fv,8","fv,8,fv,a","fv,a,fv,a","fv,b,fv,c","fv,c,fv,d","fv,d,fv,e","fv,e,fv,f","fw,3,fw,4","fw,4,fw,4","fw,5,fw,5","fw,5,fw,6","fw,6,fw,7","fw,7,fw,8","fw,8,fw,9","fw,9,fw,a","fw,a,fw,b","fw,b,fw,c","fw,c,fw,d","fw,d,fw,e","fw,e,fw,f","fx,1,fx,2","fx,2,fx,2","fx,3,fx,3","fx,3,fx,4","fx,4,fx,5","fx,5,fx,6","fx,6,fx,7","fx,7,fx,7","fx,7,fx,8","fx,8,fx,a","fx,a,fx,b","fx,b,fx,c","fx,c,fx,d","fx,d,fx,e","fx,e,fx,f","fy,3,fy,3","fy,3,fy,3","fy,3,fy,3","fy,4,fy,4","fy,4,fy,5","fy,5,fy,5","fy,5,fy,6","fy,6,fy,6","fy,7,fy,7","fy,7,fy,8","fy,8,fy,9","fy,9,fy,9","fy,a,fy,a","fy,a,fy,b","fy,b,fy,c","fy,c,fy,d","fy,d,fy,e","fy,e,fy,e","fy,f,fy,f","fz,1,fz,7","fz,a,fz,a","fz,a,fz,a","fz,a,fz,a","fz,a,fz,a","fz,b,fz,b","fz,b,fz,b","fz,b,fz,b","fz,b,fz,c","fz,c,fz,c","fz,c,fz,c","fz,d,fz,d","fz,d,fz,d","fz,d,fz,e","fz,e,fz,e","fz,e,fz,e","fz,e,fz,f","fz,f,fz,f","fz,f,fz,f","g0,1,g0,1","g0,1,g0,1","g0,1,g0,1","g0,1,g0,1","g0,2,g0,2","g0,2,g0,2","g0,2,g0,3","g0,3,g0,3","g0,3,g0,3","g0,4,g0,4","g0,4,g0,4","g0,4,g0,4","g0,4,g0,a","g0,a,g0,a","g0,a,g0,a","g0,a,g0,a","g0,a,g0,b","g0,b,g0,b","g0,b,g0,b","g0,c,g0,c","g0,c,g0,c","g0,c,g0,d","g0,d,g0,d","g0,d,g0,d","g0,d,g0,e","g0,e,g0,e","g0,e,g0,f","g0,f,g0,f","g0,f,g0,f","g1,1,g1,1","g1,1,g1,2","g1,2,g1,2","g1,2,g1,2","g1,3,g1,3","g1,3,g1,4","g1,4,g1,4","g1,4,g1,4","g1,4,g1,5","g1,8,g1,8","g1,8,g1,8","g1,8,g1,9","g1,9,g1,9","g1,9,g1,a","g1,a,g1,a","g1,a,g1,b","g1,b,g1,b","g1,b,g1,b","g1,b,g1,c","g1,c,g1,c","g1,c,g1,c","g1,c,g1,d","g1,d,g1,d","g1,e,g1,e","g1,e,g1,e","g1,e,g1,f","g1,f,g1,f","g1,f,g1,f","g2,1,g2,1","g2,1,g2,1","g2,1,g2,2","g2,2,g2,2","g2,2,g2,2","g2,2,g2,3","g2,3,g2,3","g2,3,g2,3","g2,3,g2,4","g2,4,g2,4","g2,4,g2,4","g2,5,g2,5","g2,5,g2,5","g2,5,g2,6","g2,6,g2,6","g2,6,g2,6","g2,6,g2,7","g2,7,g2,7","g2,8,g2,8","g2,8,g2,9","g2,9,g2,9","g2,c,g2,c","g2,c,g2,d","g2,d,g2,e","g2,e,g2,f","g2,f,g2,f","g3,1,g3,1","g3,1,g3,2","g3,2,g3,3","g3,3,g3,4","g3,4,g3,4","g3,4,g3,5","g3,5,g3,6","g3,6,g3,7","g3,7,g3,7","g3,8,g3,8","g3,8,g3,9","g3,9,g3,9","g3,9,g3,a","g3,a,g3,b","g3,b,g3,b","g3,b,g3,d","g3,d,g3,d","g3,e,g3,e","g3,e,g3,f","g3,f,g3,f","g4,1,g4,1","g4,1,g4,2","g4,2,g4,3","g4,3,g4,4","g4,4,g4,5","g4,5,g4,6","g4,9,g4,9","g4,9,g4,9","g4,9,g4,9","g4,a,g4,a","g4,a,g4,a","g4,a,g4,a","g4,a,g4,b","g4,b,g4,b","g4,b,g4,b","g4,c,g4,c","g4,c,g4,c","g4,c,g4,c","g4,d,g4,d","g4,d,g4,d","g4,d,g4,e","g4,e,g4,e","g4,e,g4,e","g4,f,g4,f","g4,f,g4,f","g5,1,g5,1","g5,1,g5,1","g5,1,g5,2","g5,2,g5,2","g5,2,g5,2","g5,3,g5,3","g5,3,g5,3","g5,3,g5,4","g5,4,g5,4","g5,5,g5,5","g5,5,g5,6","g5,6,g5,6","g5,6,g5,7","g5,7,g5,7","g5,7,g5,7","g5,8,g5,8","g5,8,g5,8","g5,8,g5,9","g5,9,g5,9","g5,9,g5,a","g5,a,g5,a","g5,a,g5,b","g5,b,g5,b","g5,b,g5,c","g5,c,g5,c","g5,c,g5,d","g5,d,g5,d","g5,d,g5,e","g5,e,g5,e","g5,f,g5,f","g5,f,g5,f","g6,3,g6,3","g6,3,g6,3","g6,3,g6,3","g6,4,g6,4","g6,4,g6,4","g6,4,g6,4","g6,5,g6,5","g6,5,g6,5","g6,5,g6,5","g6,6,g6,6","g6,6,g6,6","g6,6,g6,7","g6,7,g6,7","g6,7,g6,8","g6,8,g6,8","g6,8,g6,9","g6,9,g6,9","g6,9,g6,a","g6,a,g6,a","g6,a,g6,b","g6,b,g6,b","g6,b,g6,c","g6,c,g6,c","g6,c,g6,d","g6,d,g6,d","g6,d,g6,d","g6,d,g6,e","g6,e,g6,e","g6,e,g6,f","g6,f,g6,f","g7,1,g7,1","g7,1,g7,1","g7,1,g7,1","g7,1,g7,2","g7,2,g7,2","g7,2,g7,3","g7,3,g7,4","g7,4,g7,5","g7,5,g7,6","g7,6,g7,7","g7,a,g7,a","g7,a,g7,a","g7,a,g7,a","g7,b,g7,b","g7,b,g7,b","g7,b,g7,b","g7,c,g7,c","g7,c,g7,c","g7,c,g7,c","g7,d,g7,d","g7,d,g7,d","g7,d,g7,e","g7,e,g7,e","g7,e,g7,e","g7,f,g7,f","g7,f,g7,f","g8,1,g8,1","g8,1,g8,1","g8,2,g8,2","g8,2,g8,2","g8,3,g8,3","g8,3,g8,3","g8,3,g8,3","g8,4,g8,4","g8,4,g8,4","g8,5,g8,5","g8,5,g8,6","g8,6,g8,6","g8,6,g8,7","g8,7,g8,7","g8,7,g8,8","g8,8,g8,8","g8,8,g8,8","g8,9,g8,9","g8,9,g8,9","g8,a,g8,a","g8,a,g8,a","g8,a,g8,b","g8,b,g8,b","g8,b,g8,c","g8,c,g8,c","g8,d,g8,d","g8,d,g8,e","g8,e,g8,e","g8,e,g8,e","g8,f,g8,f","g9,3,g9,3","g9,3,g9,3","g9,3,g9,3","g9,3,g9,4","g9,4,g9,4","g9,4,g9,4","g9,4,g9,5","g9,5,g9,5","g9,5,g9,5","g9,5,g9,5","g9,6,g9,6","g9,6,g9,6","g9,6,g9,6","g9,6,g9,7","g9,7,g9,7","g9,7,g9,7","g9,7,g9,7","g9,7,g9,8","g9,8,g9,8","g9,8,g9,8","g9,9,g9,9","g9,9,g9,9","g9,9,g9,9","g9,a,g9,a","g9,a,g9,a","g9,a,g9,b","g9,b,g9,b","g9,b,g9,b","g9,b,g9,b","g9,c,g9,c","g9,c,g9,c","g9,c,g9,c","g9,c,g9,d","g9,d,g9,d","g9,d,g9,d","g9,d,g9,e","g9,e,g9,e","g9,e,g9,f","g9,f,g9,f","g9,f,g9,f","ga,1,ga,1","ga,1,ga,1","ga,4,ga,4","ga,4,ga,4","ga,4,ga,5","ga,5,ga,5","ga,5,ga,5","ga,6,ga,6","ga,6,ga,6","ga,6,ga,7","ga,7,ga,7","ga,7,ga,7","ga,8,ga,8","ga,8,ga,8","ga,8,ga,9","ga,9,ga,9","ga,9,ga,9","ga,a,ga,a","ga,a,ga,a","ga,a,ga,a","ga,b,ga,b","ga,b,ga,b","ga,b,ga,c","ga,c,ga,c","ga,c,ga,c","ga,d,ga,d","ga,d,ga,d","ga,e,ga,e","ga,e,ga,e","ga,e,ga,f","ga,f,ga,f","gb,3,gb,3","gb,3,gb,3","gb,3,gb,4","gb,4,gb,4","gb,4,gb,5","gb,5,gb,5","gb,5,gb,6","gb,6,gb,6","gb,7,gb,7","gb,7,gb,7","gb,7,gb,8","gb,8,gb,8","gb,8,gb,8","gb,8,gb,9","gb,9,gb,9","gb,9,gb,a","gb,a,gb,a","gb,a,gb,b","gb,b,gb,b","gb,e,gb,e","gb,e,gb,e","gb,f,gb,f","gb,f,gb,f","gc,1,gc,1","gc,1,gc,1","gc,1,gc,2","gc,2,gc,2","gc,2,gc,2","gc,3,gc,3","gc,3,gc,3","gc,3,gc,4","gc,4,gc,4","gc,5,gc,5","gc,5,gc,6","gc,6,gc,6","gc,6,gc,7","gc,7,gc,7","gc,8,gc,8","gc,8,gc,8","gc,8,gc,8","gc,9,gc,9","gc,9,gc,9","gc,9,gc,a","gc,a,gc,a","gc,a,gc,b","gc,b,gc,c","gc,c,gc,c","gc,c,gc,d","gc,d,gc,d","gc,e,gc,e","gc,e,gc,f","gc,f,gc,f","gd,1,gd,1","gd,1,gd,2","gd,2,gd,2","gd,5,gd,5","gd,5,gd,5","gd,5,gd,5","gd,6,gd,6","gd,6,gd,6","gd,6,gd,7","gd,7,gd,8","gd,8,gd,8","gd,8,gd,9","gd,9,gd,9","gd,9,gd,a","gd,a,gd,a","gd,a,gd,a","gd,b,gd,b","gd,b,gd,b","gd,b,gd,c","gd,c,gd,c","gd,c,gd,c","gd,d,gd,d","gd,d,gd,d","gd,d,gd,e","gd,e,gd,e","gd,f,gd,f","gd,f,gd,f","ge,1,ge,1","ge,4,ge,4","ge,4,ge,4","ge,4,ge,4","ge,5,ge,5","ge,5,ge,5","ge,5,ge,6","ge,6,ge,6","ge,6,ge,7","ge,7,ge,8","ge,8,ge,a","ge,a,ge,b","ge,b,ge,c","ge,c,ge,c","ge,c,ge,c","ge,d,ge,d","ge,d,ge,d","ge,d,ge,e","ge,e,ge,e","ge,e,ge,e","ge,e,ge,f","ge,f,ge,f","ge,f,ge,f","gf,3,gf,3","gf,3,gf,3","gf,3,gf,3","gf,4,gf,4","gf,4,gf,4","gf,5,gf,5","gf,5,gf,5","gf,5,gf,6","gf,6,gf,6","gf,6,gf,7","gf,7,gf,7","gf,7,gf,7","gf,8,gf,8","gf,8,gf,8","gf,8,gf,8","gf,9,gf,9","gf,9,gf,9","gf,c,gf,c","gf,c,gf,c","gf,c,gf,d","gf,d,gf,d","gf,d,gf,d","gf,e,gf,e","gf,e,gf,e","gf,f,gf,f","gf,f,gf,f","gf,f,gf,f","gg,1,gg,1","gg,1,gg,1","gg,1,gg,2","gg,2,gg,2","gg,2,gg,2","gg,3,gg,3","gg,3,gg,3","gg,3,gg,4","gg,4,gg,4","gg,7,gg,7","gg,7,gg,7","gg,7,gg,8","gg,8,gg,8","gg,8,gg,8","gg,8,gg,9","gg,9,gg,9","gg,9,gg,a","gg,a,gg,a","gg,a,gg,a","gg,a,gg,b","gg,b,gg,b","gg,b,gg,b","gg,b,gg,c","gg,c,gg,c","gg,c,gg,c","gg,c,gg,d","gg,d,gg,d","gg,d,gg,e","gg,e,gg,e","gg,f,gg,f","gg,f,gg,f","gh,1,gh,1","gh,1,gh,1","gh,2,gh,2","gh,2,gh,2","gh,5,gh,5","gh,5,gh,5","gh,5,gh,5","gh,5,gh,5","gh,6,gh,6","gh,6,gh,6","gh,7,gh,7","gh,7,gh,7","gh,7,gh,8","gh,8,gh,8","gh,8,gh,9","gh,9,gh,9","gh,9,gh,a","gh,a,gh,a","gh,a,gh,b","gh,b,gh,c","gh,c,gh,d","gh,d,gh,d","gh,d,gh,e","gh,e,gh,e","gh,e,gh,f","gh,f,gh,f","gi,1,gi,2","gi,2,gi,2","gi,2,gi,3","gi,3,gi,3","gi,3,gi,4","gi,4,gi,4","gi,5,gi,5","gi,5,gi,5","gi,8,gi,8","gi,8,gi,8","gi,8,gi,8","gi,9,gi,9","gi,9,gi,a","gi,a,gi,a","gi,a,gi,a","gi,b,gi,b","gi,b,gi,b","gi,b,gi,c","gi,c,gi,c","gi,c,gi,c","gi,d,gi,d","gi,d,gi,d","gi,d,gi,d","gi,e,gi,e","gi,e,gi,f","gi,f,gi,f","gj,1,gj,1","gj,1,gj,1","gj,4,gj,4","gj,4,gj,4","gj,4,gj,4","gj,5,gj,5","gj,5,gj,5","gj,5,gj,6","gj,6,gj,6","gj,6,gj,7","gj,7,gj,7","gj,7,gj,7","gj,8,gj,8","gj,8,gj,8","gj,8,gj,9","gj,9,gj,a","gj,a,gj,a","gj,d,gj,d","gj,d,gj,d","gj,d,gj,d","gj,e,gj,e","gj,e,gj,e","gj,e,gj,e","gj,f,gj,f","gj,f,gj,f","gj,f,gj,f","gk,1,gk,1","gk,1,gk,1","gk,1,gk,2","gk,2,gk,2","gk,2,gk,2","gk,3,gk,3","gk,3,gk,3","gk,3,gk,4","gk,4,gk,4","gk,4,gk,5","gk,5,gk,5","gk,5,gk,5","gk,8,gk,8","gk,8,gk,8","gk,8,gk,8","gk,9,gk,9","gk,9,gk,a","gk,a,gk,a","gk,a,gk,a","gk,b,gk,b","gk,b,gk,b","gk,c,gk,c","gk,c,gk,c","gk,f,gk,f","gk,f,gk,f","gl,1,gl,1","gl,1,gl,1","gl,1,gl,1","gl,2,gl,2","gl,2,gl,2","gl,2,gl,2","gl,5,gl,5","gl,5,gl,5","gl,5,gl,5","gl,6,gl,6","gl,6,gl,6","gl,7,gl,7","gl,8,gl,8","gl,8,gl,8","gl,b,gl,b","gl,b,gl,b","gl,b,gl,c","gl,c,gl,c","gl,c,gl,d","gl,d,gl,d","gl,d,gl,d","gl,e,gl,e","gl,e,gl,e","gl,e,gl,f","gl,f,gl,f","gl,f,gl,f","gm,1,gm,1","gm,1,gm,1","gm,1,gm,2","gm,2,gm,2","gm,2,gm,2","gm,3,gm,3","gm,3,gm,3","gm,6,gm,6","gm,6,gm,6","gm,7,gm,7","gm,7,gm,8","gm,8,gm,8","gm,b,gm,c","gm,c,gm,c","gm,c,gm,d","gm,d,gm,e","gm,e,gm,f","gn,1,gn,2","gn,2,gn,3","gn,3,gn,5","gn,8,gn,8","gn,8,gn,8","gn,8,gn,9","gn,9,gn,9","gn,9,gn,9","gn,a,gn,a","gn,a,gn,b","gn,b,gn,b","gn,e,gn,e","gn,e,gn,e","gn,e,gn,f","gn,f,gn,f","gn,f,gn,f","go,1,go,1","go,1,go,1","go,1,go,2","go,2,go,2","go,3,go,3","go,3,go,3","go,6,go,6","go,6,go,6","go,6,go,6","go,6,go,7","go,7,go,8","go,8,go,8","go,8,go,9","go,9,go,9","go,9,go,9","go,a,go,a","go,a,go,a","go,d,go,d","go,d,go,d","go,d,go,d","go,d,go,e","go,e,go,e","go,e,go,e","go,f,go,f","go,f,go,f","gp,3,gp,3","gp,3,gp,3","gp,3,gp,4","gp,7,gp,7","gp,7,gp,7","gp,8,gp,8","gp,8,gp,8","gp,9,gp,9","gp,9,gp,9","gp,9,gp,a","gp,a,gp,a","gp,a,gp,a","gp,d,gp,d","gp,d,gp,e","gp,e,gp,e","gp,f,gp,f","gp,f,gp,f","gq,3,gq,3","gq,3,gq,3","gq,4,gq,4","gq,4,gq,5","gq,8,gq,8","gq,8,gq,9","gq,9,gq,9","gq,9,gq,a","gq,a,gq,a","gq,b,gq,b","gq,b,gq,b","gq,e,gq,e","gq,e,gq,e","gq,f,gq,f","gr,3,gr,3","gr,3,gr,3","gr,4,gr,4","gr,4,gr,4","gr,5,gr,5","gr,5,gr,5","gr,8,gr,8","gr,8,gr,9","gr,9,gr,a","gr,d,gr,d","gr,d,gr,d","gr,e,gr,e","gr,e,gr,e","gr,f,gr,f","gs,3,gs,3","gs,3,gs,3","gs,3,gs,3","gs,4,gs,4","gs,7,gs,7","gs,7,gs,7","gs,7,gs,8","gs,8,gs,8","gs,9,gs,9","gs,c,gs,c","gs,c,gs,c","gs,c,gs,d","gs,d,gs,d","gs,d,gs,e","gs,f,gs,f"];
+var QS=[[1,"الفاتحة","Al-Fatihah",7,1,2,1,1],[2,"البقرة","Al-Baqarah",286,2,2,2,49],[3,"آل عمران","Ali 'Imran",200,50,1,50,76],[4,"النساء","An-Nisa",176,77,1,77,106],[5,"المائدة","Al-Ma'idah",120,106,6,106,127],[6,"الأنعام","Al-An'am",165,128,1,128,150],[7,"الأعراف","Al-A'raf",206,151,1,151,176],[8,"الأنفال","Al-Anfal",75,177,1,177,186],[9,"التوبة","At-Tawbah",129,187,1,187,207],[10,"يونس","Yunus",109,208,1,208,221],[11,"هود","Hud",123,221,7,221,235],[12,"يوسف","Yusuf",111,235,9,235,248],[13,"الرعد","Ar-Ra'd",43,249,1,249,255],[14,"ابراهيم","Ibrahim",52,255,3,255,261],[15,"الحجر","Al-Hijr",99,262,1,262,267],[16,"النحل","An-Nahl",128,267,7,267,281],[17,"الإسراء","Al-Isra",111,282,1,282,293],[18,"الكهف","Al-Kahf",110,293,10,293,304],[19,"مريم","Maryam",98,305,1,305,312],[20,"طه","Taha",135,312,5,312,321],[21,"الأنبياء","Al-Anbya",112,322,1,322,331],[22,"الحج","Al-Hajj",78,332,1,332,341],[23,"المؤمنون","Al-Mu'minun",118,342,1,342,349],[24,"النور","An-Nur",64,350,1,350,359],[25,"الفرقان","Al-Furqan",77,359,11,359,366],[26,"الشعراء","Ash-Shu'ara",227,367,1,367,376],[27,"النمل","An-Naml",93,377,1,377,385],[28,"القصص","Al-Qasas",88,385,8,385,396],[29,"العنكبوت","Al-'Ankabut",69,396,8,396,404],[30,"الروم","Ar-Rum",60,404,10,404,410],[31,"لقمان","Luqman",34,411,1,411,414],[32,"السجدة","As-Sajdah",30,415,1,415,417],[33,"الأحزاب","Al-Ahzab",73,418,1,418,427],[34,"سبإ","Saba",54,428,1,428,434],[35,"فاطر","Fatir",45,434,8,434,440],[36,"يس","Ya-Sin",83,440,4,440,445],[37,"الصافات","As-Saffat",182,446,1,446,452],[38,"ص","Sad",88,453,1,453,458],[39,"الزمر","Az-Zumar",75,458,4,458,467],[40,"غافر","Ghafir",85,467,3,467,476],[41,"فصلت","Fussilat",54,477,1,477,482],[42,"الشورى","Ash-Shuraa",53,483,1,483,489],[43,"الزخرف","Az-Zukhruf",89,489,5,489,495],[44,"الدخان","Ad-Dukhan",59,496,1,496,498],[45,"الجاثية","Al-Jathiyah",37,499,1,499,502],[46,"الأحقاف","Al-Ahqaf",35,502,7,502,506],[47,"محمد","Muhammad",38,507,1,507,510],[48,"الفتح","Al-Fath",29,511,1,511,515],[49,"الحجرات","Al-Hujurat",18,515,7,515,517],[50,"ق","Qaf",45,518,1,518,520],[51,"الذاريات","Adh-Dhariyat",60,520,12,520,523],[52,"الطور","At-Tur",49,523,8,523,525],[53,"النجم","An-Najm",62,526,1,526,528],[54,"القمر","Al-Qamar",55,528,10,528,531],[55,"الرحمن","Ar-Rahman",78,531,5,531,534],[56,"الواقعة","Al-Waqi'ah",96,534,7,534,537],[57,"الحديد","Al-Hadid",29,537,11,537,541],[58,"المجادلة","Al-Mujadila",22,542,1,542,545],[59,"الحشر","Al-Hashr",24,545,7,545,548],[60,"الممتحنة","Al-Mumtahanah",13,549,1,549,551],[61,"الصف","As-Saf",14,551,7,551,552],[62,"الجمعة","Al-Jumu'ah",11,553,1,553,554],[63,"المنافقون","Al-Munafiqun",11,554,7,554,555],[64,"التغابن","At-Taghabun",18,556,1,556,557],[65,"الطلاق","At-Talaq",12,558,1,558,559],[66,"التحريم","At-Tahrim",12,560,1,560,561],[67,"الملك","Al-Mulk",30,562,1,562,564],[68,"القلم","Al-Qalam",52,564,6,564,566],[69,"الحاقة","Al-Haqqah",52,566,10,566,568],[70,"المعارج","Al-Ma'arij",44,568,9,568,570],[71,"نوح","Nuh",28,570,5,570,571],[72,"الجن","Al-Jinn",28,572,1,572,573],[73,"المزمل","Al-Muzzammil",20,574,1,574,575],[74,"المدثر","Al-Muddaththir",56,575,8,575,577],[75,"القيامة","Al-Qiyamah",40,577,6,577,578],[76,"الانسان","Al-Insan",31,578,10,578,580],[77,"المرسلات","Al-Mursalat",50,580,7,580,581],[78,"النبإ","An-Naba",40,582,1,582,583],[79,"النازعات","An-Nazi'at",46,583,8,583,584],[80,"عبس","'Abasa",42,585,1,585,586],[81,"التكوير","At-Takwir",29,586,2,586,586],[82,"الإنفطار","Al-Infitar",19,587,1,587,587],[83,"المطففين","Al-Mutaffifin",36,587,12,587,589],[84,"الإنشقاق","Al-Inshiqaq",25,589,3,589,590],[85,"البروج","Al-Buruj",22,590,2,590,590],[86,"الطارق","At-Tariq",17,591,1,591,591],[87,"الأعلى","Al-A'la",19,591,10,591,592],[88,"الغاشية","Al-Ghashiyah",26,592,5,592,593],[89,"الفجر","Al-Fajr",30,593,3,593,594],[90,"البلد","Al-Balad",20,594,6,594,595],[91,"الشمس","Ash-Shams",15,595,2,595,595],[92,"الليل","Al-Layl",21,595,11,595,596],[93,"الضحى","Ad-Duhaa",11,596,6,596,596],[94,"الشرح","Ash-Sharh",8,596,13,596,597],[95,"التين","At-Tin",8,597,3,597,597],[96,"العلق","Al-'Alaq",19,597,9,597,598],[97,"القدر","Al-Qadr",5,598,4,598,598],[98,"البينة","Al-Bayyinah",8,598,9,598,599],[99,"الزلزلة","Az-Zalzalah",8,599,6,599,599],[100,"العاديات","Al-'Adiyat",11,599,12,599,600],[101,"القارعة","Al-Qari'ah",11,600,4,600,600],[102,"التكاثر","At-Takathur",8,600,11,600,600],[103,"العصر","Al-'Asr",3,601,1,601,601],[104,"الهمزة","Al-Humazah",9,601,5,601,601],[105,"الفيل","Al-Fil",5,601,11,601,601],[106,"قريش","Quraysh",4,602,1,602,602],[107,"الماعون","Al-Ma'un",7,602,6,602,602],[108,"الكوثر","Al-Kawthar",3,602,12,602,602],[109,"الكافرون","Al-Kafirun",6,603,1,603,603],[110,"النصر","An-Nasr",3,603,6,603,603],[111,"المسد","Al-Masad",5,603,11,603,603],[112,"الإخلاص","Al-Ikhlas",4,604,1,604,604],[113,"الفلق","Al-Falaq",5,604,5,604,604],[114,"الناس","An-Nas",6,604,10,604,604]];
+var QJ=[[1,[1,2]],[2,[]],[3,[3]],[4,[4]],[5,[]],[6,[5]],[7,[6]],[8,[7]],[9,[8]],[10,[9]],[11,[10,11]],[12,[12]],[13,[13,14]],[14,[15,16]],[15,[17,18]],[16,[19,20]],[17,[21,22]],[18,[23,24,25]],[19,[26,27]],[20,[28,29]],[21,[30,31,32,33]],[22,[34,35,36]],[23,[37,38,39]],[24,[40,41]],[25,[42,43,44,45]],[26,[46,47,48,49,50,51]],[27,[52,53,54,55,56,57]],[28,[58,59,60,61,62,63,64,65,66]],[29,[67,68,69,70,71,72,73,74,75,76,77]],[30,[78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114]]];
+/* ================= the mushaf: pages, ayah ranges, and crops ================= */
+/* Every band and every ayah's place on the page was measured once, offline, from the
+   page images themselves, and the result is the QBP / QVB / QS / QJ tables that load
+   before this file. Nothing is detected here: a range is a lookup, then a crop.
+   The images are only ever fetched from their own host; the board keeps the surah and
+   the ayah range, never a copy of a page. */
+
+var QBASE = 'https://cdn.jsdelivr.net/gh/SakinaDevGroup/mushaf-madani-cdn@7679356bc96f468c334f5a7d74fd548fc8e22682/light/p';
+var QLOAD_MS = 12000;
+var QJOIN_MAX = 6;         /* a surah up to this many pages lands as one stacked picture */
+var QMAX_H = 14000;        /* a composed picture taller than this is not built */
+var QPAD = 6;              /* a little air above and below a crop, in page pixels */
+var QGAP = 26;             /* the gap between two pages stacked in one picture */
+
+function qUrl(pg){ return QBASE + pg + '.png'; }
+
+function b36(x){ return parseInt(x, 36); }
+function qBands(pg){
+  var s = QBP[pg-1]; if(!s) return null;
+  var f = s.split('.'), out = [];
+  for(var i=0;i<f.length;i++){
+    var pr = f[i].split(',');
+    out.push([b36(pr[0]), b36(pr[1])]);
+  }
+  return out;
+}
+function qSurahRow(n){ return (n>=1 && n<=114) ? QS[n-1] : null; }
+function qName(n){ var s=qSurahRow(n); return s ? (s[1] || s[2] || ('Surah '+n)) : ('Surah '+n); }
+function qEn(n){ var s=qSurahRow(n); return s ? (s[2]||'') : ''; }
+function qCount(n){ var s=qSurahRow(n); return s ? s[3] : 0; }
+function qFirstPage(n){ var s=qSurahRow(n); return s ? s[6] : 1; }
+function qLastPage(n){ var s=qSurahRow(n); return s ? s[7] : 1; }
+
+/* the verse table is one flat list, in mushaf order: page, band, end page, end band */
+var QVERSE_AT = (function(){
+  var at = [], n = 0;
+  for(var i=0;i<114;i++){ at.push(n); n += QS[i][3]; }
+  return at;
+})();
+function qVerse(su, ay){
+  var base = QVERSE_AT[su-1];
+  if(base===undefined) return null;
+  var row = QVB[base + ay - 1];
+  if(!row) return null;
+  var f = row.split(',');
+  return {p:b36(f[0]), b:b36(f[1]), ep:b36(f[2]), eb:b36(f[3])};
+}
+/* the segments of a range: one per page, each with the band to start and end on */
+function qSegs(su, a0, a1){
+  var v0 = qVerse(su, a0), v1 = qVerse(su, a1);
+  if(!v0 || !v1) return null;
+  var segs = [], p, b0, b1;
+  var head = (a0===1) ? qSurahRow(su) : null;
+  for(p = v0.p; p <= v1.ep; p++){
+    b0 = (p === v0.p) ? v0.b : 1;
+    b1 = (p === v1.ep) ? v1.eb : 15;
+    if(head && p === head[4]) b0 = Math.min(b0, head[5]);   /* the surah's own header */
+    segs.push({p:p, b0:b0, b1:b1});
+  }
+  return segs;
+}
+/* a whole surah: from its header to its last ayah, every page of it */
+function qSurahSegs(su){
+  return qSegs(su, 1, qCount(su));
+}
+
+/* Where a picked surah or range lands, every time, with no resizing by hand:
+   half the board's width, centred, and no height limit at all. Whatever is taller
+   than the board carries on underneath - a second page of the same surah sits below
+   the first with a gap between them - and he pans down to it while he explains.
+   The width rule is the same for a single crop and for a stack of pages. */
+function qFit(nw, nh, tall){
+  var bw=vw/cam.k;
+  var scale=(bw*0.50)/Math.max(1,nw);
+  return {w:Math.round(nw*scale), h:Math.round(nh*scale)};
+}
+function qCentre(w,h){
+  var cx=cam.x+(vw/2)/cam.k, cy=cam.y+(vh/2)/cam.k;
+  return {x:Math.round(cx-w/2), y:Math.round(cy-h/2)};
+}
+
+/* images already fetched in this session, so going back to a page is instant */
+var QIMGCACHE = {};
+var QPIX = {};            /* composed pictures, in memory only: never saved */
+function qImage(pg){
+  if(QIMGCACHE[pg]) return QIMGCACHE[pg];
+  var im = new Image();
+  im.crossOrigin = 'anonymous';
+  im.src = qUrl(pg);
+  QIMGCACHE[pg] = im;
+  return im;
+}
+
+/* place a range: each picture carries its surah, its two ayahs and which slice of
+   the range it holds. A range longer than QPAGES_PER_PIC pages is laid down as more
+   than one picture, one under the other with a gap, so a long surah continues down
+   the board and he pans to it while he explains. */
+var QPAGES_PER_PIC = 6;
+function placeMushafRange(su, a0, a1){
+  if(!B) return;
+  var segs = qSegs(su, a0, a1);
+  if(!segs || !segs.length){ toast('That range is not in the table'); return; }
+  var groups = [], i;
+  for(i=0;i<segs.length;i+=QPAGES_PER_PIC) groups.push(segs.slice(i, i+QPAGES_PER_PIC));
+  var first = true, made = [];
+  var fit = qFit(500, 500*1.44), baseAt = qCentre(fit.w, fit.h);
+  for(var g=0; g<groups.length; g++){
+    var grp = groups[g];
+    var o = {t:'i', id:rid(), sq:su, sqn:qName(su), a0:a0, a1:a1,
+             qp:grp[0].p, qlast:grp[grp.length-1].p,
+             qjoin:(grp.length>1)?1:0, qstate:'loading', src:'',
+             qfrom:grp[0].p, qto:grp[grp.length-1].p,
+             x:baseAt.x, y:baseAt.y, w:fit.w, h:fit.h};
+    B.o.push(o); made.push(o);
+    if(first){ selOne(o); first = false; }
+  }
+  refreshTools(); pushH(); paint(); persist();
+  var topY = made[0].y, at2 = 0;
+  function relayout(){
+    var y = topY;
+    made.forEach(function(o){ o.y = y; o.x = made[0].x; y += o.h + Math.round(60/cam.k); });
+    paint(); persist();
+  }
+  /* one picture at a time: a long surah must not fire fifty image loads at once */
+  function next(){
+    if(at2 >= made.length){ relayout(); return; }
+    qCompose(made[at2++], next);
+  }
+  next();
+}
+function placeMushafSurah(su){ placeMushafRange(su, 1, qCount(su)); }
+
+function qCompose(o, after){
+  if(!o || !o.sq) return;
+  var all = qSegs(o.sq, o.a0, o.a1);
+  var segs = all;
+  if(o.qfrom && o.qto){
+    segs = all.filter(function(s){ return s.p>=o.qfrom && s.p<=o.qto; });
+    if(!segs.length) segs = all;
+  }
+  if(!segs || !segs.length){ o.qstate='failed'; paint(); return; }
+  var need = [], i, p;
+  for(i=0;i<segs.length;i++) if(need.indexOf(segs[i].p)<0) need.push(segs[i].p);
+  var got = {}, left = need.length, done = false, bad = false;
+  var to = setTimeout(function(){
+    if(done) return; done=true; o.qstate='slow'; paint();
+    toast('Page '+need[0]+' is slow to arrive — check the connection');
+  }, QLOAD_MS);
+  need.forEach(function(pg){
+    var im = qImage(pg);
+    function ready(){ got[pg]=im; if(--left===0) build(); }
+    if(im.complete && im.naturalWidth) ready();
+    else { im.addEventListener('load', ready, {once:true}); im.addEventListener('error', function(){ bad=true; if(--left===0) build(); }, {once:true}); }
+  });
+  function build(){
+    if(done) return;
+    done = true; clearTimeout(to);
+    if(bad || !got[segs[0].p]){
+      o.qstate='failed'; paint(); persist();
+      toast('Could not load page ' + segs[0].p + ' — check the connection');
+      return;
+    }
+    var first = got[segs[0].p];
+    var NW = first.naturalWidth || 1080, NH = first.naturalHeight || 2160;
+    var rows = [], total = 0, j;
+    for(j=0;j<segs.length;j++){
+      var s = segs[j], bd = qBands(s.p);
+      if(!bd || !bd[s.b0-1] || !bd[s.b1-1]) continue;
+      var y0 = Math.max(0, bd[s.b0-1][0]-QPAD), y1 = Math.min(NH, bd[s.b1-1][1]+QPAD);
+      rows.push({pg:s.p, y0:y0, y1:y1, h:y1-y0});
+      total += (y1-y0);
+    }
+    if(!rows.length){ o.qstate='failed'; paint(); return; }
+    var H = total + QGAP*(rows.length-1);
+    if(H > QMAX_H){
+      /* too tall to be one picture: keep the first page of the range on its own */
+      rows = [rows[0]]; H = rows[0].h; o.qstate='part'; o.qpart=1; o.qparts=segs.length;
+    } else { o.qpart=0; o.qparts=1; }
+    var cv = document.createElement('canvas');
+    cv.width = NW; cv.height = H;
+    var t = cv.getContext('2d');
+    t.fillStyle = '#fff'; t.fillRect(0,0,NW,H);
+    var y = 0;
+    for(j=0;j<rows.length;j++){
+      var r = rows[j], src = got[r.pg];
+      t.drawImage(src, 0, r.y0, NW, r.h, 0, y, NW, r.h);
+      y += r.h;
+      if(j < rows.length-1){
+        t.fillStyle = '#ddd6c4'; t.fillRect(0, y + QGAP/2 - 1, NW, 2);
+        y += QGAP;
+      }
+    }
+    QPIX[o.id] = cv;                 /* drawn straight from the canvas, nothing stored */
+    o.src = '';
+    var firstPlace = (o.qstate==='loading');
+    if(o.qstate==='loading' || o.qstate==='slow') o.qstate='ok';
+    var fit = qFit(cv.width, cv.height, rows.length>1), at = qCentre(fit.w, fit.h);
+    var bh = vh/cam.k;
+    if(firstPlace){
+      /* never start above the visible top: a tall picture begins at the top of the
+         board and runs off the bottom, where he pans to it */
+      at.y = Math.max(at.y, Math.round(cam.y + bh*0.05));
+      o.x = at.x; o.y = at.y;
+    }
+    o.w = fit.w; o.h = fit.h;
+    paint(); persist();
+    if(after) after();
+  }
+}
+
+/* a long surah: one page at a time, forward and back, never leaving the surah */
+function qStep(dir){
+  if(!B) return;
+  var o = (sel && sel.t==='i' && sel.sq) ? sel : null;
+  if(!o){ toast('Select a mushaf page first'); return; }
+  var pg = (o.qp||1) + dir;
+  if(pg < qFirstPage(o.sq) || pg > qLastPage(o.sq)) return;
+  o.qp = pg;
+  o.a0 = o.a1 = 0;              /* a single page, not a range */
+  o.qseg = [{p:pg, b0:1, b1:15}];
+  o.qstate='loading'; o.src='';
+  selOne(o); refreshTools(); paint(); pushH(); persist();
+  qComposePage(o, pg);
+}
+function qComposePage(o, pg){
+  var im = qImage(pg), done=false;
+  var to = setTimeout(function(){ if(done) return; done=true; o.qstate='slow'; paint();
+    toast('Page '+pg+' is slow to arrive — check the connection'); }, QLOAD_MS);
+  function build(){
+    if(done) return; done=true; clearTimeout(to);
+    if(!im.naturalWidth){ o.qstate='failed'; paint(); toast('Could not load page '+pg); return; }
+    var cv=document.createElement('canvas');
+    cv.width=im.naturalWidth; cv.height=im.naturalHeight;
+    cv.getContext('2d').drawImage(im,0,0);
+    QPIX[o.id]=cv; o.src='';
+    var fit=qFit(cv.width, cv.height), at=qCentre(fit.w, fit.h);
+    o.w=fit.w; o.h=fit.h; o.x=at.x; o.y=at.y; o.qstate='ok';
+    paint(); persist();
+  }
+  if(im.complete && im.naturalWidth) build();
+  else { im.addEventListener('load', build, {once:true});
+         im.addEventListener('error', function(){ bad=true; o.qstate='failed'; paint(); }, {once:true}); }
+}
+
+/* ---------- the picker: juz, then surah, then the ayah range ---------- */
+function qSurahsOfJuz(j){
+  for(var i=0;i<QJ.length;i++) if(QJ[i][0]===j) return QJ[i][1];
+  return [];
+}
+function openQuranPicker(juzN, surahN){
+  if(surahN) return qRangePanel(surahN);
+  var h = '<div class="sx-qhead"><b>'+(juzN?('Juz '+juzN):'Quran')+'</b>'+
+          '<button type="button" class="sx-qx" data-qclose="1">Close</button></div>';
+  if(juzN){
+    h += '<button type="button" class="sx-qback" data-qjuz="0">‹ All thirty ajza</button>';
+    h += '<div class="sx-qsurahs">';
+    qSurahsOfJuz(juzN).forEach(function(n){
+      h += '<button type="button" class="sx-qs" data-qs="'+n+'">'+
+           '<span class="nm">'+esc(qName(n))+'</span>'+
+           '<span class="en">'+esc(qEn(n))+'</span>'+
+           '<span class="pg">'+qCount(n)+' ayah'+(qCount(n)>1?'s':'')+'</span></button>';
+    });
+    h += '</div>';
+  } else {
+    h += '<p class="sx-qnote">Pick a juz, then the surah, then the ayahs.</p><div class="sx-qjuzs">';
+    QJ.forEach(function(j){
+      var first = qSurahsOfJuz(j[0])[0];
+      h += '<button type="button" class="sx-qj" data-qjuz="'+j[0]+'"><b>'+j[0]+'</b>'+
+           '<span>'+esc(first?qName(first):'')+'</span></button>';
+    });
+    h += '</div>';
+  }
+  sheet(h);
+}
+function qRangePanel(n){
+  var c = qCount(n);
+  var h = '<div class="sx-qhead"><b>'+esc(qName(n))+'</b>'+
+          '<button type="button" class="sx-qx" data-qclose="1">Close</button></div>'+
+          '<button type="button" class="sx-qback" data-qjuz="'+(qJuzOf(n)||1)+'">‹ Back</button>'+
+          '<p class="sx-qnote">'+esc(qEn(n))+' · '+c+' ayah'+(c>1?'s':'')+
+          ' · page'+((qLastPage(n)>qFirstPage(n))?'s ':' ')+qFirstPage(n)+
+          (qLastPage(n)>qFirstPage(n)?('–'+qLastPage(n)):'')+'</p>'+
+          '<div class="sx-qrange">'+
+            '<label>From <input id="sxQA0" type="number" min="1" max="'+c+'" value="1" inputmode="numeric"></label>'+
+            '<label>To <input id="sxQA1" type="number" min="1" max="'+c+'" value="'+c+'" inputmode="numeric"></label>'+
+          '</div>'+
+          '<div class="sx-qactions">'+
+            '<button type="button" class="sx-qgo" data-qload="'+n+'">Load these ayahs</button>'+
+            '<button type="button" class="sx-qwhole" data-qwhole="'+n+'">Whole surah</button>'+
+          '</div>';
+  sheet(h);
+  var a0 = $id('sxQA0'), a1 = $id('sxQA1');
+  if(a0 && a1){
+    a0.addEventListener('keydown', function(e){ if(e.key==='Enter') a1.focus(); });
+    a1.addEventListener('keydown', function(e){ if(e.key==='Enter') loadFromPanel(n); });
+    setTimeout(function(){ a0.focus(); a0.select(); }, 30);
+  }
+}
+function qJuzOf(n){
+  for(var i=0;i<QJ.length;i++) if(QJ[i][1].indexOf(n)>=0) return QJ[i][0];
+  return 1;
+}
+function loadFromPanel(n){
+  var a0 = $id('sxQA0'), a1 = $id('sxQA1');
+  var c = qCount(n);
+  var x = Math.max(1, Math.min(c, parseInt((a0&&a0.value)||'1',10) || 1));
+  var y = Math.max(1, Math.min(c, parseInt((a1&&a1.value)||String(c),10) || c));
+  if(y < x){ var t=x; x=y; y=t; }
+  closeSheet();
+  placeMushafRange(n, x, y);
+}
+function qSheetClick(e){
+  var b = e.target.closest('button'); if(!b) return;
+  if(b.dataset.qclose){ closeSheet(); return; }
+  if(b.dataset.qjuz!==undefined){ openQuranPicker(+b.dataset.qjuz||0); return; }
+  if(b.dataset.qs){ openQuranPicker(0, +b.dataset.qs); return; }
+  if(b.dataset.qload){ loadFromPanel(+b.dataset.qload); return; }
+  if(b.dataset.qwhole){ var n=+b.dataset.qwhole; closeSheet(); placeMushafSurah(n); return; }
+}
+
+/* the rail block: says which surah and range is on the board, and steps long surahs */
+function updQBlock(){
+  var info=$id('sxQInfo'), n=$id('sxQN'), nav=$id('sxQNav'), lbl=$id('sxQPage');
+  if(!info) return;
+  var o = (sel && sel.t==='i' && sel.sq) ? sel : null;
+  if(o){
+    var where, num;
+    if(o.a0 && o.a1){
+      num = '\u2066' + o.a0 + (o.a1>o.a0 ? ('\u2013'+o.a1) : '') +
+            ' \u00b7 page ' + (o.qp||qVerse(o.sq,o.a0).p) + '\u2069';
+      where = qName(o.sq) + ' ' + num;
+    } else {
+      where = qName(o.sq) + ' \u2066\u00b7 page ' + (o.qp||1) + '\u2069';
+    }
+    info.textContent = where;
+    info.style.display = '';
+  } else { info.textContent=''; info.style.display='none'; }
+  if(nav){
+    var long = !!(o && !(o.a0 && o.a1) && qLastPage(o.sq) > qFirstPage(o.sq));
+    nav.style.display = long ? '' : 'none';
+    if(lbl) lbl.textContent = long ? ('page '+(o.qp||1)+' of '+qFirstPage(o.sq)+'–'+qLastPage(o.sq)) : '';
+    var prev=$id('sxQPrev'), next=$id('sxQNext');
+    if(prev) prev.disabled = !long || (o.qp||1) <= qFirstPage(o.sq);
+    if(next) next.disabled = !long || (o.qp||1) >= qLastPage(o.sq);
+  }
+  if(n) n.textContent = o ? (o.qstate==='failed' ? 'not loaded' : (o.qstate==='slow' ? 'slow' : '')) : '';
+}
+/* after a reload the objects carry only the surah and the range, so build them again */
+function qRestore(){
+  if(!B || !B.o) return;
+  for(var i=0;i<B.o.length;i++){
+    var o=B.o[i];
+    if(o && o.t==='i' && o.sq && !o.src){
+      if(o.a0 && o.a1) qCompose(o);
+      else qComposePage(o, o.qp||qFirstPage(o.sq));
+    }
+  }
+}
+function qInit(){
+  var b=$id('sxQOpen'); if(b) b.addEventListener('click', function(){ openQuranPicker(0); });
+  var sh=$id('sxSheet'); if(sh) sh.addEventListener('click', qSheetClick);
+  var p=$id('sxQPrev'); if(p) p.addEventListener('click', function(){ qStep(-1); });
+  var nx=$id('sxQNext'); if(nx) nx.addEventListener('click', function(){ qStep(1); });
+  setTimeout(qRestore, 60);
+}
+qInit();
+/* ================= the lesson picker: his own lessons, read live from the site ================= */
+/* The list is his GitHub Pages lessons repository. It is read when he opens the picker,
+   kept for an hour in the browser, and refreshed in the background, so a lesson he adds
+   today shows up today. Anything not in the list can still be pasted by hand. */
+var LSPAGE = 'https://abdulrhmanmounir-qurantutor.github.io/lessons/';
+var LSTREE = 'https://api.github.com/repos/abdulrhmanmounir-Qurantutor/lessons/git/trees/main?recursive=1';
+var LSCACHE = 'lesson-board-lessons-v1';
+var LS_TTL = 60*60*1000;          /* an hour */
+var LSDATA = null;                /* [{folder, name, url}] */
+var LSSTATE = 'idle';             /* idle | loading | ready | failed */
+
+function lsClean(path){
+  var file = path.split('/').pop().replace(/\.html?$/i,'');
+  try{ file = decodeURIComponent(file); }catch(e){}
+  file = file.replace(/-[0-9a-f]{8}$/i,'');            /* the eight-character hash suffix */
+  file = file.replace(/[-_]+/g,' ').replace(/\s+/g,' ').trim();
+  return file;
+}
+function lsFolder(path){
+  var i = path.lastIndexOf('/');
+  if(i < 0) return 'Lessons';
+  var f = path.slice(0,i);
+  try{ f = decodeURIComponent(f); }catch(e){}
+  return f;
+}
+function lsUrl(path){
+  return LSPAGE + path.split('/').map(function(seg){ return encodeURIComponent(seg); }).join('/');
+}
+function lsBuild(paths){
+  var out = [];
+  paths.forEach(function(p){
+    var base = p.split('/').pop().toLowerCase();
+    if(base === 'editor.html' || base === 'index.html') return;   /* not lessons */
+    out.push({folder:lsFolder(p), name:lsClean(p), url:lsUrl(p), path:p, disp:p});
+  });
+  out.sort(function(a,b){
+    if(a.folder !== b.folder) return a.folder < b.folder ? -1 : 1;
+    return a.name.localeCompare(b.name, undefined, {numeric:true});
+  });
+  return out;
+}
+function lsReadCache(){
+  try{
+    var raw = localStorage.getItem(LSCACHE); if(!raw) return null;
+    var j = JSON.parse(raw);
+    if(!j || !j.files || !j.files.length) return null;
+    return j;
+  }catch(e){ return null; }
+}
+function lsWriteCache(files){
+  try{ localStorage.setItem(LSCACHE, JSON.stringify({at:Date.now(), files:files})); }catch(e){}
+}
+function lsLoad(onDone){
+  var c = lsReadCache();
+  if(c){
+    LSDATA = c.files; LSSTATE = 'ready';
+    onDone && onDone();
+    if(Date.now() - c.at < LS_TTL) return;    /* still fresh enough */
+    lsFetch(function(){ onDone && onDone(); });
+    return;
+  }
+  LSSTATE = 'loading';
+  onDone && onDone();
+  lsFetch(function(){ onDone && onDone(); });
+}
+function lsFetch(done){
+  fetch(LSTREE, {headers:{'Accept':'application/vnd.github+json'}})
+    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(function(j){
+      var paths = (j.tree||[]).filter(function(x){
+        return x.type === 'blob' && /\.html?$/i.test(x.path);
+      }).map(function(x){ return x.path; });
+      if(!paths.length) throw new Error('empty');
+      LSDATA = lsBuild(paths); LSSTATE = 'ready';
+      lsWriteCache(LSDATA);
+      done && done();
+    })
+    .catch(function(){ if(LSSTATE !== 'ready') LSSTATE = 'failed'; done && done(); });
+}
+
+/* the picker block inside the part editor */
+function lsPickerHtml(chosen){
+  var h = '<div class="mfield"><label>Lesson</label>' +
+    '<div class="sx-lspick" id="sxlsPick">' +
+      '<input id="sxlsQ" type="text" placeholder="Type a few letters…" autocomplete="off">' +
+      '<div class="sx-lslist" id="sxlsList"></div>' +
+    '</div>' +
+    '<div class="hintline" id="sxlsHint">' + (chosen ? ('Chosen: ' + esc(chosen)) : 'Pick a lesson from the list, or paste a link below.') + '</div>' +
+    '</div>';
+  return h;
+}
+function lsRenderList(q){
+  var box = $id('sxlsList'); if(!box) return;
+  if(LSSTATE === 'loading' && !LSDATA){ box.innerHTML = '<div class="sx-lsmsg">Reading the lesson list…</div>'; return; }
+  if(LSSTATE === 'failed' && !LSDATA){ box.innerHTML = '<div class="sx-lsmsg">Could not read the list. Paste a link below.</div>'; return; }
+  var files = LSDATA || [];
+  var needle = String(q||'').trim().toLowerCase();
+  var hits = files.filter(function(f){
+    if(!needle) return true;
+    return (f.name + ' ' + f.folder).toLowerCase().indexOf(needle) >= 0;
+  });
+  if(!hits.length){ box.innerHTML = '<div class="sx-lsmsg">Nothing matches. Paste a link below.</div>'; return; }
+  var h = '', folder = null;
+  hits.slice(0,300).forEach(function(f){
+    if(f.folder !== folder){ folder = f.folder; h += '<div class="sx-lsfold">' + esc(folder) + '</div>'; }
+    h += '<button type="button" class="sx-lsrow" data-lsurl="' + esc(f.url) + '" data-lsname="' + esc(f.name) + '" title="' + esc(f.url) + '">' +
+         '<span class="nm">' + esc(f.name) + '</span>' +
+         '<span class="u">' + esc(f.disp || '') + '</span></button>';
+  });
+  box.innerHTML = h;
+}
+function lsWire(onPick){
+  var q = $id('sxlsQ'), box = $id('sxlsList');
+  if(q) q.addEventListener('input', function(){ lsRenderList(q.value); });
+  if(box) box.addEventListener('click', function(e){
+    var b = e.target.closest('[data-lsurl]'); if(!b) return;
+    onPick(b.getAttribute('data-lsurl'), b.getAttribute('data-lsname'));
+  });
+  lsRenderList(q ? q.value : '');
+  lsLoad(function(){ lsRenderList(q ? q.value : ''); });
+}
 
 
 /* ---------- crop an image ---------- */
@@ -6286,6 +6995,11 @@ document.addEventListener('pointerdown',function(e){
 })();
 canvas.addEventListener('dblclick',function(e){
   if(!B) return;
+  /* only the select tool double-clicks into anything. A slow drag with the eraser (or
+     any other tool) used to be read as a double click, which opened a text box for
+     typing or started a crop on a picture - that is what made the eraser look like it
+     was eating images and text. */
+  if(B.tool!=='select') return;
   var w=tw(sp(e)), h=hitTest(w.x,w.y,6/cam.k);
   if(h&&h.t==='x') openEd(null,h);
   else if(h&&h.t==='i') startCrop(h);
@@ -6297,7 +7011,7 @@ canvas.addEventListener('wheel',function(e){
   if(!B) return;
   e.preventDefault();
   var d=e.deltaMode===1?e.deltaY*16:(e.deltaMode===2?e.deltaY*vh:e.deltaY);
-  if(e.shiftKey&&!e.ctrlKey&&!e.metaKey){ cam.x+=d/cam.k; paint(); persist(700); return; }
+  if(e.shiftKey&&!e.ctrlKey&&!e.metaKey){ cam.x+=d/cam.k; if(B) B.cam={x:cam.x,y:cam.y,k:cam.k}; paint(); persist(700); return; }
   var p=sp(e);
   zoomAt(p.x,p.y,Math.exp(-d*0.0016));
 },{passive:false});
