@@ -607,6 +607,22 @@ h1,h2,.nameinput,.brand h1,.phead h2,.stage-card h2,.sum-head h2,.empty h3,.moda
   .hrow .arrow{grid-row:1 / span 3}
 }
 
+/* ---------- lesson recording: whole screen, saved locally ---------- */
+/* the chip sits with the top-bar buttons beside Home, not with the board tools.
+   It is the only sign a lesson is being recorded: it turns solid red and nothing
+   else about it changes, so the bar never moves or wraps. */
+.sx-rheadbar .recbtn{width:26px;height:26px;padding:0;display:grid;place-items:center;flex:none;
+  border-radius:7px;border:1px solid transparent;background:none;color:#c9ccd6;cursor:pointer}
+/* no red at all until it is actually recording: idle is the same grey as Home and the bin */
+.sx-rheadbar .recbtn .recdot{width:11px;height:11px;border-radius:50%;background:currentColor;flex:none}
+/* the student's name keeps room to be read: the record chip and the icons take the rest */
+.sx-rheadbar .sx-whobtn{flex:0 1 auto;min-width:62px}
+.sx-rheadbar .recbtn:hover{background:rgba(255,255,255,.09);color:#fff}
+/* recording is exactly the soft red square he picked, with no glow, no fill change
+   and no animation: background, border, dot and its ring are copied value for value */
+.sx-rheadbar .recbtn.on{background:rgba(255,77,85,.12);border-color:rgba(255,77,85,.38)}
+.sx-rheadbar .recbtn.on .recdot{background:#ff4d55;box-shadow:0 0 0 3px rgba(255,77,85,.16)}
+.sx-rheadbar .recbtn.on:hover{background:rgba(255,77,85,.12);border-color:rgba(255,77,85,.38)}
 /* ---------- header link buttons ---------- */
 .linkbtns{display:flex;align-items:center;gap:8px}
 .lwrap{display:inline-flex;align-items:center}
@@ -1514,6 +1530,9 @@ body.sx-full .sx-wrap{height:100%;min-height:0}
             </div>
             <span class="sp"></span>
             <button type="button" class="sx-ib sx-home" id="sxHome" title="Home — back to the app" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.8 10.6L12 4l8.2 6.6"/><path d="M6.3 9.6V19h11.4V9.6"/><path d="M10 19v-4.4h4V19"/></svg><b>Home</b></button>
+            <button type="button" class="recbtn" id="sxRec" title="Record the lesson (choose Entire screen)" aria-label="Record the lesson">
+              <span class="recdot"></span>
+            </button>
             <button type="button" class="sx-ib" id="sxClear" title="Clear board" aria-label="Clear board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15"/><path d="M9.5 7V4.2h5V7"/><path d="M6.5 7l1 12.8h9L17.5 7"/></svg></button>
             <button type="button" class="sx-ib png" id="sxPng" title="Save PNG" aria-label="Save PNG"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11"/><path d="M7.8 10.5L12 14.7l4.2-4.2"/><path d="M4.5 16.5v2.2a1.8 1.8 0 0 0 1.8 1.8h11.4a1.8 1.8 0 0 0 1.8-1.8v-2.2"/></svg></button>
             <div class="sx-whomenu" id="sxWhoMenu" role="menu"></div>
@@ -2277,6 +2296,152 @@ document.addEventListener('click', function(e){
     }, 0);
   }
 }, true);
+/* ============ lesson recording ============
+   Whole screen, so the Meet window with him and the student is in the frame.
+   Sound: the computer's sound plus the microphone, mixed into one track.
+   Everything stays on his machine: the file is saved to his downloads, never uploaded. */
+var SXREC = {rec:null, stream:null, ac:null, chunks:[], t0:0, mime:'', starting:false, note:'', warn:false};
+
+function sxRecSay(msg){
+  try{ if(typeof toast === 'function') toast(msg); }catch(e){}
+}
+function sxRecPaint(){
+  var on = !!(SXREC.rec && SXREC.rec.state !== 'inactive');
+  var btn = document.getElementById('sxRec');
+  if(!btn) return;
+  btn.classList.toggle('on', on);
+  btn.title = (on ? 'Recording. Press to stop and save the video file' : 'Record the lesson (choose Entire screen)') +
+              (on && SXREC.note ? '. ' + SXREC.note : '');
+}
+function sxRecName(){
+  var who = '';
+  try{
+    var stu = (typeof S === 'function') ? S() : null;
+    if(stu && typeof viewOf === 'function'){ try{ stu = viewOf(stu) || stu; }catch(e){} }
+    who = String((stu && stu.name) || '').trim().replace(/[^\w\u0600-\u06FF]+/g,'-').replace(/^-+|-+$/g,'');
+  }catch(e){}
+  var d = new Date();
+  function p(n){ return (n<10?'0':'')+n; }
+  return 'lesson' + (who ? '-' + who : '') + '-' + d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate()) +
+         '-' + p(d.getHours()) + p(d.getMinutes()) + (SXREC.mime.indexOf('mp4') >= 0 ? '.mp4' : '.webm');
+}
+function sxRecFinish(){
+  var blob = new Blob(SXREC.chunks, {type: SXREC.mime || 'video/webm'});
+  SXREC.chunks = [];
+  var size = blob.size;
+  try{ if(SXREC.stream) SXREC.stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){}
+  try{ if(SXREC.ac) SXREC.ac.close(); }catch(e){}
+  SXREC.rec = null; SXREC.stream = null; SXREC.ac = null;
+  sxRecPaint();
+  if(!size){ sxRecSay('Nothing was recorded, so there is no file to save.'); return; }
+  var name = sxRecName();
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function(){ try{ URL.revokeObjectURL(a.href); a.remove(); }catch(e){} }, 8000);
+  var mb = (size/1048576).toFixed(1);
+  sxRecSay('Saved ' + name + ' (' + mb + ' MB) to your downloads.' + (SXREC.warn ? ' Note: ' + SXREC.note : ''));
+}
+function sxRecStop(){
+  var r = SXREC.rec;
+  if(!r){ sxRecPaint(); return; }
+  try{ if(r.state !== 'inactive') r.stop(); else sxRecFinish(); }catch(e){ sxRecFinish(); }
+}
+async function sxRecStart(){
+  if(SXREC.starting) return;
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia){
+    sxRecSay('This browser cannot record the screen. Chrome or Edge on a computer can.'); return;
+  }
+  SXREC.starting = true;
+  var disp;
+  try{
+    disp = await navigator.mediaDevices.getDisplayMedia({
+      video: { frameRate: 30, displaySurface: 'monitor' },
+      audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+      systemAudio: 'include',
+      selfBrowserSurface: 'exclude',
+      surfaceSwitching: 'include',
+      monitorTypeSurfaces: 'include'
+    });
+  }catch(err){
+    SXREC.starting = false;
+    if(err && err.name !== 'NotAllowedError') sxRecSay('Recording did not start: ' + (err.name || 'error') + '.');
+    return;
+  }
+  var vid = disp.getVideoTracks()[0];
+  if(!vid){ SXREC.starting = false; sxRecSay('No screen was shared, so nothing was recorded.'); return; }
+
+  var sysA = disp.getAudioTracks();
+  var mic = null;
+  try{
+    mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+  }catch(e){ mic = null; }
+
+  var ac = null, audio = [];
+  try{
+    if(sysA.length || mic){
+      ac = new (window.AudioContext || window.webkitAudioContext)();
+      if(ac.state === 'suspended') await ac.resume();
+      var dest = ac.createMediaStreamDestination();
+      if(sysA.length) ac.createMediaStreamSource(new MediaStream(sysA)).connect(dest);
+      if(mic) ac.createMediaStreamSource(mic).connect(dest);
+      audio = dest.stream.getAudioTracks();
+    }
+  }catch(e){ audio = []; }
+
+  if(sysA.length && mic) SXREC.note = 'Screen, computer sound and your microphone';
+  else if(mic) SXREC.note = 'Screen and microphone only, this browser gave no computer sound';
+  else if(sysA.length) SXREC.note = 'Screen and computer sound, no microphone';
+  else SXREC.note = 'Video only, no sound at all';
+  SXREC.warn = !(sysA.length && mic);
+
+  var surface = '';
+  try{ surface = (vid.getSettings && vid.getSettings().displaySurface) || ''; }catch(e){}
+  if(surface && surface !== 'monitor'){
+    SXREC.note = 'Sharing a ' + (surface === 'browser' ? 'tab' : 'window') + ', not the whole screen, so Meet may be out of frame';
+    SXREC.warn = true;
+  }
+
+  var stream = new MediaStream([vid].concat(audio));
+  var want = ['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
+  var mime = '';
+  try{ mime = want.filter(function(m){ return window.MediaRecorder && MediaRecorder.isTypeSupported(m); })[0] || ''; }catch(e){}
+  var rec;
+  try{
+    rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 5000000, audioBitsPerSecond: 128000 } : undefined);
+  }catch(e){
+    SXREC.starting = false;
+    try{ stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e2){}
+    sxRecSay('This browser cannot save the recording: ' + (e.name || 'error') + '.'); return;
+  }
+
+  SXREC.rec = rec; SXREC.stream = stream; SXREC.ac = ac; SXREC.mime = mime || (rec.mimeType || 'video/webm');
+  SXREC.chunks = []; SXREC.t0 = Date.now(); SXREC.starting = false;
+
+  rec.ondataavailable = function(ev){ if(ev.data && ev.data.size) SXREC.chunks.push(ev.data); };
+  rec.onstop = function(){ sxRecFinish(); };
+  rec.onerror = function(){ sxRecSay('The recorder stopped with an error.'); sxRecStop(); };
+  vid.onended = function(){ if(SXREC.rec) sxRecStop(); };
+
+  try{ rec.start(1000); }catch(e){ sxRecSay('The recorder would not start: ' + (e.name || 'error') + '.'); sxRecStop(); return; }
+  sxRecPaint();
+  sxRecSay(SXREC.warn ? ('Recording. ' + SXREC.note + '.') : 'Recording the whole screen.');
+}
+function sxRecToggle(){ if(SXREC.rec) sxRecStop(); else sxRecStart(); }
+
+document.addEventListener('click', function(e){
+  var t = e.target;
+  if(t.closest && t.closest('#sxRec')){
+    e.preventDefault(); e.stopPropagation();
+    sxRecToggle();
+  }
+}, true);
+window.addEventListener('beforeunload', function(e){
+  if(SXREC.rec){ e.preventDefault(); e.returnValue = 'A lesson is still recording.'; return e.returnValue; }
+});
+
 function pf(label, key, s, type, ph){
   return `<label class="pfield">${label}<input type="${type}" data-field="profile" data-k="${key}" value="${esc(s.profile[key]||'')}" placeholder="${ph||''}"></label>`;
 }
@@ -5083,8 +5248,12 @@ function openEd(world, existing){
   el.addEventListener('keydown',function(ev){
     if(ev.key==='Escape'||(ev.key==='Enter'&&(ev.ctrlKey||ev.metaKey))){ ev.preventDefault(); closeEd(true); ev.stopPropagation(); return; }
     var m=ev.ctrlKey||ev.metaKey, k=ev.key;
-    if(m && !ev.altKey && (k==='z'||k==='Z'||k==='y'||k==='Y')){
-      var isRedo = (k==='y'||k==='Y') || ev.shiftKey;
+    /* the key letter depends on the layout: on an Arabic keyboard Ctrl+Z reports "ز",
+       so the physical key (KeyZ) decides as well */
+    var kz = (k==='z'||k==='Z') || ev.code==='KeyZ';
+    var ky = (k==='y'||k==='Y') || ev.code==='KeyY';
+    if(m && !ev.altKey && (kz||ky)){
+      var isRedo = ky || ev.shiftKey;
       /* typing in the box undoes inside the box; with nothing typed yet, the board undoes */
       if(el.value!==editor.orig) return;
       ev.preventDefault(); ev.stopPropagation();
@@ -5755,8 +5924,12 @@ function openBoxText(o){
     if(ev.key==='Escape'){ ev.preventDefault(); closeBoxText(false); ev.stopPropagation(); return; }
     if(ev.key==='Enter'&&(ev.ctrlKey||ev.metaKey)){ ev.preventDefault(); closeBoxText(true); ev.stopPropagation(); return; }
     var m=ev.ctrlKey||ev.metaKey, k=ev.key;
-    if(m && !ev.altKey && (k==='z'||k==='Z'||k==='y'||k==='Y')){
-      var isRedo = (k==='y'||k==='Y') || ev.shiftKey;
+    /* the key letter depends on the layout: on an Arabic keyboard Ctrl+Z reports "ز",
+       so the physical key (KeyZ) decides as well */
+    var kz = (k==='z'||k==='Z') || ev.code==='KeyZ';
+    var ky = (k==='y'||k==='Y') || ev.code==='KeyY';
+    if(m && !ev.altKey && (kz||ky)){
+      var isRedo = ky || ev.shiftKey;
       if(el.value!==boxEd.orig) return;
       ev.preventDefault(); ev.stopPropagation();
       closeBoxText(true);
@@ -7106,9 +7279,13 @@ document.addEventListener('keydown',function(e){
      button, the canvas - Ctrl+Z belongs to the board and is never swallowed */
   var typing = tag==='textarea' || !!(t&&t.isContentEditable) ||
     (tag==='input' && !/^(color|checkbox|radio|range|file|button|submit|reset)$/i.test((t&&t.type)||'text'));
-  if(mod && !typing && /^(z|y)$/i.test(e.key||'')){
+  /* Ctrl+Z on the board, whatever keyboard layout is on: the physical key counts
+     too, because an Arabic layout reports "ز" for the same press */
+  var kz2 = /^z$/i.test(e.key||'') || e.code==='KeyZ';
+  var ky2 = /^y$/i.test(e.key||'') || e.code==='KeyY';
+  if(mod && !typing && (kz2 || ky2)){
     e.preventDefault();
-    if(e.key.toLowerCase()==='y' || e.shiftKey){ if(!redo()) toast('Nothing to redo'); }
+    if(ky2 || e.shiftKey){ if(!redo()) toast('Nothing to redo'); }
     else{ if(!undo()) toast('Nothing to undo'); }
     return;
   }
