@@ -623,6 +623,62 @@ h1,h2,.nameinput,.brand h1,.phead h2,.stage-card h2,.sum-head h2,.empty h3,.moda
 .sx-rheadbar .recbtn.on{background:rgba(255,77,85,.12);border-color:rgba(255,77,85,.38)}
 .sx-rheadbar .recbtn.on .recdot{background:#ff4d55;box-shadow:0 0 0 3px rgba(255,77,85,.16)}
 .sx-rheadbar .recbtn.on:hover{background:rgba(255,77,85,.12);border-color:rgba(255,77,85,.38)}
+/* ---------- payments: his own charcoal bar, white and red only ----------
+   The owed total and the expected-this-month total each sit in the same dark bar his
+   page already uses. Everything I add (the EGP figure, the dated rate, the change-rate
+   control) is a small box inside that bar on its right side, never a band under it. */
+.pay-hero{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;
+  margin-top:12px;padding:10px 12px;background:#26272c;border:1px solid rgba(255,77,85,.35);border-radius:14px;color:var(--ink)}
+.pay-box{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:5px;align-items:flex-start;
+  padding:10px 14px;border-radius:12px;background:#2f3036;border:1px solid rgba(255,255,255,.13)}
+.pay-box .po-lab{color:#ff9aa0}
+.pay-box .po-big{font-family:'Serif3','NNk',Georgia,serif;font-size:24px;font-weight:700;line-height:1.15;color:var(--ink)}
+.pay-hero .po-note{margin:0 0 0 auto;align-self:center;max-width:200px;font-size:11.5px;line-height:1.4;color:var(--muted)}
+@media(max-width:760px){
+  .pay-hero{flex-direction:column;align-items:stretch;gap:10px}
+  .pay-hero .po-note{margin:0;max-width:none}
+  .pay-box{flex:0 0 auto;width:100%}
+}
+.figrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.egp-row{display:inline-flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.egp-num{font-family:'Serif3','NNk',Georgia,serif;font-size:15px;font-weight:700;color:var(--ink);white-space:nowrap}
+.egp-note{font-size:10.5px;color:#ff9aa0}
+.rate-inline{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;color:#a9a9b3;
+  padding-left:12px;border-left:1px solid rgba(255,255,255,.14)}
+.rate-inline b{color:var(--ink);font-weight:700}
+.fx-btn{font:inherit;font-size:11.5px;font-weight:700;color:#ff8a90;background:transparent;
+  border:1px solid rgba(255,77,85,.4);border-radius:8px;padding:3px 9px;cursor:pointer}
+.fx-btn:hover{background:rgba(255,77,85,.14)}
+.fx-btn.fx-save{background:var(--green);border-color:var(--green);color:#fff}
+.fx-edit{color:var(--ink);font-size:12px;flex-wrap:wrap}
+.fx-edit label{display:flex;align-items:center;gap:5px;color:#a9a9b3}
+.fx-edit input{width:74px;font:inherit;font-size:12px;color:var(--ink);background:#232429;
+  border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:3px 6px}
+/* ---------- lesson card names: never cut ----------
+   The name shrinks to fit its card and wraps to a second line when even the floor
+   is too wide. The time line keeps its own row, so the card never grows and the
+   time is never pushed out of the slot. */
+.lsn{padding:3px 4px;gap:0}
+.lsn b{overflow:hidden;text-overflow:clip;white-space:nowrap;line-height:1.15;flex:0 1 auto;min-height:0}
+.lsn.fit2 b{white-space:normal;overflow-wrap:anywhere;word-break:break-word;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;max-height:2.3em}
+.lsn span{flex:none;line-height:1.1}
+.lsn.hasmark b{padding-right:13px}
+/* ---------- lesson history: closed until he opens it ---------- */
+.histhead{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
+.histhead:hover h2{color:#ff9aa0}
+.hcount{font-size:12px;font-weight:700;color:#5c5d66;background:rgba(0,0,0,.06);border-radius:999px;padding:2px 9px}
+.hchev{font-size:19px;line-height:1;color:var(--muted);transition:transform .18s ease;display:inline-block}
+.hchev.on{transform:rotate(90deg)}
+.histlist{margin-top:6px}
+/* ---------- the lesson date, one way of writing it ---------- */
+.lsndate .dval{font-size:14px;font-weight:700;color:var(--ink);background:#1d1e22;
+  border:1px solid rgba(255,255,255,.14);border-radius:9px;padding:6px 12px}
+.lsndate .dother{font-size:12px;color:var(--muted);background:transparent;border:1px dashed rgba(255,255,255,.22);
+  border-radius:9px;padding:5px 10px;cursor:pointer;font-family:inherit}
+.lsndate .dother:hover{color:var(--ink);border-color:rgba(255,255,255,.4)}
+.lsndate input.dpick{background:#1d1e22;color:#f1f1f4;border:1px solid rgba(255,255,255,.14);
+  border-radius:9px;padding:6px 9px;font:inherit;font-size:13.5px;color-scheme:dark}
 /* ---------- header link buttons ---------- */
 .linkbtns{display:flex;align-items:center;gap:8px}
 .lwrap{display:inline-flex;align-items:center}
@@ -1656,7 +1712,8 @@ body.sx-full .sx-wrap{height:100%;min-height:0}
     <h3 id="histTitle">Lesson</h3>
     <div class="histbody" id="histBody"></div>
     <div class="acts">
-      <button class="btn-main" id="histCopy">Copy</button>
+      <button class="btn-main" id="histCopy" title="Copy the lesson as a picture">Copy</button>
+      <button class="btn-soft" id="histCopyText" title="Copy the lesson as plain text">Copy text</button>
       <button class="btn-soft" id="histDel">Delete</button>
       <button class="btn-soft" id="histClose">Close</button>
     </div>
@@ -1855,6 +1912,20 @@ function migrateStudent(s){
   const tm = parseTime(s.profile.time);
   if(tm != null) s.profile.time = tLabel(tm);
   if(!Array.isArray(s.hist)) s.hist = [];
+  /* a student from before this build has no added date: take the earliest proof that he
+     existed (a finished lesson, a record in the history, a payment) so nothing real is
+     hidden, and nothing before that proof is invented either */
+  if(!s.added){
+    var proof = [];
+    (st.done || []).forEach(function(k){
+      if(String(k).indexOf(s.id + '|') === 0){ var d = String(k).split('|')[1]; if(d) proof.push(d); }
+    });
+    (s.hist || []).forEach(function(h){ if(h && h.date) proof.push(String(h.date).slice(0,10)); });
+    (st.pay || []).forEach(function(p){ if(p && p.sid === s.id && p.date) proof.push(String(p.date).slice(0,10)); });
+    proof.sort();
+    if(proof.length) s.added = proof[0];
+    else if(/^\d{4}-\d{2}-\d{2}/.test(String(s.date || ''))) s.added = String(s.date).slice(0,10);
+  }
   return s;
 }
 
@@ -1893,7 +1964,7 @@ function blankPeriod(type, min){
   return {type:type, min:min, title:'', how:'', link:'', notes:'', task:'', spent:0, remain:min*60000, done:false};
 }
 function newStudent(name, len){
-  const s = {id:uid('s'), name:name||'New student', len:len||60, autoMin:true, cur:0, screen:'plan', hw:'', date:todayISO(),
+  const s = {id:uid('s'), name:name||'New student', len:len||60, autoMin:true, cur:0, screen:'plan', hw:'', date:todayISO(), added:todayISO(),
              profile:{age:'', level:'', origin:'', residence:'', price:'', days:'', time:''}, targets:[], hist:[], rec:null,
              periods:['hifz','tilawa','tajweed','islamic'].map(t=>blankPeriod(t,15))};
   splitEven(s);
@@ -2082,8 +2153,14 @@ function renderStudents(){
 }
 
 /* ================== plan screen ================== */
+var histOpen = false;   /* the lesson history list starts closed */
 function renderPlan(){
   const s0 = S(); if(!s0) return;
+  ensureLessonDate(s0);
+  if(!s0.date){
+    const firstSlot = upcomingSlots(s0)[0];
+    if(firstSlot){ s0.date = firstSlot.date; save(); }
+  }
   const s = viewOf(s0);
   const total = totalPlanned(s);
   const ok = total === s0.len;
@@ -2199,8 +2276,11 @@ function renderPlan(){
       ${s.periods.map((p,i)=>periodCard(p,i)).join('')}
     </div>
     <div class="lsndate" style="margin-top:14px">
-      <label for="lessonDate">Lesson date</label>
-      <input type="date" id="lessonDate" value="${esc(s.date||'')}">
+      <label>Lesson date</label>
+      <span class="dval">${esc(fmtDate(s.date) || 'No date yet')}</span>
+      ${datePickerOpen ? `<input type="date" class="dpick" id="lessonDate" value="${esc(s.date||'')}" aria-label="Lesson date">
+        <button type="button" class="dother" data-act="closeDatePicker">Done</button>`
+        : `<button type="button" class="dother" data-act="openDatePicker" title="A lesson that is not on the timetable">Different date</button>`}
       <button type="button" class="dchk inline ${studentDone(s)?'on':''}" data-act="doneLesson" data-sid="${s.id}" title="${studentDone(s)?'Done. Tap to undo':'Tap when this lesson is finished'}" aria-label="Lesson done">&#10003;</button>
       <span class="dtxt">${studentDone(s)?'Done':'Tick when finished'}</span>
     </div>
@@ -2211,18 +2291,20 @@ function renderPlan(){
   </div>
 
   <div class="card" style="margin-top:18px">
-    <div class="phead" style="padding-bottom:0">
+    <div class="phead histhead" data-act="histToggle" role="button" tabindex="0" aria-expanded="${histOpen?'true':'false'}" title="${histOpen?'Hide the list':'Show the list'}">
       <h2 style="font-size:20px;margin:0">Lesson history</h2>
+      <span class="hcount">${(s.hist||[]).length} lesson${(s.hist||[]).length===1?'':'s'}</span>
       <span class="spacer"></span>
       <span style="font-size:13px;color:var(--muted)">Every finished lesson is kept here</span>
+      <span class="hchev ${histOpen?'on':''}">›</span>
     </div>
-    <div class="histlist">
+    ${histOpen ? `<div class="histlist">
       ${(s.hist||[]).length ? s.hist.map(h=>`<button class="hrow" data-act="openHist" data-hid="${h.id}">
         <span class="hd">${fmtDate(h.date)}</span>
         <span class="hm">${h.len} min${h.spent?' · '+h.spent+' min used':''} · ${h.periods.length} period${h.periods.length===1?'':'s'}</span>
         <span class="arrow">›</span>
       </button>`).join('') : `<p class="muted" style="margin:10px 0 0">Nothing recorded yet. Finish a lesson and its record lands here.</p>`}
-    </div>
+    </div>` : ''}
   </div>`;
 
   renderStudents();
@@ -2232,6 +2314,22 @@ function renderPlan(){
 
 /* The phone number is data only. The chat icon carries its own link, pasted by him,
    because he opens groups and not only private chats. */
+document.addEventListener('click', function(e){
+  var h = e.target.closest && e.target.closest('[data-act="histToggle"]');
+  if(!h) return;
+  e.preventDefault();
+  histOpen = !histOpen;
+  renderPlan();
+});
+document.addEventListener('keydown', function(e){
+  if(e.key !== 'Enter' && e.key !== ' ') return;
+  var h = e.target.closest && e.target.closest('[data-act="histToggle"]');
+  if(!h) return;
+  e.preventDefault();
+  histOpen = !histOpen;
+  renderPlan();
+});
+
 var WA_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.03c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.03.24-3.47-.72-2.94-1.16-4.8-4.2-4.94-4.4-.14-.2-1.17-1.56-1.17-2.98s.74-2.11 1-2.4c.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.81 1.98.88 2.12.07.14.12.31.02.5-.1.19-.15.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.29-.12.57.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.45.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.65.78 1.93.92.29.14.48.21.55.33.07.12.07.7-.17 1.38z"/></svg>';
 var PENCIL_SVG = '<svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>';
 function chatLink(raw){
@@ -2441,6 +2539,208 @@ document.addEventListener('click', function(e){
 window.addEventListener('beforeunload', function(e){
   if(SXREC.rec){ e.preventDefault(); e.returnValue = 'A lesson is still recording.'; return e.returnValue; }
 });
+window.addEventListener('resize', function(){ if(typeof fitLessonNames === 'function') fitLessonNames(); });
+if(document.fonts && document.fonts.ready){ document.fonts.ready.then(function(){ if(typeof fitLessonNames === 'function') fitLessonNames(); }); }
+
+
+/* ============ Egyptian pounds, and expected income for this month ============
+   The rate comes from open.er-api.com, a free key-less feed. It is fetched on every
+   open, so the figure is as fresh as the last time he looked. The last good answer is
+   kept, so with no connection the figure still shows with the date of its rate. He can
+   type a rate by hand and it stays until he goes back to the live rate. */
+var FX_KEY = 'lesson-board-fx-v1';
+var FX_URL = 'https://open.er-api.com/v6/latest/USD';
+var FX = {busy:false, editOpen:false};
+function fxEl(id){ return document.getElementById(id); }
+function fxLoad(){
+  try{
+    var raw = JSON.parse(localStorage.getItem(FX_KEY) || 'null');
+    if(raw && typeof raw === 'object') return raw;
+  }catch(e){}
+  return {cache:null, manual:null};
+}
+function fxSave(obj){
+  try{ localStorage.setItem(FX_KEY, JSON.stringify(obj)); }catch(e){}
+}
+function fxDate(ms){
+  try{ return new Date(ms).toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'}); }catch(e){ return ''; }
+}
+function fxRates(){
+  var fxs = fxLoad();
+  if(fxs.manual && fxs.manual.usdEgp){
+    return {usdEgp:fxs.manual.usdEgp, gbpEgp:fxs.manual.gbpEgp, manual:true, at:fxs.manual.at, perUsd:null};
+  }
+  if(fxs.cache && fxs.cache.perUsd && fxs.cache.perUsd.EGP){
+    var p = fxs.cache.perUsd;
+    return {usdEgp:p.EGP, gbpEgp:(p.GBP ? p.EGP/p.GBP : null), manual:false, at:fxs.cache.at, perUsd:p};
+  }
+  return null;
+}
+function fxEnsure(){
+  var fxs = fxLoad();
+  if(fxs.manual) return;                       /* a hand-typed rate wins over the feed */
+  if(FX.busy || !navigator.onLine) return;
+  if(FX.fetchedThisLoad) return;               /* one request per open, not one per render */
+  FX.busy = true; FX.fetchedThisLoad = true;
+  fetch(FX_URL, {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){
+    FX.busy = false;
+    if(!j || j.result !== 'success' || !j.rates || !j.rates.EGP){ FX.fetchedThisLoad = false; return; }
+    var at = (j.time_last_update_unix ? j.time_last_update_unix*1000 : Date.now());
+    fxSave({cache:{perUsd:j.rates, at:at, got:Date.now()}, manual:(fxLoad().manual || null)});
+    if(fxEl('screen-payments') && fxEl('screen-payments').classList.contains('on')) renderPayments();
+  }).catch(function(){ FX.busy = false; FX.fetchedThisLoad = false; });
+}
+function fxEgp(amount, cur, R){
+  if(!amount) return 0;
+  cur = String(cur || '').toUpperCase();
+  if(cur === 'EGP') return amount;
+  if(R.manual && (cur === 'USD' || cur === 'GBP')) return amount * (cur === 'USD' ? R.usdEgp : R.gbpEgp);
+  if(R.perUsd && R.perUsd[cur] && R.perUsd.EGP) return amount * (R.perUsd.EGP / R.perUsd[cur]);
+  return null;
+}
+function fxTotal(byCur){
+  var R = fxRates();
+  if(!R) return {total:null, missing:Object.keys(byCur).filter(function(c){ return Math.abs(byCur[c]) > 0.004; }), R:null};
+  var total = 0, missing = [], any = false;
+  Object.keys(byCur).forEach(function(c){
+    var v = fxEgp(byCur[c], c, R);
+    if(v === null){ if(Math.abs(byCur[c]) > 0.004) missing.push(c); }
+    else { total += v; any = true; }
+  });
+  return {total: any ? total : 0, missing: missing, R: R};
+}
+function sxEgpCard(byCur){
+  var t = fxTotal(byCur);
+  if(!t.R){
+    return '<span class="egp-row"><b class="egp-num">&mdash; EGP</b>'+
+      '<button type="button" class="fx-btn" data-fx="edit">Set the rate</button></span>';
+  }
+  var amt = (t.total === null) ? '&mdash;' : Math.round(t.total).toLocaleString('en-US');
+  var note = t.missing.length ? '<span class="egp-note">'+esc(t.missing.join(', '))+' has no rate</span>' : '';
+  return '<span class="egp-row"><b class="egp-num">&asymp; '+amt+' EGP</b>'+note+'</span>';
+}
+function sxRateLine(){
+  var R = fxRates(), fxs = fxLoad();
+  if(FX.editOpen){
+    var usd = R ? R.usdEgp.toFixed(2) : '';
+    var gbp = (R && R.gbpEgp) ? R.gbpEgp.toFixed(2) : '';
+    return '<span class="rate-inline fx-edit">'+
+      '<label>1 USD = <input type="number" step="any" min="0" id="fxUsd" value="'+esc(usd)+'" aria-label="Egyptian pounds per US dollar"> EGP</label>'+
+      '<label>1 GBP = <input type="number" step="any" min="0" id="fxGbp" value="'+esc(gbp)+'" aria-label="Egyptian pounds per pound sterling"> EGP</label>'+
+      '<button type="button" class="fx-btn fx-save" data-fx="save">Save</button>'+
+      '<button type="button" class="fx-btn" data-fx="cancel">Cancel</button>'+
+      (fxs.manual ? '<button type="button" class="fx-btn" data-fx="auto">Use the live rate</button>' : '')+
+      '</span>';
+  }
+  if(!R){
+    return '<span class="rate-inline"><span>No rate yet</span>'+
+      '<button type="button" class="fx-btn" data-fx="edit">Set rate</button></span>';
+  }
+  var head = R.manual ? 'Hand-set rate' : fxDate(R.at);
+  var rates = [];
+  rates.push('$1 = <b>'+R.usdEgp.toFixed(2)+'</b>');
+  if(R.gbpEgp) rates.push('&pound;1 = <b>'+R.gbpEgp.toFixed(2)+'</b>');
+  return '<span class="rate-inline"><span><b>'+head+'</b> &middot; '+rates.join(' &middot; ')+'</span>'+
+    '<button type="button" class="fx-btn" data-fx="edit">Change rate</button></span>';
+}
+document.addEventListener('click', function(e){
+  var b = e.target.closest && e.target.closest('[data-fx]');
+  if(!b) return;
+  e.preventDefault(); e.stopPropagation();
+  var act = b.getAttribute('data-fx');
+  if(act === 'edit'){ FX.editOpen = true; renderPayments(); return; }
+  if(act === 'cancel'){ FX.editOpen = false; renderPayments(); return; }
+  if(act === 'auto'){
+    var fxs0 = fxLoad(); fxs0.manual = null; fxSave(fxs0); FX.editOpen = false;
+    if(typeof toast === 'function') toast('Back to the live rate');
+    renderPayments(); fxEnsure(); return;
+  }
+  if(act === 'save'){
+    var u = parseFloat((fxEl('fxUsd') || {}).value), g = parseFloat((fxEl('fxGbp') || {}).value);
+    if(!(u > 0)){ if(typeof toast === 'function') toast('Type the rate for the dollar first'); return; }
+    var fxs = fxLoad();
+    fxs.manual = {usdEgp:u, gbpEgp:(g > 0 ? g : null), at:Date.now()};
+    fxSave(fxs); FX.editOpen = false;
+    if(typeof toast === 'function') toast('Rate set by hand: $1 = ' + u + ' EGP');
+    renderPayments(); return;
+  }
+}, true);
+
+/* expected income for the Cairo month we are in, straight off the timetable:
+   every scheduled lesson this month (regular, moved, extra) at the student's price,
+   minus the ones cancelled on their date. Rebuilt on every render, so adding or
+   removing a lesson or a student moves it immediately. */
+function expectedMonth(){
+  var t = cairoToday();
+  var key = t.y + '-' + String(t.mo).padStart(2,'0');
+  var byCur = {};
+  for(var o = -6; o <= 6; o++){
+    var wl = weekLessons(o);
+    wl.out.forEach(function(l){
+      if(!l.sid || l.cancelled) return;
+      if(String(l.date).slice(0,7) !== key) return;
+      var f = studentById(l.sid); if(!f) return;
+      var fee = feeOf(f.s); if(!(fee.amt > 0)) return;
+      var c = fee.cur || 'USD';
+      byCur[c] = r2((byCur[c] || 0) + moneyFor(l.dur, fee.amt));
+    });
+  }
+  return {key:key, byCur:byCur};
+}
+fxEnsure();
+
+/* ---- fit every lesson name into its card: shrink first, wrap second ---- */
+function sxFits(el){ return el.scrollWidth <= el.clientWidth + 0.5; }
+function sxNameClipped(card, sp){
+  var cr = card.getBoundingClientRect(), sr = sp.getBoundingClientRect();
+  return sr.bottom > cr.bottom - 1;
+}
+function fitLessonTime(card){
+  var sp = card.querySelector('span'); if(!sp) return;
+  var full = sp.textContent;
+  var star = /\s\*$/.test(full) ? ' *' : '';
+  var core = star ? full.slice(0, -2) : full;
+  var startOnly = core.split('–')[0] + star;
+  sp.style.whiteSpace = 'nowrap';
+  sp.textContent = full;
+  sp.style.fontSize = '10.5px';
+  var size = 10.5, guard = 0;
+  while(!sxFits(sp) && size > 9 && guard++ < 12){ size -= 0.5; sp.style.fontSize = size + 'px'; }
+  if(!sxFits(sp)){
+    sp.textContent = startOnly;
+    sp.style.fontSize = '10.5px';
+    size = 10.5; guard = 0;
+    while(!sxFits(sp) && size > 8.5 && guard++ < 12){ size -= 0.5; sp.style.fontSize = size + 'px'; }
+  }
+}
+function fitLessonNames(){
+  var cards = document.querySelectorAll('#sched .lsn');
+  Array.prototype.forEach.call(cards, function(card){
+    var b = card.querySelector('b'), sp = card.querySelector('span');
+    if(!b) return;
+    var BASE = 11.5, ONELINE_FLOOR = 9, WRAP_FLOOR = 7;
+    card.classList.remove('fit2');
+    b.style.whiteSpace = 'nowrap';
+    var size = BASE, guard = 0;
+    b.style.fontSize = size + 'px';
+    while(b.scrollWidth > b.clientWidth + 0.5 && size > ONELINE_FLOOR && guard++ < 40){
+      size -= 0.5;
+      b.style.fontSize = size + 'px';
+    }
+    if(b.scrollWidth > b.clientWidth + 0.5){
+      card.classList.add('fit2');
+      b.style.whiteSpace = '';
+      if(size > ONELINE_FLOOR) size = ONELINE_FLOOR;
+      b.style.fontSize = size + 'px';
+      var guard2 = 0;
+      while((b.scrollHeight > b.clientHeight + 0.5 || sxNameClipped(card, sp)) && size > WRAP_FLOOR && guard2++ < 20){
+        size -= 0.5;
+        b.style.fontSize = size + 'px';
+      }
+    }
+    fitLessonTime(card);
+  });
+}
 
 function pf(label, key, s, type, ph){
   return `<label class="pfield">${label}<input type="${type}" data-field="profile" data-k="${key}" value="${esc(s.profile[key]||'')}" placeholder="${ph||''}"></label>`;
@@ -2736,6 +3036,141 @@ function histText(h, s){
   return L.join('\n');
 }
 let histCur = null;
+/* ---- Copy puts the lesson card on the clipboard as a picture ----
+   The modal is re-rendered into an SVG with the page's own stylesheet inlined, drawn
+   onto a canvas at twice its size, and written to the clipboard as a PNG. Where the
+   clipboard refuses an image (an insecure origin, or a browser without the image
+   clipboard), the same PNG is downloaded instead and he is told which happened. */
+function histCardPNG(cb){
+  var modal = document.querySelector('#ovlHist .modal');
+  if(!modal){ cb(null); return; }
+  var host = document.createElement('div');
+  host.setAttribute('style','position:fixed;left:-99999px;top:0;background:#26272c');
+  var clone = modal.cloneNode(true);
+  var acts = clone.querySelector('.acts'); if(acts) acts.parentNode.removeChild(acts);
+  clone.style.width = modal.getBoundingClientRect().width + 'px';
+  clone.style.margin = '0';
+  clone.style.boxShadow = 'none';
+  clone.style.maxHeight = 'none';
+  clone.style.overflow = 'visible';
+  host.appendChild(clone);
+  document.body.appendChild(host);
+  var w = Math.ceil(clone.getBoundingClientRect().width);
+  var h = Math.ceil(clone.getBoundingClientRect().height) + 90;   /* room for a font to reflow, trimmed off after */
+  var css = '';
+  for(var i = 0; i < document.styleSheets.length; i++){
+    try{
+      var rules = document.styleSheets[i].cssRules;
+      for(var j = 0; j < rules.length; j++) css += rules[j].cssText + '\n';
+    }catch(e){}
+  }
+  var body = new XMLSerializer().serializeToString(clone);
+  document.body.removeChild(host);
+  var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '">' +
+    '<foreignObject x="0" y="0" width="' + w + '" height="' + h + '">' +
+    '<div xmlns="http://www.w3.org/1999/xhtml" style="margin:0;padding:0;background:#26272c">' +
+    '<style>' + css + '</style>' + body + '</div></foreignObject></svg>';
+  var img = new Image();
+  img.onload = function(){
+    try{
+      var cv = document.createElement('canvas');
+      cv.width = w * 2; cv.height = h * 2;
+      var ctx = cv.getContext('2d');
+      ctx.fillStyle = '#26272c';
+      ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.drawImage(img, 0, 0, cv.width, cv.height);
+      cv = sxTrimBottom(cv, w * 2);
+      if(cv.toBlob) cv.toBlob(function(b){ cb(b); }, 'image/png');
+      else {
+        var d = cv.toDataURL('image/png').split(',')[1];
+        var bin = atob(d), arr = new Uint8Array(bin.length);
+        for(var k = 0; k < bin.length; k++) arr[k] = bin.charCodeAt(k);
+        cb(new Blob([arr], {type:'image/png'}));
+      }
+    }catch(e){ cb(null); }
+  };
+  img.onerror = function(){ cb(null); };
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+/* the picture is drawn a little taller than measured so nothing is ever cut;
+   the empty rows under the box are trimmed off here */
+function sxTrimBottom(cv, keepWidth){
+  try{
+    var ctx = cv.getContext('2d');
+    var data = ctx.getImageData(0, 0, cv.width, cv.height).data;
+    var bg = [0x26, 0x27, 0x2c], last = cv.height - 1;
+    for(var y = cv.height - 1; y >= 0; y--){
+      var row = y * cv.width * 4, differs = false;
+      for(var x = 0; x < cv.width; x += 4){
+        var i = row + x * 4;
+        if(Math.abs(data[i] - bg[0]) > 3 || Math.abs(data[i+1] - bg[1]) > 3 || Math.abs(data[i+2] - bg[2]) > 3){ differs = true; break; }
+      }
+      if(differs){ last = y; break; }
+    }
+    var outH = Math.min(cv.height, last + 12);
+    if(outH >= cv.height) return cv;
+    var out = document.createElement('canvas');
+    out.width = keepWidth || cv.width; out.height = outH;
+    out.getContext('2d').drawImage(cv, 0, 0);
+    return out;
+  }catch(e){ return cv; }
+}
+function saveLessonPNG(blob, name){
+  try{
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} }, 3000);
+    return true;
+  }catch(e){ return false; }
+}
+function histFileName(s, h){
+  var who = String((s && s.name) || 'lesson').replace(/[^\w\-]+/g, '-');
+  return 'lesson-' + who + '-' + String(h.date || '').slice(0, 10) + '.png';
+}
+function copyHistImage(){
+  var s = S(); var h = s && (s.hist || []).find(function(x){ return x.id === histCur; });
+  if(!h) return;
+  var btn = $('histCopy');
+  if(btn) btn.textContent = 'Making the picture…';
+  histCardPNG(function(blob){
+    if(!blob){
+      if(btn) btn.textContent = 'Copy';
+      var txt = histText(h, s);
+      if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).catch(function(){ fallbackCopy(txt, function(){}); });
+      else fallbackCopy(txt, function(){});
+      toast('The picture could not be made here — copied the text instead');
+      return;
+    }
+    var doneImage = function(){
+      if(btn) btn.textContent = 'Copied as a picture ✓';
+      setTimeout(function(){ if(btn) btn.textContent = 'Copy'; }, 2200);
+      toast('Copied as a picture — paste it into WhatsApp');
+    };
+    var toDownload = function(){
+      var ok = saveLessonPNG(blob, histFileName(s, h));
+      if(btn) btn.textContent = ok ? 'Saved as a picture ✓' : 'Copy';
+      setTimeout(function(){ if(btn) btn.textContent = 'Copy'; }, 2200);
+      toast(ok ? 'This browser will not put a picture on the clipboard, so it was saved as a PNG' : 'Could not copy the picture here');
+    };
+    if(navigator.clipboard && window.ClipboardItem && window.isSecureContext){
+      try{
+        navigator.clipboard.write([new ClipboardItem({'image/png': blob})]).then(doneImage).catch(toDownload);
+      }catch(e){ toDownload(); }
+    } else toDownload();
+  });
+}
+function copyHistText(){
+  var s = S(); var h = s && (s.hist || []).find(function(x){ return x.id === histCur; });
+  if(!h) return;
+  var txt = histText(h, s);
+  var btn = $('histCopyText');
+  var done = function(){ if(btn){ btn.textContent = 'Copied ✓'; setTimeout(function(){ btn.textContent = 'Copy text'; }, 1800); } };
+  if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(done).catch(function(){ fallbackCopy(txt, done); });
+  else fallbackCopy(txt, done);
+}
+
 function openHist(hid){
   const s = S(); if(!s) return;
   const h = (s.hist||[]).find(x=>x.id===hid); if(!h) return;
@@ -2967,7 +3402,7 @@ document.addEventListener('input', e=>{
   }
   if(el.dataset.field === 'target'){ dOf(s).targets[+el.dataset.tid] = el.value; paintBar(); return; }
   if(el.id === 'customLen'){ const v = Math.max(10,Math.min(180, parseInt(el.value||'0',10)||0)); if(v){ dOf(s).len = v; paintBar(); } return; }
-  if(el.id === 'lessonDate'){ if(/^\d{4}-\d{2}-\d{2}$/.test(el.value)){ s.date = el.value; save(); renderPlan(); } return; }
+  if(el.id === 'lessonDate'){ if(/^\d{4}-\d{2}-\d{2}$/.test(el.value)){ s.date = el.value; dateChosen[s.id] = 1; datePickerOpen = false; save(); renderPlan(); } return; }
   if(el.id === 'hwBox' || el.id === 'hwPlan'){ s.hw = el.value; save(); return; }
   if(el.id === 'taskBox'){ const p=s.periods[s.cur]; if(p){ p.task = el.value; } save(); return; }
   if(el.id === 'notes'){ const p=s.periods[s.cur]; if(p){ p.notes = el.value; const h=$('saveHint'); if(h){ h.textContent='saving…'; clearTimeout(window._sh); window._sh=setTimeout(()=>{ h.textContent='saved ✓'; setTimeout(()=>h.textContent='auto-saved',1600); },350);} } save(); return; }
@@ -3155,16 +3590,8 @@ document.addEventListener('click', e=>{
   if(b.id === 'linkRemove'){ $('linkUrl').value = ''; saveLink(); return; }
   if(b.id === 'linkNo'){ $('ovlLink').classList.remove('on'); return; }
   if(b.id === 'histClose'){ $('ovlHist').classList.remove('on'); return; }
-  if(b.id === 'histCopy'){
-    const s = S(); const h = s && (s.hist||[]).find(x=>x.id===histCur);
-    if(h){
-      const txt = histText(h, s);
-      const done = ()=>{ $('histCopy').textContent = 'Copied ✓'; setTimeout(()=>$('histCopy').textContent='Copy',1800); };
-      if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt,done)); }
-      else fallbackCopy(txt,done);
-    }
-    return;
-  }
+  if(b.id === 'histCopy'){ copyHistImage(); return; }
+  if(b.id === 'histCopyText'){ copyHistText(); return; }
   if(b.id === 'histDel'){
     const s = S(); if(!s) return;
     const h = (s.hist||[]).find(x=>x.id===histCur); if(!h) return;
@@ -3201,21 +3628,62 @@ function isDone(l){
   return d.indexOf(dkey(l.sid, l.date)) > -1 || d.indexOf(l.id + '|' + l.date) > -1;
 }
 /* quick picks: this student's lessons on the grid around now (regular, extra and moved ones), so the tick lands on the right date */
-function lessonDateChips(s){
-  let items = [];
-  try{
-    const seen = new Set();
-    for(let o = 0; o <= 1; o++){
-      weekLessons(o).out.forEach(l=>{
-        if(l.sid !== s.id || l.cancelled) return;
-        const k = l.date + '|' + l.start;
-        if(seen.has(k)) return; seen.add(k);
-        items.push(l);
+var datePickerOpen = false;   /* the calendar only appears when he asks for it */
+var dateChosen = {};          /* a date he picked himself is never moved on him */
+function sxToday(){ return todayISO(); }
+/* the student's own next scheduled slots: today and forward, in date order */
+function upcomingSlots(s){
+  var today = sxToday(), items = [], seen = {};
+  for(var o = 0; o <= 3; o++){
+    try{
+      weekLessons(o).out.forEach(function(l){
+        try{
+          if(l.sid !== s.id || l.cancelled) return;
+          if(String(l.date) < today) return;
+          var k = l.date + '|' + l.start;
+          if(seen[k]) return; seen[k] = 1;
+          items.push(l);
+        }catch(e){}
       });
-    }
-  }catch(e){ items = []; }
+    }catch(e){}
+  }
+  items.sort(function(a,b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : a.start - b.start; });
+  return items;
+}
+/* every date this student has a slot on, past and ahead */
+function studentSlotDates(s){
+  var out = [], seen = {};
+  for(var o = -8; o <= 3; o++){
+    try{
+      weekLessons(o).out.forEach(function(l){
+        try{
+          if(l.sid !== s.id || l.cancelled) return;
+          if(seen[l.date]) return; seen[l.date] = 1; out.push(l.date);
+        }catch(e){}
+      });
+    }catch(e){}
+  }
+  out.sort();
+  return out;
+}
+/* the lesson date comes from the lesson being recorded, never from today:
+   a date that is one of his slots is kept as it is; an empty or stale one becomes the
+   next slot he has (today's slot first). He only picks a date himself when the lesson
+   is not on the timetable at all. */
+function ensureLessonDate(s){
+  try{
+    if(!s) return;
+    if(dateChosen[s.id]) return;
+    var slots = studentSlotDates(s);
+    if(s.date && slots.indexOf(s.date) > -1) return;
+    var up = upcomingSlots(s);
+    if(up.length){ s.date = up[0].date; save(); return; }
+    if(slots.length){ s.date = slots[slots.length-1]; save(); }
+  }catch(e){}
+}
+function lessonDateChips(s){
+  const items = upcomingSlots(s);
   if(!items.length) return '';
-  items.sort((a,b)=> a.date < b.date ? -1 : a.date > b.date ? 1 : a.start - b.start);
   return '<div class="lchips"><span class="muted tiny">Pick the lesson date:</span>' + items.map(l=>
     `<button type="button" class="lchip ${l.date===s.date?'on':''} ${(st.done||[]).indexOf(dkey(s.id,l.date))>-1?'dn':''}" data-act="pickLessonDate" data-date="${l.date}">${esc(fmtDate(l.date).replace(/ \d{4}$/,''))} · ${tLabel(l.start)}${l.exc?' · extra':''}${(st.done||[]).indexOf(dkey(s.id,l.date))>-1?' ✓':''}</button>`).join('') + '</div>';
 }
@@ -3255,6 +3723,8 @@ function toggleDone(sid){
   const k = dkey(sid, s.date), i = st.done.indexOf(k);
   if(i > -1){ st.done.splice(i,1); }
   else {
+    const already = (s.hist || []).some(h=>String(h.date).slice(0,10) === s.date);
+    if(already && !confirm('You already have a lesson recorded for ' + s.name + ' on ' + fmtDate(s.date) + '. Record another one for the same day?')) return;
     if(!lessonOnGrid(sid, s.date)) toast('No lesson is on the schedule for ' + s.date + '. Ticked anyway. Pick the right date above if this was wrong.');
     st.done.push(k);
     recordDoneLesson(s);
@@ -3351,6 +3821,7 @@ function cardSlots(s, dates){
     const cm = cp.H*60 + cp.M;
     const item = {sid:s.id, name:s.name, dur:dur, start:cm, wd:cp.wd, date:isoKey(cp.y,cp.mo,cp.d),
                   cw:cp, localDay:D.wd, localDate:D.key, tz:tz, local:start, srcDay:D.wd};
+    if(s.added && item.date < s.added) return;              /* nothing before the student was added */
     if(cp.wd === 'Fri') outside.push(item);                 /* Friday is off */
     else if(cm < GRID_START || cm > GRID_END) outside.push(item);
     else slots.push(item);
@@ -3464,7 +3935,7 @@ function renderSchedule(){
           const conv = l.tz && l.tz !== CAIRO_TZ;
           const tip = `${l.cancelled?'CANCELLED on this date - ':(l.exc?'EXTRA this date - ':'')}${l.name||'Student'} — ${tLabel(l.start)} to ${tLabel(l.start+l.dur)} Cairo · ${l.dur} min${l.wid?' · '+wpName(l.wid):''}${conv?' · his '+convLine(l):''}`;
           const short = String(l.name||'Student').split(' ')[0];
-          return `<button class="lsn ${conv?'conv':''} ${l.cancelled?'cx':''} ${l.exc?'xtra':''}" data-act="editLesson" data-lid="${l.id}" title="${esc(tip)}"
+          return `<button class="lsn ${conv?'conv':''} ${l.cancelled?'cx':''} ${l.exc?'xtra':''} ${(!l.cancelled && isDone(l))?'hasmark':''}" data-act="editLesson" data-lid="${l.id}" title="${esc(tip)}"
              style="left:calc(var(--cw) * ${col});width:calc(var(--cw) * ${cols} - 3px);top:${l._lane*LANE_H+5}px">
              <b>${esc(short)}</b><span>${tShort(l.start)}–${tShort(l.start+l.dur)}${conv?' *':''}</span>
            </button>${(!l.cancelled && isDone(l))?`<span class="dmark" title="Done" style="left:calc(var(--cw) * ${col} + var(--cw) * ${cols} - 20px);top:${l._lane*LANE_H+(cols<1.6?8:LANE_H-22)}px">&#10003;</span>`:''}`;
@@ -3474,6 +3945,9 @@ function renderSchedule(){
   });
 
   $('sched').innerHTML = html;
+  fitLessonNames();
+  if(window.__fitT) clearTimeout(window.__fitT);
+  window.__fitT = setTimeout(fitLessonNames, 60);
 
   const og = $('outgrid');
   if(og){
@@ -3499,6 +3973,7 @@ function renderSchedule(){
 
 function showSchedule(){
   renderSchedule();
+  setTimeout(fitLessonNames, 120);
   ['plan','run','summary','payments','session'].forEach(k=>$('screen-'+k).classList.remove('on'));
   $('screen-schedule').classList.add('on');
   window.scrollTo({top:0,behavior:'smooth'});
@@ -3694,7 +4169,9 @@ document.addEventListener('click', e=>{
   if(act === 'newLesson'){ openLesson(null, todayKey(), null); return; }
   if(act === 'editLesson'){ openLesson(b.dataset.lid); return; }
   if(act === 'doneLesson'){ toggleDone(b.dataset.sid); return; }
-  if(act === 'pickLessonDate'){ const s = S(); if(s){ s.date = b.dataset.date; save(); renderPlan(); } return; }
+  if(act === 'pickLessonDate'){ const s = S(); if(s){ s.date = b.dataset.date; dateChosen[s.id] = 1; datePickerOpen = false; save(); renderPlan(); } return; }
+  if(act === 'openDatePicker'){ datePickerOpen = true; renderPlan(); const el = document.getElementById('lessonDate'); if(el && el.focus) el.focus(); return; }
+  if(act === 'closeDatePicker'){ datePickerOpen = false; renderPlan(); return; }
   if(act === 'fillFromCards'){ fillFromCards(); return; }
   if(act === 'wk'){
     const n = +b.dataset.n;
@@ -3868,7 +4345,12 @@ function payInfo(s){
   return {f:f, n:keys.length, mins:mins, earned:r2(earned), paid:r2(paid), owed:r2(earned-paid), pays:pays, byMonth:byMonth};
 }
 function curSum(map){
-  const ks = Object.keys(map).filter(c=>Math.abs(map[c])>0.004);
+  const ORDER = ['USD','GBP','EUR','EGP'];
+  const ks = Object.keys(map).filter(c=>Math.abs(map[c])>0.004).sort(function(a,b){
+    const ia = ORDER.indexOf(a), ib = ORDER.indexOf(b);
+    if(ia > -1 || ib > -1) return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+    return a < b ? -1 : (a > b ? 1 : 0);
+  });
   if(!ks.length) return '0';
   return ks.map(c=>fmtMoney(r2(map[c]), c)).join(' + ');
 }
@@ -3929,13 +4411,28 @@ function renderPayments(){
     </div>`;
   }).join('');
   const months = Object.keys(mon).sort().reverse().map(mk=>`<div class="po-m"><b>${monthLabel(mk)}</b><span>${mon[mk].n} lesson${mon[mk].n===1?'':'s'}</span><span>Earned <b>${curSum(mon[mk].earned)}</b></span><span>Received <b>${curSum(mon[mk].got)}</b></span><span>Remaining <b>${curSum(mon[mk].rem)}</b></span></div>`).join('');
-  box.innerHTML = `<div class="po-top"><div><div class="po-lab">Owed now, all students</div><div class="po-big">${curSum(owedTot)}</div></div>
-      <div class="po-note">Counts ticked lessons. Unpaid amounts carry over until you press Paid.</div></div>
+  const exp = expectedMonth();
+  box.innerHTML = `
+    <div class="pay-hero">
+      <div class="pay-box">
+        <div class="po-lab">Owed now, all students</div>
+        <div class="po-big">${curSum(owedTot)}</div>
+        <div class="figrow">${sxEgpCard(owedTot)}${sxRateLine()}</div>
+      </div>
+      <div class="pay-box">
+        <div class="po-lab">Expected this month &middot; ${monthLabel(exp.key)}</div>
+        <div class="po-big">${curSum(exp.byCur)}</div>
+        <div class="figrow">${sxEgpCard(exp.byCur)}</div>
+      </div>
+      <div class="po-note">Every lesson on the timetable this month at each student's price. It follows any lesson or student you add or remove.</div>
+    </div>
     <div class="pogrid">${cards || '<p class="muted">No students yet.</p>'}</div>
     ${months ? `<div class="po-mon"><h3>By month</h3>${months}</div>` : ''}`;
+  setTimeout(fxEnsure, 50);
 }
 function showPayments(){
   renderPayments();
+  if(typeof fxEnsure === 'function') fxEnsure();
   ['plan','run','summary','schedule','session'].forEach(k=>$('screen-'+k).classList.remove('on'));
   $('screen-payments').classList.add('on');
   window.scrollTo({top:0});
@@ -4000,6 +4497,7 @@ function bpNorm(p){
       if(typeof out.cur !== 'number') out.cur = 0;
       if(!out.screen) out.screen = 'plan';
       if(!out.hw) out.hw = '';
+      if(!s.added) delete out.added;   /* an old backup knows no added date: no cut-off */
       return out;
     });
     return {id: w.id || uid('w'), name: String(w.name||'Workplace'), students: students};
