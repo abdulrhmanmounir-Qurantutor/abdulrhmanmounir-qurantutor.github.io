@@ -700,6 +700,31 @@ h1,h2,.nameinput,.brand h1,.phead h2,.stage-card h2,.sum-head h2,.empty h3,.moda
 .lbtn[data-k]:hover{border-color:var(--lc);filter:brightness(1.07)}
 .lbtn.add[data-k]{background:rgba(255,255,255,.05);border-style:dashed;border-color:var(--lc);color:var(--lc);text-shadow:none}
 .lbtn.add[data-k] .sub{color:var(--lc);opacity:.85}
+/* ---------- per-workplace Zoom: the button wears the workplace's colour ---------- */
+.lbtn.wpzoom{--lc:#0d84fc;--lct:#ffffff;padding:6px 14px;max-width:240px}
+.lbtn.wpzoom .sub{font-size:10.5px;font-weight:600;color:inherit;opacity:.9;margin-top:2px;
+  max-width:214px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbtn.wpzoom.add .sub{opacity:.85}
+.wpz-list{display:flex;flex-direction:column;gap:10px;margin:4px 0 18px;max-height:52vh;overflow:auto;padding-right:2px}
+.wpz-row{display:grid;grid-template-columns:136px 1fr 1fr;gap:10px;align-items:center}
+.wpz-row .po-wp{justify-self:start}
+.wpz-row input{width:100%;background:#1d1e22;color:#f1f1f4;border:1px solid rgba(255,255,255,.14);
+  border-radius:10px;padding:8px 10px;font:inherit;font-size:13.5px}
+.wpz-row input::placeholder{color:#8b8c96}
+.wpz-hint{margin:0 0 10px !important;font-size:12.5px}
+.zpk-list{display:flex;flex-direction:column;gap:8px;margin:2px 0 18px}
+.zpk-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 13px;
+  border-radius:13px;border:1px solid rgba(255,255,255,.13);background:#22232a;color:var(--ink);
+  cursor:pointer;font:inherit;transition:border-color .12s,background .12s}
+.zpk-row:hover{border-color:rgba(255,255,255,.34);background:#2a2b33}
+.zpk-txt{display:flex;flex-direction:column;min-width:0}
+.zpk-who{font-weight:700;font-size:14px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zpk-acct{font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
+@media (max-width:760px){
+  .wpz-row{grid-template-columns:1fr}
+  .lbtn.wpzoom{max-width:200px}
+  .linkbtns{flex-wrap:wrap;justify-content:flex-end;row-gap:8px}
+}
 
 /* ---------- white page, dark panels ---------- */
 body{background:#ffffff !important}
@@ -1758,6 +1783,30 @@ body.sx-full .sx-wrap{height:100%;min-height:0}
   </div>
 </div>
 
+<div class="ovl" id="ovlZoomPick">
+  <div class="modal">
+    <h3>Which academy?</h3>
+    <p class="wpz-hint">Pick the academy's Zoom. The account it should be signed in as is shown under it.</p>
+    <div class="zpk-list" id="zpkList"></div>
+    <div class="acts">
+      <button class="btn-soft" id="zpkEdit">Set links</button>
+      <button class="btn-soft" id="zpkNo">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="ovl" id="ovlWpZoom">
+  <div class="modal wide">
+    <h3>Zoom links</h3>
+    <p class="wpz-hint">Only the academies you use Zoom with need a link. Paste each one's link once and type the account it should be signed in as; the Zoom button then asks you which of them to open.</p>
+    <div class="wpz-list" id="wpzList"></div>
+    <div class="acts">
+      <button class="btn-main" id="wpzSave">Save</button>
+      <button class="btn-soft" id="wpzNo">Cancel</button>
+    </div>
+  </div>
+</div>
+
 <script>
 /* ================== time zones (shared) ================== */
 const CAIRO_TZ = 'Africa/Cairo';
@@ -2038,7 +2087,7 @@ try{
   if(raw){
     const p = JSON.parse(raw);
     if(p && Array.isArray(p.wp) && p.wp.length){
-      st.wp = p.wp.map(w=>({id:w.id||uid('w'), name:w.name||'Workplace', students:(w.students||[]).map(s=>{
+      st.wp = p.wp.map(w=>{ const o = {id:w.id||uid('w'), name:w.name||'Workplace', students:(w.students||[]).map(s=>{
         s.periods = (s.periods||[]).map(x=>Object.assign(blankPeriod(x.type||'other', x.min||10), x));
         if(typeof s.cur!=='number') s.cur = 0;
         if(!s.screen) s.screen='plan';
@@ -2049,7 +2098,7 @@ try{
         if(!s.rec) s.rec=null;
         migrateStudent(s);
         return s;
-      })}));
+      })}; if(w.zoom && typeof w.zoom==='object') o.zoom = {url:String(w.zoom.url||''), acct:String(w.zoom.acct||'')}; return o; });
       st.activeWp = p.activeWp || st.wp[0].id;
       st.active = p.active || null;
       st.lessons = Array.isArray(p.lessons) ? p.lessons.filter(l=>l && !l.auto) : [];
@@ -2768,7 +2817,38 @@ function expectedFor(key){
   er.rows.forEach(function(r){ byCur[r.cur] = r2((byCur[r.cur]||0) + r.money); });
   return {key:key, byCur:byCur, rows:er.rows};
 }
-function expectedMonth(){ return expectedFor(currentMonthKey()); }
+/* what is still UNPAID for this month: taught + upcoming lessons, minus the payments
+   already received for it (each student's payments go to their oldest month first) */
+function paidForMonth(sid, mk){
+  var f = studentById(sid); if(!f) return 0;
+  var i = payInfo(f.s);
+  var left = r2(i.paid), got = 0;
+  var mks = Object.keys(i.byMonth).sort();
+  mks.forEach(function(k, ix){
+    var e = r2(i.byMonth[k].earned);
+    var take = Math.min(left, e);
+    if(ix === mks.length - 1) take = left;          /* any extra goes to the latest month */
+    left = r2(left - take);
+    if(k === mk) got = take;
+  });
+  if(!mks.length && left > 0 && String(((i.pays[0]||{}).date)||'').slice(0,7) === mk) got = left;
+  return r2(got);
+}
+function expectedMonthDue(){
+  var er = expectedFor(currentMonthKey());
+  var pot = {};
+  er.rows.forEach(function(r){ if(pot[r.sid] == null) pot[r.sid] = paidForMonth(r.sid, er.key); });
+  var rows = er.rows.map(function(r){
+    var p = pot[r.sid] || 0, cut = Math.min(p, r.money);
+    pot[r.sid] = r2(p - cut);
+    return {sid:r.sid, name:r.name, wid:r.wid, date:r.date, mins:r.mins, amt:r.amt, cur:r.cur,
+            money:r2(r.money - cut), kind:r.kind};
+  });
+  var byCur = {};
+  rows.forEach(function(r){ byCur[r.cur] = r2((byCur[r.cur]||0) + r.money); });
+  return {key:er.key, rows:rows, byCur:byCur};
+}
+function expectedMonth(){ return expectedMonthDue(); }
 function expectedNext(){ return expectedFor(monthKeyAdd(currentMonthKey(), 1)); }
 fxEnsure();
 
@@ -3005,11 +3085,84 @@ function chime(){
 
 /* ================== header links ================== */
 const LINK_DEFS = {zoom:{label:'Zoom', ph:'https://zoom.us/j/1234567890'}, meet:{label:'Meet', ph:'https://meet.google.com/abc-defg-hij'}, teams:{label:'Teams', ph:'https://teams.live.com/meet/...'}};
+/* each workplace has its own Zoom: its own meeting link and the account it should be signed in as */
+function wpZoomOf(w){
+  const z = (w && w.zoom && typeof w.zoom==='object') ? w.zoom : null;
+  return {url:(z && z.url) ? String(z.url) : '', acct:(z && z.acct) ? String(z.acct) : ''};
+}
+function activeWpObj(){
+  const list = st.wp || [];
+  for(let i=0;i<list.length;i++){ if(list[i].id === st.activeWp) return list[i]; }
+  return list[0] || null;
+}
+function zoomLinks(){
+  return (st.wp || []).filter(function(w){ return !!wpZoomOf(w).url; });
+}
+function zoomBtnHTML(){
+  const pencil = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
+  const have = zoomLinks();
+  if(!have.length){
+    return '<span class="lwrap"><button class="lbtn add" data-k="zoom" data-act="editWpZoom" title="No Zoom links yet">Zoom'+
+      '<span class="sub">add link</span></button></span>';
+  }
+  return '<span class="lwrap"><button class="lbtn" data-k="zoom" data-act="zoomPick" title="Choose which academy\u2019s Zoom to open">Zoom</button>'+
+    '<button class="ledit" data-act="editWpZoom" title="Set the Zoom link and account for each academy">'+pencil+'</button></span>';
+}
+function openZoomPick(){
+  const have = zoomLinks(), list = st.wp || [];
+  if(!have.length){ openWpZoomEditor(); return; }
+  if(have.length === 1){ openZoomLink(have[0]); return; }   /* one link: no reason to ask */
+  $('zpkList').innerHTML = have.map(function(w){
+    const z = wpZoomOf(w);
+    return '<button type="button" class="zpk-row" data-act="zoomOpen" data-wid="'+esc(w.id)+'">'+
+      '<span class="po-wp" style="'+wpBadgeStyle(w.name, list.indexOf(w))+'">'+esc(w.name)+'</span>'+
+      '<span class="zpk-txt"><b class="zpk-who">'+esc(z.acct || 'account not set')+'</b>'+
+      '<span class="zpk-acct">'+esc(z.url)+'</span></span></button>';
+  }).join('');
+  $('ovlZoomPick').classList.add('on');
+}
+function openZoomLink(w){
+  const z = wpZoomOf(w); if(!z.url) return;
+  $('ovlZoomPick').classList.remove('on');
+  const u = safeUrl(z.url);
+  try{ window.open(u, '_blank', 'noopener'); }catch(e){ location.href = u; }
+  toast('Opening ' + w.name + (z.acct ? ' \u00b7 sign in as ' + z.acct : ''));
+}
+function openWpZoomEditor(){
+  const list = st.wp || [];
+  $('wpzList').innerHTML = list.map(function(w,i){
+    const z = wpZoomOf(w);
+    return '<div class="wpz-row" data-wid="'+esc(w.id)+'">'+
+      '<span class="po-wp" style="'+wpBadgeStyle(w.name,i)+'">'+esc(w.name)+'</span>'+
+      '<input class="wpz-url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://zoom.us/j/..." value="'+esc(z.url)+'" aria-label="'+esc(w.name)+' Zoom link">'+
+      '<input class="wpz-acct" type="text" autocomplete="off" spellcheck="false" placeholder="account signed in as" value="'+esc(z.acct)+'" aria-label="'+esc(w.name)+' Zoom account">'+
+    '</div>';
+  }).join('') || '<p class="muted">No workplaces yet.</p>';
+  $('ovlWpZoom').classList.add('on');
+  setTimeout(function(){ const f = $('wpzList').querySelector('.wpz-url'); if(f) f.focus(); }, 50);
+}
+function saveWpZoom(){
+  const list = st.wp || [];
+  Array.prototype.forEach.call($('wpzList').querySelectorAll('.wpz-row'), function(row){
+    let w = null;
+    for(let i=0;i<list.length;i++){ if(list[i].id === row.dataset.wid) w = list[i]; }
+    if(!w) return;
+    const u = (row.querySelector('.wpz-url').value || '').trim();
+    const a = (row.querySelector('.wpz-acct').value || '').trim();
+    w.zoom = {url: u ? safeUrl(u) : '', acct: a};
+  });
+  $('ovlWpZoom').classList.remove('on');
+  renderLinks(); save();
+  const have = zoomLinks();
+  if(have.length) toast('Zoom ready for ' + have.map(function(x){ return x.name; }).join(' and '));
+  else toast('No Zoom links yet');
+}
 function renderLinks(){
   const el = $('linkBtns'); if(!el) return;
   if(!st.links || typeof st.links!=='object') st.links = {};
   seedTeams(st.links);
   el.innerHTML = Object.keys(LINK_DEFS).map(k=>{
+    if(k === 'zoom') return zoomBtnHTML();
     const d = LINK_DEFS[k], url = st.links[k] || '';
     if(url){
       return `<span class="lwrap"><a class="lbtn" data-k="${k}" href="${esc(safeUrl(url))}" target="_blank" rel="noopener" title="${esc(url)}">${d.label}</a>` +
@@ -3546,6 +3699,14 @@ document.addEventListener('click', e=>{
     renderActive(); save(); return;
   }
   if(act === 'editLink'){ openLinkEditor(b.dataset.k); return; }
+  if(act === 'editWpZoom'){ openWpZoomEditor(); return; }
+  if(act === 'zoomPick'){ openZoomPick(); return; }
+  if(act === 'zoomOpen'){
+    const zl = st.wp || []; let zw = null;
+    for(let i=0;i<zl.length;i++){ if(zl[i].id === b.dataset.wid) zw = zl[i]; }
+    if(zw) openZoomLink(zw);
+    return;
+  }
   if(act === 'newWp'){ openWpModal('new'); return; }
   if(act === 'renameWp'){ openWpModal('rename'); return; }
   if(act === 'delWp'){
@@ -3694,6 +3855,10 @@ document.addEventListener('click', e=>{
     renderActive(); save();
     return;
   }
+  if(b.id === 'zpkNo'){ $('ovlZoomPick').classList.remove('on'); return; }
+  if(b.id === 'zpkEdit'){ $('ovlZoomPick').classList.remove('on'); openWpZoomEditor(); return; }
+  if(b.id === 'wpzSave'){ saveWpZoom(); return; }
+  if(b.id === 'wpzNo'){ $('ovlWpZoom').classList.remove('on'); return; }
   if(b.id === 'linkSave'){ saveLink(); return; }
   if(b.id === 'linkRemove'){ $('linkUrl').value = ''; saveLink(); return; }
   if(b.id === 'linkNo'){ $('ovlLink').classList.remove('on'); return; }
@@ -4477,13 +4642,13 @@ var WPCOL = [
   {re:/tabarak/i, c:['#26a196','#14756d']}
 ];
 var WPFALLBACK = ['#c07a20','#35854f','#336aae','#1d8a80'];
+function wpPair(name, idx){
+  for(var i=0;i<WPCOL.length;i++){ if(WPCOL[i].re.test(String(name||''))) return WPCOL[i].c; }
+  var base = WPFALLBACK[(Number(idx)||0) % WPFALLBACK.length];
+  return [base, base];
+}
 function wpBadgeStyle(name, idx){
-  var pair = null;
-  for(var i=0;i<WPCOL.length;i++){ if(WPCOL[i].re.test(String(name||''))){ pair = WPCOL[i].c; break; } }
-  if(!pair){
-    var base = WPFALLBACK[(Number(idx)||0) % WPFALLBACK.length];
-    pair = [base, base];
-  }
+  var pair = wpPair(name, idx);
   return 'background:linear-gradient(160deg,'+pair[0]+','+pair[1]+')';
 }
 function renderPayments(){
@@ -4580,7 +4745,7 @@ function renderPayments(){
       </div>
       ${wpSumHTML}
     </div>
-    <div class="pay-note">This month counts taught and upcoming lessons. Next month counts what is on the timetable.</div>
+    <div class="pay-note">This month shows what is still unpaid: taught and upcoming lessons, minus what has already been paid. Next month counts what is on the timetable.</div>
     <div class="pogrid">${cards || '<p class="muted">No students yet.</p>'}</div>
     ${months ? `<div class="po-mon"><h3>By month</h3>${months}</div>` : ''}`;
   setTimeout(fxEnsure, 50);
@@ -4655,7 +4820,9 @@ function bpNorm(p){
       if(!s.added) delete out.added;   /* an old backup knows no added date: no cut-off */
       return out;
     });
-    return {id: w.id || uid('w'), name: String(w.name||'Workplace'), students: students};
+    const outW = {id: w.id || uid('w'), name: String(w.name||'Workplace'), students: students};
+    if(w.zoom && typeof w.zoom === 'object') outW.zoom = {url:String(w.zoom.url||''), acct:String(w.zoom.acct||'')};
+    return outW;
   });
   if(!wp.length) return null;
   const lessons = (Array.isArray(p.lessons) ? p.lessons : [])
