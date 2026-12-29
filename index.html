@@ -713,7 +713,8 @@ h1,h2,.nameinput,.brand h1,.phead h2,.stage-card h2,.sum-head h2,.empty h3,.moda
 .wpz-row input::placeholder{color:#8b8c96}
 .wpz-hint{margin:0 0 10px !important;font-size:12.5px}
 .zpk-list{display:flex;flex-direction:column;gap:8px;margin:2px 0 18px}
-.zpk-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 13px;
+#ovlZoomPick .modal{max-width:420px;min-width:0;box-sizing:border-box}
+.zpk-row{display:flex;align-items:center;gap:12px;width:100%;min-width:0;text-align:left;padding:11px 13px;text-decoration:none;
   border-radius:13px;border:1px solid rgba(255,255,255,.13);background:#22232a;color:var(--ink);
   cursor:pointer;font:inherit;transition:border-color .12s,background .12s}
 .zpk-row:hover{border-color:rgba(255,255,255,.34);background:#2a2b33}
@@ -3108,22 +3109,64 @@ function zoomBtnHTML(){
   return '<span class="lwrap"><button class="lbtn" data-k="zoom" data-act="zoomPick" title="Choose which academy\u2019s Zoom to open">Zoom</button>'+
     '<button class="ledit" data-act="editWpZoom" title="Set the Zoom link and account for each academy">'+pencil+'</button></span>';
 }
+/* a normal meeting link also knows how to open the Zoom app directly:
+   /j/<meeting id> plus ?pwd=<passcode> becomes zoommtg://zoom.us/join?confno=..&pwd=.. */
+function zoomDeepLink(url){
+  const u = String(url || '').trim();
+  if(!u) return '';
+  let m = u.match(/\/(?:j|w|s)\/(\d{6,})/i) || u.match(/[?&]confno=(\d{6,})/i);
+  if(!m) return '';                                   /* nothing to join: keep the plain link */
+  const id = m[1];
+  let pwd = '';
+  const pm = u.match(/[?&]pwd=([^&#]+)/i);
+  if(pm){ try{ pwd = decodeURIComponent(pm[1]); }catch(e){ pwd = pm[1]; } }
+  return 'zoommtg://zoom.us/join?confno=' + id + (pwd ? '&pwd=' + encodeURIComponent(pwd) : '');
+}
+function launchDeep(deep){
+  const a = document.createElement('a');
+  a.href = deep; a.style.display = 'none';
+  document.body.appendChild(a);
+  try{ a.click(); }catch(e){}
+  setTimeout(function(){ try{ a.remove(); }catch(e){} }, 500);
+}
 function openZoomPick(){
   const have = zoomLinks(), list = st.wp || [];
   if(!have.length){ openWpZoomEditor(); return; }
   if(have.length === 1){ openZoomLink(have[0]); return; }   /* one link: no reason to ask */
   $('zpkList').innerHTML = have.map(function(w){
-    const z = wpZoomOf(w);
-    return '<button type="button" class="zpk-row" data-act="zoomOpen" data-wid="'+esc(w.id)+'">'+
+    const z = wpZoomOf(w), deep = zoomDeepLink(z.url);
+    return '<a class="zpk-row" data-wid="'+esc(w.id)+'" href="'+esc(deep || safeUrl(z.url))+'"'+
+      (deep ? '' : ' target="_blank" rel="noopener"')+' title="'+esc(deep || safeUrl(z.url))+'">'+
       '<span class="po-wp" style="'+wpBadgeStyle(w.name, list.indexOf(w))+'">'+esc(w.name)+'</span>'+
       '<span class="zpk-txt"><b class="zpk-who">'+esc(z.acct || 'account not set')+'</b>'+
-      '<span class="zpk-acct">'+esc(z.url)+'</span></span></button>';
+      '<span class="zpk-acct">'+esc(z.url)+'</span></span></a>';
   }).join('');
+  Array.prototype.forEach.call($('zpkList').querySelectorAll('.zpk-row'), function(a){
+    a.addEventListener('click', function(){
+      const w = zoomByWid(a.dataset.wid);
+      $('ovlZoomPick').classList.remove('on');
+      if(w){
+        const z = wpZoomOf(w), deep = zoomDeepLink(z.url);
+        toast((deep ? 'Opening ' + w.name + ' in the Zoom app' : 'Opening ' + w.name) + (z.acct ? ' \u00b7 sign in as ' + z.acct : ''));
+      }
+    });
+  });
   $('ovlZoomPick').classList.add('on');
+}
+function zoomByWid(wid){
+  const list = st.wp || [];
+  for(let i=0;i<list.length;i++){ if(list[i].id === wid) return list[i]; }
+  return null;
 }
 function openZoomLink(w){
   const z = wpZoomOf(w); if(!z.url) return;
   $('ovlZoomPick').classList.remove('on');
+  const deep = zoomDeepLink(z.url);
+  if(deep){
+    launchDeep(deep);
+    toast('Opening ' + w.name + ' in the Zoom app' + (z.acct ? ' \u00b7 sign in as ' + z.acct : ''));
+    return;
+  }
   const u = safeUrl(z.url);
   try{ window.open(u, '_blank', 'noopener'); }catch(e){ location.href = u; }
   toast('Opening ' + w.name + (z.acct ? ' \u00b7 sign in as ' + z.acct : ''));
@@ -3702,8 +3745,7 @@ document.addEventListener('click', e=>{
   if(act === 'editWpZoom'){ openWpZoomEditor(); return; }
   if(act === 'zoomPick'){ openZoomPick(); return; }
   if(act === 'zoomOpen'){
-    const zl = st.wp || []; let zw = null;
-    for(let i=0;i<zl.length;i++){ if(zl[i].id === b.dataset.wid) zw = zl[i]; }
+    const zw = zoomByWid(b.dataset.wid);
     if(zw) openZoomLink(zw);
     return;
   }
